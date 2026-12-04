@@ -475,7 +475,7 @@
 #dance-spain-2027 .ds-steps{background:var(--ds-white);}
 #dance-spain-2027 .ds-step{padding:20px 0 22px; border-top:4px solid var(--ds-black);}
 #dance-spain-2027 .ds-step__p{color:var(--ds-muted);}
-#dance-spain-2027 .ds-count .ds-cd{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:6px 0 4px;}
+#dance-spain-2027 .ds-count .ds-cd{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:6px 0 4px;}
 #dance-spain-2027 .ds-nav__tools{display:flex; align-items:center; gap:6px;}
 #dance-spain-2027 .ds-nav__pill{background:var(--ds-sand); padding-left:12px !important; padding-right:12px !important;}
 @media (min-width:1080px){#dance-spain-2027 .ds-nav__pill{padding:8px 14px !important;}
@@ -510,7 +510,7 @@
 #dance-spain-2027 .ds-voice blockquote p{margin:0; color:inherit; font-style:normal; font-family:var(--ds-display); font-size:clamp(30px,6.4vw,54px); line-height:1.08; text-transform:uppercase; letter-spacing:.005em;}
 #dance-spain-2027 .ds-voice figcaption{margin-top:14px; font-size:15px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;}
 @media (min-width:900px){#dance-spain-2027 .ds-voices__list{grid-template-columns:repeat(2,minmax(0,1fr));}}
-#dance-spain-2027 .ds-cd{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:clamp(24px,4vw,44px) 0 0;}
+#dance-spain-2027 .ds-cd{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:clamp(24px,4vw,44px) 0 0;}
 #dance-spain-2027 .ds-cd__cell{background:var(--ds-red); color:#fff; padding:clamp(14px,3vw,34px) clamp(10px,2vw,28px) clamp(12px,2.4vw,26px);}
 #dance-spain-2027 .ds-cd__cell b{display:block; font-family:var(--ds-display); font-weight:400; font-size:clamp(52px,17vw,220px); line-height:.95; letter-spacing:.01em; font-variant-numeric:tabular-nums;}
 #dance-spain-2027 .ds-cd__cell span{display:block; font-size:14px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-top:6px;}
@@ -669,6 +669,12 @@
 #dance-spain-2027 .ds-show .ds-eyebrow{color:#fff;}
 #dance-spain-2027 .ds-exch__media .ds-stamp{top:0; bottom:auto; left:0;}
 #dance-spain-2027 .ds-exch__media .ds-frame--big .ds-frame__box::after{top:0; bottom:auto; height:45%; background:linear-gradient(to bottom,rgba(16,16,16,.6),rgba(16,16,16,0));}
+@media (min-width:700px){#dance-spain-2027 .ds-cd,#dance-spain-2027 .ds-count .ds-cd{grid-template-columns:repeat(4,minmax(0,1fr));}
+#dance-spain-2027 .ds-cd__cell b{font-size:clamp(52px,11vw,200px);}}
+#dance-spain-2027 .ds-cd__cell--s{background:var(--ds-white); color:var(--ds-red);}
+#dance-spain-2027 .ds-cd__cell b.is-tick{animation:ds-tick .4s ease-out;}
+@keyframes ds-tick{from{ transform:translate3d(0,-7%,0); opacity:.5; } to{ transform:none; opacity:1; }}
+@media (prefers-reduced-motion:reduce){#dance-spain-2027 .ds-cd__cell b.is-tick{animation:none !important;}}
 </style>
 <div id="dance-spain-2027" class="ds-root" lang="en">
 <script>(function(){var r=document.getElementById('dance-spain-2027');if(r){r.className+=' ds-js';}})();</script>
@@ -1141,7 +1147,8 @@
 <div class="ds-cd" role="timer" aria-label="Time until March 19, 2027 in Spain" data-ds-cd data-ds-stagger>
 <div class="ds-cd__cell ds-st" data-from="left"><b data-ds-cd-d>000</b><span>Days</span></div>
 <div class="ds-cd__cell ds-st" data-from="up"><b data-ds-cd-h>00</b><span>Hours</span></div>
-<div class="ds-cd__cell ds-st" data-from="right"><b data-ds-cd-m>00</b><span>Minutes</span></div>
+<div class="ds-cd__cell ds-st" data-from="up"><b data-ds-cd-m>00</b><span>Minutes</span></div>
+<div class="ds-cd__cell ds-cd__cell--s ds-st" data-from="right"><b data-ds-cd-s>00</b><span>Seconds</span></div>
 </div>
 <p class="ds-fine ds-fine--dark ds-reveal" data-from="up" data-ds-cd-note>Counting down to March 19, 2027, Spain time. This is the program start date, not an application deadline.</p>
 </div>
@@ -2153,26 +2160,31 @@
     var box = $('[data-ds-countdown]'); if (!box) { return; }
     var target = Date.parse(C.countdown.target);
     if (!C.countdown.enabled || isNaN(target)) { box.hidden = true; return; }
-    var d = $('[data-ds-cd-d]'), h = $('[data-ds-cd-h]'), m = $('[data-ds-cd-m]'), cd = $('[data-ds-cd]'), title = $('[data-ds-cd-title]'), note = $('[data-ds-cd-note]');
-    var timer = null, last = '';
+    var d = $('[data-ds-cd-d]'), h = $('[data-ds-cd-h]'), m = $('[data-ds-cd-m]'), s = $('[data-ds-cd-s]'), cd = $('[data-ds-cd]'), title = $('[data-ds-cd-title]'), note = $('[data-ds-cd-note]');
+    var timer = null, lastMin = '', lastSec = -1;
     function pad(nn, w) { nn = String(nn); while (nn.length < w) { nn = '0' + nn; } return nn; }
     function tick() {
       var diff = target - Date.now();
       if (diff <= 0) {
         if (timer) { clearInterval(timer); timer = null; }
         if (-diff > 9 * 86400000) { box.hidden = true; return; }
-        d.textContent = '00'; h.textContent = '00'; m.textContent = '00';
+        d.textContent = '00'; h.textContent = '00'; m.textContent = '00'; if (s) { s.textContent = '00'; }
         cd.setAttribute('aria-label', 'Dance Spain has begun in Spain');
         if (title) { title.textContent = 'Dance Spain is happening now.'; }
         if (note) { note.textContent = 'The program began on March 19, 2027 in Spain. Thank you for dancing with us.'; }
         return;
       }
-      var mins = Math.floor(diff / 60000), dd = Math.floor(mins / 1440), hh = Math.floor((mins % 1440) / 60), mm = mins % 60;
+      var secs = Math.floor(diff / 1000), mins = Math.floor(secs / 60), dd = Math.floor(mins / 1440), hh = Math.floor((mins % 1440) / 60), mm = mins % 60, ss = secs % 60;
       var key = dd + ':' + hh + ':' + mm;
-      if (key === last) { return; }
-      last = key;
-      d.textContent = pad(dd, dd > 99 ? 3 : 2); h.textContent = pad(hh, 2); m.textContent = pad(mm, 2);
-      cd.setAttribute('aria-label', dd + ' days, ' + hh + ' hours and ' + mm + ' minutes until March 19, 2027 in Spain');
+      if (key !== lastMin) {
+        lastMin = key;
+        d.textContent = pad(dd, dd > 99 ? 3 : 2); h.textContent = pad(hh, 2); m.textContent = pad(mm, 2);
+        cd.setAttribute('aria-label', dd + ' days, ' + hh + ' hours and ' + mm + ' minutes until March 19, 2027 in Spain');
+      }
+      if (s && ss !== lastSec) {
+        lastSec = ss; s.textContent = pad(ss, 2);
+        if (!reduce) { s.classList.remove('is-tick'); void s.offsetWidth; s.classList.add('is-tick'); }
+      }
     }
     tick();
     if (Date.now() < target) { timer = setInterval(tick, 1000); }

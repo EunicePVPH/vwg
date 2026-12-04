@@ -891,26 +891,31 @@
     var box = $('[data-ds-countdown]'); if (!box) { return; }
     var target = Date.parse(C.countdown.target);
     if (!C.countdown.enabled || isNaN(target)) { box.hidden = true; return; }
-    var d = $('[data-ds-cd-d]'), h = $('[data-ds-cd-h]'), m = $('[data-ds-cd-m]'), cd = $('[data-ds-cd]'), title = $('[data-ds-cd-title]'), note = $('[data-ds-cd-note]');
-    var timer = null, last = '';
+    var d = $('[data-ds-cd-d]'), h = $('[data-ds-cd-h]'), m = $('[data-ds-cd-m]'), s = $('[data-ds-cd-s]'), cd = $('[data-ds-cd]'), title = $('[data-ds-cd-title]'), note = $('[data-ds-cd-note]');
+    var timer = null, lastMin = '', lastSec = -1;
     function pad(nn, w) { nn = String(nn); while (nn.length < w) { nn = '0' + nn; } return nn; }
     function tick() {
       var diff = target - Date.now();
       if (diff <= 0) {
         if (timer) { clearInterval(timer); timer = null; }
         if (-diff > 9 * 86400000) { box.hidden = true; return; }
-        d.textContent = '00'; h.textContent = '00'; m.textContent = '00';
+        d.textContent = '00'; h.textContent = '00'; m.textContent = '00'; if (s) { s.textContent = '00'; }
         cd.setAttribute('aria-label', 'Dance Spain has begun in Spain');
         if (title) { title.textContent = 'Dance Spain is happening now.'; }
         if (note) { note.textContent = 'The program began on March 19, 2027 in Spain. Thank you for dancing with us.'; }
         return;
       }
-      var mins = Math.floor(diff / 60000), dd = Math.floor(mins / 1440), hh = Math.floor((mins % 1440) / 60), mm = mins % 60;
+      var secs = Math.floor(diff / 1000), mins = Math.floor(secs / 60), dd = Math.floor(mins / 1440), hh = Math.floor((mins % 1440) / 60), mm = mins % 60, ss = secs % 60;
       var key = dd + ':' + hh + ':' + mm;
-      if (key === last) { return; }
-      last = key;
-      d.textContent = pad(dd, dd > 99 ? 3 : 2); h.textContent = pad(hh, 2); m.textContent = pad(mm, 2);
-      cd.setAttribute('aria-label', dd + ' days, ' + hh + ' hours and ' + mm + ' minutes until March 19, 2027 in Spain');
+      if (key !== lastMin) {
+        lastMin = key;
+        d.textContent = pad(dd, dd > 99 ? 3 : 2); h.textContent = pad(hh, 2); m.textContent = pad(mm, 2);
+        cd.setAttribute('aria-label', dd + ' days, ' + hh + ' hours and ' + mm + ' minutes until March 19, 2027 in Spain');
+      }
+      if (s && ss !== lastSec) {
+        lastSec = ss; s.textContent = pad(ss, 2);
+        if (!reduce) { s.classList.remove('is-tick'); void s.offsetWidth; s.classList.add('is-tick'); }
+      }
     }
     tick();
     if (Date.now() < target) { timer = setInterval(tick, 1000); }
