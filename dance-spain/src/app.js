@@ -34,7 +34,7 @@
     form: { mode: 'email', action: '', method: 'POST', extraFields: {} },
     countdown: { enabled: true, target: '2027-03-19T00:00:00+01:00' },
     share: { url: '', title: 'Dance Spain 2027', text: 'Dance Spain 2027: March 19–27, 2027. Who wants to dance with me?' },
-    layout: { fullWidth: true, stickyOffset: 0, loadGoogleFonts: true, showSlotLabels: false, tempMediaNotice: false },
+    layout: { fullWidth: true, stickyOffset: 0, loadGoogleFonts: true, showSlotLabels: false, tempMediaNotice: false, assetBase: '' },
     media: { logo: '', hero: { video: '', poster: '', videoOnMobile: false, collage: [] }, wall: [], audio: { src: '' }, artists: [] },
     testimonials: [], designerBio: []
   };
@@ -48,6 +48,16 @@
     var m = /^([a-z][a-z0-9+.\-]*):/i.exec(u);
     if (m && !/^https?$/i.test(m[1])) { return ''; }
     return u;
+  }
+  /* Photo paths. A path that starts with assets/photos/ is rewritten to layout.assetBase + file name
+     (so you can upload photos to the WordPress Media Library and set the folder once).
+     A full web address, or a path starting with /, is used exactly as written. */
+  function mu(u) {
+    u = safeUrl(u);
+    if (!u || /^(https?:)?\/\//i.test(u) || u.charAt(0) === '/') { return u; }
+    var b = String((C.layout && C.layout.assetBase) || '').replace(/^\s+|[\s\/]+$/g, '');
+    if (!b || u.indexOf('assets/photos/') !== 0) { return u; }
+    return safeUrl(b + '/' + u.slice('assets/photos/'.length));
   }
   function enc(s) { return encodeURIComponent(s); }
   function mailto(subject, body) {
@@ -208,7 +218,7 @@
   function startImg(o) { if (!o.started) { o.started = true; o.img.src = o.url; } }
   function setSlot(el, path) {
     var e = entry(path), url = '', alt = '', pos = '';
-    if (e && typeof e === 'object') { url = safeUrl(e.image); alt = e.alt || ''; pos = e.pos || ''; } else if (typeof e === 'string') { url = safeUrl(e); }
+    if (e && typeof e === 'object') { url = mu(e.image); alt = e.alt || ''; pos = e.pos || ''; } else if (typeof e === 'string') { url = mu(e); }
     var label = null;
     if (C.layout.showSlotLabels) {
       label = document.createElement('span'); label.className = 'ds-slot__label'; label.textContent = 'Photo slot: ' + path;
@@ -259,7 +269,7 @@
     v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.preload = 'metadata';
-    var pu = safeUrl(poster); if (pu) { v.poster = pu; }
+    var pu = mu(poster); if (pu) { v.poster = pu; }
     v.src = url;
     v.addEventListener('loadeddata', function () { box.classList.add('is-on'); });
     v.addEventListener('error', function () { if (v.parentNode) { v.parentNode.removeChild(v); } box.classList.remove('is-on'); });
@@ -297,7 +307,7 @@
   guard('hero', function () {
     if (!hero) { return; }
     var H = C.media.hero || {};
-    var pool = (H.collage || []).map(function (x) { return x && safeUrl(x.image) ? { src: safeUrl(x.image), alt: x.alt || '', pos: x.pos || '' } : null; }).filter(Boolean);
+    var pool = (H.collage || []).map(function (x) { return x && mu(x.image) ? { src: mu(x.image), alt: x.alt || '', pos: x.pos || '' } : null; }).filter(Boolean);
     var boxes = $$('[data-ds-frame-slot]', hero);
     function mkImg(item, eager, first) {
       var img = new Image(); img.alt = item.alt; img.decoding = 'async';
@@ -673,21 +683,32 @@
   guard('deck', function () {
     var deck = $('[data-ds-deck]'); if (!deck) { return; }
     var stack = $('[data-ds-deck-stack]', deck), nextBtn = $('[data-ds-deck-next]', deck), countEl = $('[data-ds-deck-count]', deck);
-    var list = (C.media.wall || []).filter(function (w) { return w && safeUrl(w.image); });
+    var list = (C.media.wall || []).filter(function (w) { return w && mu(w.image); });
     if (list.length < 2) { deck.hidden = true; return; }
     var ROT = [-3, 2.5, -1.5, 4, -4, 1.5, 3, -2];
     var cards = list.map(function (w, i) {
       var c = document.createElement('div'); c.className = 'ds-card'; c._i = i;
       var img = new Image(); img.alt = w.alt || ''; img.decoding = 'async'; img.loading = 'lazy'; img.draggable = false;
       if (w.pos) { img.style.objectPosition = w.pos; }
-      img.src = safeUrl(w.image);
+      img.onerror = function () { dropCard(c); };
+      img.src = mu(w.image);
       c.appendChild(img);
       if (C.layout.tempMediaNotice) { var cap = document.createElement('span'); cap.className = 'ds-card__cap'; cap.setAttribute('aria-hidden', 'true'); cap.textContent = 'Concept photo'; c.appendChild(cap); }
       c.style.setProperty('--r', ROT[i % ROT.length] + 'deg');
       stack.appendChild(c);
       return c;
     });
-    var order = cards.slice(), busy = false;
+    var order = cards.slice(), all = cards.slice(), busy = false;
+    /* a photo that fails to load is removed, so there is never a broken picture in the stack */
+    function dropCard(c) {
+      var k = order.indexOf(c); if (k < 0) { return; }
+      order.splice(k, 1); all.splice(all.indexOf(c), 1);
+      if (c.parentNode) { c.parentNode.removeChild(c); }
+      all.forEach(function (x, i) { x._i = i; });
+      n = order.length;
+      if (n < 2) { deck.hidden = true; return; }
+      layout();
+    }
     function layout() {
       order.forEach(function (c, k) {
         c.style.setProperty('--p', k); c.setAttribute('data-p', k);
@@ -842,7 +863,7 @@
       var e = entry(btn.getAttribute('data-ds-video')), u = e && typeof e === 'object' ? safeUrl(e.video) : '';
       if (!u) { return; }
       btn.hidden = false;
-      btn.addEventListener('click', function () { openVideo(u, btn.getAttribute('data-ds-vtitle') || (e.title) || '', safeUrl(e.poster || e.image), btn); });
+      btn.addEventListener('click', function () { openVideo(u, btn.getAttribute('data-ds-vtitle') || (e.title) || '', mu(e.poster || e.image), btn); });
     });
     /* approved artist / dance school videos */
     var list = (C.media.artists || []).filter(function (a) { return a && safeUrl(a.video); });
@@ -850,7 +871,7 @@
     if (list.length && grid) {
       list.forEach(function (a) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'ds-vcard';
-        var pu = safeUrl(a.poster || a.image);
+        var pu = mu(a.poster || a.image);
         if (pu) {
           var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
           im.onload = function () { b.classList.add('has-media'); }; im.onerror = function () { if (im.parentNode) { im.parentNode.removeChild(im); } };
@@ -1045,6 +1066,20 @@
   });
 
   /* ---------- 21. sticky mobile registration button ---------- */
+  /* ---------- WordPress: Fluent Forms. If the form did not render, show a clean email fallback ---------- */
+  guard('fluent', function () {
+    var box = $('[data-ds-fluent]'); if (!box) { return; }
+    var slot = $('[data-ds-fluent-slot]', box), fb = $('[data-ds-fluent-fallback]', box);
+    if (!slot || !fb) { return; }
+    function check() {
+      var ok = !!slot.querySelector('form');
+      slot.hidden = !ok; fb.hidden = ok;
+      box.classList.toggle('is-empty', !ok);
+    }
+    check();
+    window.addEventListener('load', function () { check(); setTimeout(check, 2500); });
+  });
+
   guard('ctabar', function () {
     if (!hasIO) { return; }
     var ctas = $('[data-ds-hero-ctas]'), join = $('#ds-join');

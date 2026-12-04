@@ -5,13 +5,22 @@ Everything lives in **one file**: `assets/media-config.js` (inside the Netlify f
 The photos in it now are **temporary AI concept images**. See `PHOTO-SOURCES.md`.
 
 ## Replace a photo in 4 steps
-1. Upload your real photo (JPG or WebP, about 1600 px wide, under 300 KB). On Netlify, put it in `assets/photos/`. In WordPress, use **Media > Add New** and copy the **File URL**.
+1. Upload your real photo (JPG or WebP, about 1600 px wide, under 300 KB). On Netlify, put it in `assets/photos/`. In WordPress, use **Media > Add New** and copy the **File URL**. Paste the **whole File URL** after `image:`.
 2. In the file, find the photo you want. Each one is a short line like this:
    `image: 'assets/photos/flamenco-courtyard.jpg', alt: 'Teen dancer in a red flamenco dress…', pos: '50% 40%'`
 3. Paste your file name or web address between the quote marks after `image:`.
 4. Write one short sentence after `alt:` that describes the photo. Optional: change `pos:` to move the focus point (for example `'50% 25%'` keeps faces in view).
 
 Keep every quote mark and comma. Leave a value as `''` to keep it empty. An empty photo shows a clean color block, never a broken picture.
+
+## WordPress: the photo folder address (`assetBase`)
+The 16 temporary photos use paths like `assets/photos/flamenco-courtyard.jpg`. On WordPress, those files live in your Media Library, so tell the page where that folder is:
+
+1. Upload the 16 photos together (**Media > Add New**). Copy the File URL of one and delete the file name at the end. Example folder address: `https://yoursite.com/wp-content/uploads/2026/12`
+2. In the SETTINGS block, put it here: `assetBase: 'https://yoursite.com/wp-content/uploads/2026/12'` (no slash at the end).
+3. Every `assets/photos/...` path now loads from that folder. A photo with a **full web address** in `image:` always uses that address instead, so real photos can live anywhere.
+
+Leave `assetBase: ''` on Netlify. Full steps: `WORDPRESS-SETUP.md`.
 
 ## Where each photo goes
 | Setting | What it controls |

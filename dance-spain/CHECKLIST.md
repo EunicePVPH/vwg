@@ -13,7 +13,8 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] A showcase photo or video, the exchange photos and 6 to 10 photos for "Better with friends".
 - [ ] Footage from Carmen Romero and other schools: only after they approve it.
 - [ ] Optional music: only a track you have the licence for. Sound never plays by itself.
-- [ ] When done, set `tempMediaNotice: false` in `assets/media-config.js` so the "concept photos" notes go away.
+- [ ] When done, set `tempMediaNotice: false` (in `assets/media-config.js` on Netlify, or in the SETTINGS block on WordPress) so the "concept photos" notes go away.
+- [ ] WordPress: upload the photos and set `assetBase` (see `WORDPRESS-SETUP.md`). Real photos can use a full web address in `image:` instead.
 
 ## 2. People and words that must come from Tour Architex
 - [ ] A photo of Dr. Rodríguez and a **short bio that he has checked** (the page only uses the details you gave me).
@@ -29,7 +30,8 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] The line "Spots are limited, so ask your dance teacher too." comes from your flyer. Keep it only if it is still true.
 
 ## 4. Links and forms (empty on purpose, so the buttons stay hidden or use email)
-- [ ] **Interest form.** Right now **Send My Interest** opens the visitor's email app with a ready message to JL@tourarchitex.com. Nothing is sent until they press Send, and the page says so. To get real submissions, pick a form tool, then set `form.mode: 'post'` and `form.action: 'your form URL'`. Send yourself a test.
+- [ ] **Interest form on WordPress: Fluent Forms.** Build the form (field list in `WORDPRESS-SETUP.md`), set the email to JL@tourarchitex.com, write the confirmation message, then put your form number where the page says `YOUR_FORM_ID`. **Send yourself a test** and check the email arrives.
+- [ ] **Interest form on the Netlify preview.** **Send My Interest** opens the visitor's email app with a ready message to JL@tourarchitex.com. Nothing is sent until they press Send, and the page says so. This is fine for a preview.
 - [ ] `links.applicationUrl`, `links.parentInfoUrl`, `links.privacyUrl`, `links.termsUrl`
 - [ ] `links.sampleItineraryPdf`: a **clean** itinerary PDF. Your current PDF still says "SEMANA SANTA 2027" and "10–15 student dancers". Remove both before uploading.
 
@@ -48,4 +50,6 @@ Short and simple. Tick these off after Jose approves the design.
 | "Semana Santa", the 10–15 limit, prices, deadlines | Not on the page |
 | Buttons with no real link or video | Hidden |
 
-**Not tested:** the live Netlify site (blocked from my work area), the real WordPress site (the WordPress files were rebuilt from this design but not re-tested yet), real photos, and a real form tool. I also could not test on a real Android phone, only on phone-size screens.
+**WordPress, tested with stand-ins:** the WordPress page inside a pretend theme that tries to restyle buttons, headings and inputs, and a pretend Fluent Forms form (fields, rows, chips, errors, success message, Send button). Photos through `assetBase`, and the email box when the form does not load, also work.
+
+**Not tested:** the live Netlify site (blocked from my work area), the **real Fluent Forms plugin** and a **real WordPress site** (I used stand-ins), real photos, and a real Android phone (only phone-size screens).

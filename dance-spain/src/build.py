@@ -7,7 +7,8 @@ Turns the pieces in this folder into these files:
     ../netlify-site/assets/media-config.js     ONE file with every photo, video, link and setting
     ../dance-spain-netlify-site.zip            the same site, zipped, ready to upload to Netlify
     ../dance-spain-preview.html                single-file preview with "Photo slot" labels (no photos)
-    ../dance-spain-wordpress.html              ONE snippet for a WordPress "Custom HTML" block
+    ../dance-spain-photos.zip                  the 16 temporary photos, ready for Media > Add New in WordPress
+    ../dance-spain-wordpress.html              ONE snippet for a WordPress "Custom HTML" block (Fluent Forms spot)
     ../dance-spain-wordpress-minified.txt      the same snippet on a single line
 
 You do NOT need to run this to use the site. It is only for developers who want to change
@@ -284,8 +285,32 @@ def gen_faq():
     return '\n'.join(out)
 
 
-def build_body():
+FLUENT_AUD = (
+    '<p class="ds-join__aud ds-reveal" data-from="up">Students and parents can both fill this in. '
+    'We contact the parent or guardian.</p>\n')
+
+FLUENT_FORM = (
+    '<div class="ds-form ds-form--fluent ds-reveal" data-from="right" id="ds-form" data-ds-fluent>\n'
+    '<p class="ds-form__title">Interest form</p>\n'
+    '<div class="ds-fluent__slot" data-ds-fluent-slot>\n'
+    '[fluentform id="YOUR_FORM_ID"]\n'
+    '</div>\n'
+    '<div class="ds-fluent__fallback" data-ds-fluent-fallback hidden>\n'
+    '<p>The form is not showing right now. Please email Jose and we will reply.</p>\n'
+    '<a class="ds-btn ds-btn--black" href="mailto:JL@tourarchitex.com?subject=Dance%20Spain%202027%20interest" '
+    'data-ds-mailto="Dance Spain 2027 interest"><span>Email Jose</span></a>\n'
+    '</div>\n'
+    '<p class="ds-fine ds-fine--light">Please do not include passport, ID or medical information here.</p>\n'
+    '</div>')
+
+
+def build_body(fluent=False):
     b = read('body.html')
+    for tag, new in (('AUD', FLUENT_AUD), ('FORM', FLUENT_FORM)):
+        pat = re.compile(r'<!--NATIVE-%s-->\n(.*?)\n?<!--/NATIVE-%s-->' % (tag, tag), re.S)
+        assert len(pat.findall(b)) == 1, tag
+        b = pat.sub(lambda m: new.rstrip('\n') if fluent else m.group(1), b)
+    assert 'NATIVE-' not in b
     for k, v in (('{{BANDS}}', gen_bands()), ('{{RHYTHM}}', gen_rhythm()), ('{{CITIES}}', gen_cities()),
                  ('{{DAYS}}', gen_days()), ('{{STEPS}}', gen_steps()), ('{{FAQ}}', gen_faq())):
         assert k in b, k
@@ -393,24 +418,30 @@ def main():
     css = prefix_css(read('styles.css'))
     js = read('app.js').strip()
     body = compact_lines(build_body())
+    body_wp = compact_lines(build_body(fluent=True))
     logo_b64 = read('logo.b64').strip()
     logo_css = '%s{--ds-logo:url("data:image/jpeg;base64,%s")}' % (ROOT, logo_b64)
 
     header = (
         '<!-- ============================================================\n'
         '  DANCE SPAIN 2027  |  Tour Architex  |  WordPress Custom HTML snippet\n'
-        '  1. Paste this WHOLE file into ONE "Custom HTML" block.\n'
-        '  2. Edit only the SETTINGS block just below (links, photos, videos).\n'
-        '  3. Everything is scoped to #dance-spain-2027 and will not change your theme.\n'
+        '  1. Upload the 16 photos to Media > Add New (see WORDPRESS-SETUP.md).\n'
+        '  2. Paste this WHOLE file into ONE "Custom HTML" block.\n'
+        '  3. In the SETTINGS block just below, fill in layout.assetBase\n'
+        '     (the web address of the folder your photos are in).\n'
+        '  4. Find YOUR_FORM_ID (in the Interest form part of the page) and replace it\n'
+        '     with your Fluent Forms number. Keep the quote marks and the square brackets.\n'
+        '  5. Everything is scoped to #dance-spain-2027 and will not change your theme.\n'
         '  If your editor strips the script, see HOW-TO-PUBLISH.md (fallback steps).\n'
         '============================================================ -->')
 
-    def snippet(cfg, minify=False, external_cfg=False):
+    def snippet(cfg, minify=False, external_cfg=False, body_html=None, with_header=True):
+        bh = body_html if body_html is not None else body
         if not minify:
-            parts = [header]
+            parts = [header] if with_header else []
             if not external_cfg:
                 parts += ['<script id="dance-spain-2027-settings">', cfg, '</script>']
-            parts += ['<style id="dance-spain-2027-css">', compact_lines(css), '</style>', body,
+            parts += ['<style id="dance-spain-2027-css">', compact_lines(css), '</style>', bh,
                       '<script id="dance-spain-2027-js">', compact_lines(js), '</script>',
                       '<style id="dance-spain-2027-logo">', logo_css, '</style>']
             return '\n'.join(parts) + '\n'
@@ -427,16 +458,19 @@ def main():
         one = ''.join([
             '<script id="dance-spain-2027-settings">', esb(cfg, 'js'), '</script>',
             '<style id="dance-spain-2027-css">', esb(css, 'css'), '</style>',
-            squash_html(body),
+            squash_html(bh),
             '<script id="dance-spain-2027-js">', esb(js, 'js'), '</script>',
             '<style id="dance-spain-2027-logo">', logo_css, '</style>',
         ])
         return '<!-- Dance Spain 2027 | Tour Architex | paste into ONE WordPress Custom HTML block -->' + one.replace('\n', ' ')
 
-    # ---- WordPress files (no temporary photos) ----
-    wp_cfg = comment(cfg_blank).replace('tempMediaNotice: true', 'tempMediaNotice: false')
-    wp = snippet(wp_cfg)
-    mini = snippet(wp_cfg, minify=True)
+    # ---- WordPress files: Fluent Forms spot instead of the built-in form; photos kept ----
+    # The photo paths stay as assets/photos/<name>.jpg. layout.assetBase (set by the site owner)
+    # tells the page which WordPress uploads folder holds those files.
+    assert cfg_full.count('tempMediaNotice: false') == 1
+    wp_cfg = comment(cfg_full).replace('tempMediaNotice: false', 'tempMediaNotice: true')
+    wp = snippet(wp_cfg, body_html=body_wp)
+    mini = snippet(wp_cfg, minify=True, body_html=body_wp)
 
     def page(cfg_inline, extra_head='', before=''):
         return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -445,16 +479,16 @@ def main():
                 '<meta name="description" content="' + esc(DESC) + '">\n'
                 '<meta name="theme-color" content="#BB0923">\n' + extra_head +
                 '<style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#FAF7F2}</style>\n'
-                '</head>\n<body>\n' + before + snippet(cfg_inline, external_cfg=True) + '</body>\n</html>\n')
+                '</head>\n<body>\n' + before + snippet(cfg_inline, external_cfg=True, with_header=False) + '</body>\n</html>\n')
 
     # preview-only file with "Photo slot" tags (no photos)
-    prev_cfg = wp_cfg.replace('showSlotLabels: false', 'showSlotLabels: true')
+    prev_cfg = comment(cfg_blank).replace('showSlotLabels: false', 'showSlotLabels: true')
     prev = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             '<title>' + TITLE + '</title>\n<meta name="theme-color" content="#BB0923">\n'
             '<style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#FAF7F2}</style>\n</head>\n<body>\n'
             '<!-- PREVIEW FILE (no photos). Small "Photo slot" tags show where photos go. -->\n'
-            + snippet(prev_cfg) + '</body>\n</html>\n')
+            + snippet(prev_cfg, with_header=False) + '</body>\n</html>\n')
 
     # ---- Netlify site ----
     net = os.path.join(OUT, 'netlify-site')
@@ -485,6 +519,21 @@ def main():
                 full = os.path.join(base, fn)
                 z.write(full, os.path.relpath(full, net))
 
+    # photos only, flat, ready to bulk-upload to Media > Add New in WordPress
+    ppath = os.path.join(OUT, 'dance-spain-photos.zip')
+    photo_dir = os.path.join(net, 'assets', 'photos')
+    with zipfile.ZipFile(ppath, 'w', zipfile.ZIP_DEFLATED) as z:
+        for fn in sorted(os.listdir(photo_dir)):
+            if fn.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                z.write(os.path.join(photo_dir, fn), fn)
+        z.writestr('READ-ME.txt',
+                   'Dance Spain 2027 - temporary photos\r\n\r\n'
+                   'These 16 photos are TEMPORARY, AI-generated concept images.\r\n'
+                   'They are not real Tour Architex students, teachers or trips.\r\n'
+                   'Use them only to preview the design. Replace them before you launch.\r\n\r\n'
+                   'To use them in WordPress: unzip, then Media > Add New and select the .jpg files.\r\n'
+                   'Do not upload this READ-ME file. See WORDPRESS-SETUP.md for the next steps.\r\n')
+
     for name, data in (('dance-spain-wordpress.html', wp), ('dance-spain-wordpress-minified.txt', mini), ('dance-spain-preview.html', prev)):
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(data)
@@ -492,6 +541,7 @@ def main():
     print('%-40s %8.1f KB' % ('netlify-site/index.html', len(net_page.encode('utf-8')) / 1024))
     print('%-40s %8.1f KB' % ('netlify-site/assets/media-config.js', len(net_cfg.encode('utf-8')) / 1024))
     print('%-40s %8.1f KB' % ('dance-spain-netlify-site.zip', os.path.getsize(zpath) / 1024))
+    print('%-40s %8.1f KB' % ('dance-spain-photos.zip', os.path.getsize(ppath) / 1024))
 
 
 if __name__ == '__main__':

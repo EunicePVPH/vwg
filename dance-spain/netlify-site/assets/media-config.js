@@ -202,13 +202,22 @@ window.DANCE_SPAIN_2027_CONFIG = {
      showSlotLabels  : true = show small "Photo slot" tags so you can see which
                        box is which. Turn off before publishing.
      tempMediaNotice : true = show a short note that the photos are temporary
-                       concept images. Turn off once real photos are in. */
+                       concept images. Turn off once real photos are in.
+     assetBase       : WORDPRESS ONLY. The web address of the folder where you
+                       uploaded the photos, with NO file name and NO slash at the
+                       end. Example:
+                       'https://yoursite.com/wp-content/uploads/2026/12'
+                       Every photo path that starts with assets/photos/ is then
+                       loaded from that folder (only the file name is used).
+                       Leave '' on Netlify. A photo with a full web address in
+                       its image: line always uses that address instead. */
   layout: {
     fullWidth: true,
     stickyOffset: 0,
     loadGoogleFonts: true,
     showSlotLabels: false,
-    tempMediaNotice: true
+    tempMediaNotice: true,
+    assetBase: ''
   },
 
   /* ---------- 8) OPTIONAL TEXT (hidden until you add VERIFIED content) ----------

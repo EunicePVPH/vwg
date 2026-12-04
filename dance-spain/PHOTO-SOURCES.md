@@ -44,6 +44,13 @@ Some photos appear in more than one place because there are only 16. Real photos
 - Do not present them as testimonials, past trips or real Tour Architex people. The page says so: a small note sits under the hero photos and in the footer ("Concept photos, not real participants").
 - AI images can show small errors (hands, faces, text). Look closely before showing them to a client or parent.
 
+## Where to find the files (to upload to WordPress)
+- **`dance-spain-photos.zip`**: all 16 photos, flat, ready to unzip and upload to **Media > Add New**.
+- `netlify-site/assets/photos/`: the same 16 files, loose.
+- Also inside `dance-spain-netlify-site.zip`, in `assets/photos/`.
+
+Steps for WordPress are in `WORDPRESS-SETUP.md`.
+
 ## How to replace them
 Everything is in **one file: `assets/media-config.js`**. Each photo is one line with `image:` and `alt:`. Upload your real photo, paste its file name or web address between the quotes, write one sentence for `alt:`, and save. See `media-assets.md`. When all photos are real, set `tempMediaNotice: false` so the "concept photos" notes disappear.
 
