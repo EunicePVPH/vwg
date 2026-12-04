@@ -10,7 +10,7 @@
 | 4–8 s | DANCE SPAIN · The Southern Spain Dance Immersion · Tour Architex logo |
 | 8–12 s | March 19–27, 2027 · map pins pop for Madrid, Granada, Murcia, Cartagena (no route is drawn, so no order is implied) |
 | 12–18 s | Find your rhythm. Four styles. Endless possibilities. Then Flamenco (stomps), Hip Hop (frozen poses), Latin (sway), Lyrical (flow) |
-| 18–22 s | Not your ordinary spring break. Open to all levels (crossing banners) |
+| 18–22 s | Not your ordinary spring break. A dance trip for students. Open to all levels (crossing banners) |
 | 22–26 s | Different cultures. Shared rhythm. Spain is your stage. (curtains open) |
 | 26–30 s | Your moment in the spotlight. The final dance showcase |
 | 30–34 s | **Payment plans available** |

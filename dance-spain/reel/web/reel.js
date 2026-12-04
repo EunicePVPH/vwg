@@ -231,7 +231,8 @@
   scene(18, 22, C.w, 'R', (el, fx) => {
     const sl = [slab(el, C.sand, 1800, 360, -300, 260, 8, -20)];
     const rows = [['NOT YOUR', 700, C.k, 'L', 0], ['ORDINARY', 860, C.k, 'R', .5], ['SPRING', 700, C.red, 'L', 1], ['BREAK.', 700, C.red, 'R', 1.5]];
-    const els = rows.map(r => txt(fx, r[0], { w: r[1], color: r[2] })); stackY(els, 650, 8);
+    const els = rows.map(r => txt(fx, r[0], { w: r[1], color: r[2] })); stackY(els, 555, 8);
+    const who = txt(fx, 'A dance trip for students', { cls: 'ui', size: 42, color: C.w, bg: C.k, pad: '18px 30px 18px 36px', cy: 1098, ls: '.08em' });
     const band = (txt0, bg, fg, cy, rot, speed, dir) => {
       const b = mk('abs', fx); b.style.cssText += ';left:540px;top:' + cy + 'px;width:1800px;height:112px;background:' + bg + ';overflow:hidden';
       const tr = mk('', b); tr.style.cssText = 'position:absolute;left:0;top:0;height:112px;display:flex;align-items:center;white-space:nowrap';
@@ -245,6 +246,7 @@
     return lt => {
       driftSlabs(sl, lt);
       els.forEach((e, i) => put(e, merge(enter(lt, rows[i][4], rows[i][3], { rot: rows[i][3] === 'L' ? -5 : 5 }), { s: 1 + .03 * hit(lt, [rows[i][4]], .4) })));
+      put(who, enter(lt, 1.7, 'D', { dist: 500, nobounce: true }));
       for (const [b, o, t0] of [[b1, 1, 2], [b2, -1, 2.5]]) {
         const p = clamp((lt - t0) / .4), e = eo3(p);
         b.tr.style.transform = 'translateX(' + (-((lt * b.speed) % b.hw) * b.dir - (b.dir < 0 ? b.hw : 0)) + 'px)';
