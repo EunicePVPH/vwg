@@ -39,25 +39,24 @@ STYLES = [
       'Flamenco shows in the Sacromonte caves and at a traditional tablao'],
      'Flamenco dancer in a class'),
     ('hiphop', 'Hip Hop', 'Explore choreography, creativity and contemporary dance culture.',
-     ['Hip hop workshop', 'Groups are matched by level, so beginners are welcome'],
+     ['Hip hop workshop'],
      'Students in a hip hop workshop'),
     ('latin', 'Latin', 'Discover rhythm, musicality, energy and connection through Latin dance.',
-     ['Latin dance class', 'Groups are matched by level, so beginners are welcome'],
+     ['Latin dance class'],
      'Dancers in a Latin dance class'),
     ('lyrical', 'Lyrical', 'Explore storytelling and emotional expression through movement.',
-     ['Lyrical dance class', 'Groups are matched by level, so beginners are welcome'],
+     ['Lyrical dance class'],
      'Students in a lyrical dance class'),
 ]
 
 EXPERIENCE = [
-    # (slot or None, colour, title, text, alt)
-    ('experience.classes', 'black', 'Train with professional dancers', 'Learn in real dance classes led by professional dancers.', 'Students training in a dance class'),
-    (None, 'red', 'Learn new techniques', 'Try flamenco, hip hop, Latin and lyrical, in groups matched to your level.', ''),
-    ('experience.rehearsals', 'orange', 'Dance alongside Spanish students', 'Share a joint class, a rehearsal and a performance with students from Spain.', 'Students rehearsing together'),
-    ('destinations.alhambra', 'char', 'Discover the history behind the movement', 'Hear the story of flamenco and visit places like the Alhambra.', 'The Alhambra in Granada'),
-    (None, 'sand', 'Rehearse and perform', 'Work toward a shared performance and a showcase rehearsal.', ''),
-    ('experience.showcase', 'red', 'Participate in a final showcase', 'Finish on stage, then celebrate with a farewell dinner.', 'Students performing at a dance showcase'),
-    (None, 'black', 'Build confidence and friendships', 'Try something new, support each other and head home with new friends.', ''),
+    # (slot or None, colour, title, text, alt)   Exchange and showcase have their own sections.
+    ('experience.classes', 'black', 'Train with professional dancers', 'Real classes, grouped by level and style. Build skill and confidence.', 'Students training in a dance class'),
+    (None, 'red', 'Try four styles', 'Flamenco, hip hop, Latin and lyrical. Find your own way to express yourself.', ''),
+    ('destinations.alhambra', 'char', 'Discover the story behind the movement', 'Learn the history of flamenco and walk through the Alhambra.', 'The Alhambra in Granada'),
+    (None, 'orange', 'Step into a new country', 'Explore Madrid, Granada and Murcia with your group and grow more independent.', ''),
+    (None, 'sand', 'Rehearse and perform as a team', 'Build teamwork and resilience, one rehearsal at a time.', ''),
+    (None, 'black', 'Come home with friends', 'International friendships and new confidence to take back to school.', ''),
 ]
 
 DESTINATIONS = [
@@ -117,17 +116,6 @@ ITINERARY = [
     (27, 'Sat', 'Madrid', 'Departure', [('', 'Departure', K_TRAVEL)]),
 ]
 
-BENEFITS = [
-    ('Confidence', 'Dance in front of new people and discover what you can do.'),
-    ('Creativity', 'Move, rehearse and create in four different dance styles.'),
-    ('Resilience', 'Try something hard, keep going and be proud of your progress.'),
-    ('Independence', 'Step out of your comfort zone in a new country.'),
-    ('Teamwork', 'Rehearse and perform together as one group.'),
-    ('Cultural understanding', 'See how dance, history and daily life connect in Spain.'),
-    ('International friendships', 'Dance with students from Spain and meet people your age.'),
-    ('Self-expression', 'Find new ways to tell your story through movement.'),
-]
-
 STEPS = [
     ('Register your interest', 'Fill in the short interest form on this page. It is not an application.', ''),
     ('Complete the application', 'Tour Architex will share the application with you.', 'Application requirements pending confirmation'),
@@ -151,16 +139,10 @@ FAQ = [
      '<p>Yes. The sample itinerary includes a final dance showcase and a farewell dinner. Details may change, and Tour Architex will confirm them.</p>'),
     ('Who will accompany the students?',
      '<p>Students travel with their own dance teacher. Other supervision details are still being confirmed. Please contact Tour Architex for the latest information.</p>'),
-    ('What cities will we visit?',
-     '<p>Madrid, Granada and Murcia, with an excursion to Cartagena.</p>'),
-    ('Is the itinerary final?',
-     '<p>No. The itinerary is preliminary. Activities, order and arrangements may change and are subject to confirmation by Tour Architex.</p>'),
     ('How much does the trip cost?',
      '<p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:%s">%s</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p>' % (MAIL, MAIL)),
     ('How do I apply?',
-     '<p>Start by registering your interest with the form on this page. Tour Architex will then share the application steps. The full application process is still being confirmed. Applications are reviewed, and accepted students receive payment instructions and next steps.</p>'),
-    ('What documents will I need?',
-     '<p>The full application requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form. Contact Tour Architex for guidance.</p>'),
+     '<p>Start with the interest form on this page. Tour Architex will then share the application steps. The full requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form.</p>'),
     ('How can parents contact Jose?',
      '<p>Email <a href="mailto:%s">%s</a> or call or text <a href="tel:+16469325834">(646) 932-5834</a>. You can also use the Request Parent Information button on this page.</p>' % (MAIL, MAIL)),
 ]
@@ -180,7 +162,6 @@ def gen_styles():
         out.append('<p class="ds-style__lead">%s</p>' % esc(lead))
         out.append('<p class="ds-style__label">In the sample itinerary</p>')
         out.append('<ul class="ds-style__list">%s</ul>' % ''.join('<li>%s</li>' % esc(i) for i in items))
-        out.append('<p class="ds-style__tag">Open to all levels</p>')
         out.append('<div class="ds-style__actions"><button class="ds-btn ds-style__video" type="button" data-ds-video="styles.%s" data-ds-vtitle="%s preview" hidden>Watch %s preview</button></div>' % (key, esc(name), esc(name)))
         out.append('</div></div></article>')
     out.append('</div>')
@@ -191,7 +172,7 @@ def gen_experience():
     out = []
     for n, (slot, color, title, text, alt) in enumerate(EXPERIENCE, 1):
         attrs = ' data-ds-slot="%s" data-ds-alt="%s"' % (slot, esc(alt)) if slot else ''
-        out.append('<div class="ds-tile ds-tile--%d ds-slot ds-c-%s ds-reveal"%s><span class="ds-tile__n">0%d</span><div><h3 class="ds-tile__t">%s</h3><p class="ds-tile__p">%s</p></div></div>' % (n, color, attrs, n, esc(title), esc(text)))
+        out.append('<div class="ds-tile ds-tile--%d ds-slot ds-c-%s ds-reveal" style="--d:%dms"%s><span class="ds-tile__n">0%d</span><div><h3 class="ds-tile__t">%s</h3><p class="ds-tile__p">%s</p></div></div>' % (n, color, (n % 2) * 90, attrs, n, esc(title), esc(text)))
     return '\n'.join(out)
 
 
@@ -200,8 +181,8 @@ def gen_destinations():
     total = len(DESTINATIONS)
     for n, (key, name, color, kicker, text, items, alt) in enumerate(DESTINATIONS, 1):
         out.append('<li class="ds-slide" role="group" aria-roledescription="slide" aria-label="%s, %d of %d">' % (esc(name), n, total))
-        out.append('<div class="ds-slide__media ds-slot ds-c-%s" data-ds-slot="destinations.%s" data-ds-alt="%s"><h3 class="ds-slide__city">%s</h3></div>' % (color, key, esc(alt), esc(name)))
-        out.append('<div class="ds-slide__body"><p class="ds-slide__kicker">%s</p><p>%s</p><ul class="ds-slide__list">%s</ul></div>' % (esc(kicker), esc(text), ''.join('<li>%s</li>' % esc(i) for i in items)))
+        out.append('<div class="ds-slide__media ds-slot ds-c-%s ds-wipe" data-ds-slot="destinations.%s" data-ds-alt="%s"><h3 class="ds-slide__city">%s</h3></div>' % (color, key, esc(alt), esc(name)))
+        out.append('<div class="ds-slide__body"><p class="ds-slide__kicker">%s</p><p>%s</p></div>' % (esc(kicker), esc(text)))
         out.append('</li>')
     return '\n'.join(out)
 
@@ -215,13 +196,6 @@ def gen_itinerary():
         lis = ''.join('<li><span class="ds-when">%s</span><span>%s <span class="ds-kind ds-kind--%s">%s</span></span></li>' % (esc(w), esc(t), k, KIND_LABEL[k]) for (w, t, k) in items)
         out.append('<div class="ds-acc__panel" id="ds-dayp-%d" role="region" aria-labelledby="ds-dayb-%d"><div class="ds-acc__inner"><ul class="ds-day__list">%s</ul></div></div>' % (day, day, lis))
         out.append('</li>')
-    return '\n'.join(out)
-
-
-def gen_benefits():
-    out = []
-    for n, (w, t) in enumerate(BENEFITS, 1):
-        out.append('<li class="ds-reveal" style="--d:%dms"><span class="ds-ben__n">0%d</span><h3 class="ds-ben__w">%s</h3><p class="ds-ben__p">%s</p></li>' % ((n % 2) * 80, n, esc(w), esc(t)))
     return '\n'.join(out)
 
 
@@ -246,7 +220,7 @@ def gen_faq():
 def build_body():
     b = read('body.html')
     for k, v in (('{{STYLES}}', gen_styles()), ('{{EXPERIENCE}}', gen_experience()), ('{{DESTINATIONS}}', gen_destinations()),
-                 ('{{ITINERARY}}', gen_itinerary()), ('{{BENEFITS}}', gen_benefits()), ('{{STEPS}}', gen_steps()), ('{{FAQ}}', gen_faq())):
+                 ('{{ITINERARY}}', gen_itinerary()), ('{{STEPS}}', gen_steps()), ('{{FAQ}}', gen_faq())):
         assert k in b, k
         b = b.replace(k, v)
     assert '{{' not in b

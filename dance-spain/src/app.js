@@ -32,7 +32,8 @@
     form: { mode: 'email', action: '', method: 'POST', extraFields: {} },
     countdown: { enabled: true, target: '2027-03-19T00:00:00+01:00' },
     layout: { fullWidth: true, stickyOffset: 0, loadGoogleFonts: true, showSlotLabels: false },
-    media: { logo: '', hero: { video: '', poster: '', images: [] }, artists: [] }
+    media: { logo: '', hero: { video: '', poster: '', images: [] }, artists: [] },
+    testimonials: [], designerBio: []
   };
   var C = merge(DEFAULTS, window.DANCE_SPAIN_2027_CONFIG || {});
   var K = C.contact;
@@ -127,6 +128,7 @@
     for (i = 0; i < parts.length; i++) { o = o && o[parts[i]]; }
     return o;
   }
+  var parEls = [];
   function setSlot(el, path) {
     var e = entry(path), url = '', alt = '';
     if (e && typeof e === 'object') { url = safeUrl(e.image); alt = e.alt || ''; } else if (typeof e === 'string') { url = safeUrl(e); }
@@ -138,11 +140,12 @@
     if (!url) { return; }
     var img = new Image();
     img.alt = alt || el.getAttribute('data-ds-alt') || '';
-    img.decoding = 'async'; img.loading = 'lazy';
+    img.decoding = 'async'; img.loading = 'lazy'; try { img.fetchPriority = 'low'; } catch (e0) {}
     img.onload = function () {
       el.classList.add('has-media');
       var art = el.closest ? el.closest('[data-ds-style]') : null;
       if (art) { art.classList.add('has-media'); }
+      if (el.hasAttribute('data-ds-par')) { parEls.push({ el: el, img: img }); queue(); }
       if (label && label.parentNode) { label.parentNode.removeChild(label); }
     };
     img.onerror = function () { if (img.parentNode) { img.parentNode.removeChild(img); } el.classList.remove('has-media'); };
@@ -258,7 +261,17 @@
       var span = rr.height - window.innerHeight, p = span > 0 ? (-rr.top) / span : 0;
       progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')';
     }
-    var line = off + sh + 120, current = null, i;
+    var i;
+    if (!reduce && parEls.length) {
+      var vh = window.innerHeight;
+      for (i = 0; i < parEls.length; i++) {
+        var pr0 = parEls[i].el.getBoundingClientRect();
+        if (pr0.bottom < -80 || pr0.top > vh + 80) { continue; }
+        var pr = ((pr0.top + pr0.height / 2) - vh / 2) / (vh / 2 + pr0.height / 2);
+        parEls[i].img.style.transform = 'translate3d(0,' + (pr * -5).toFixed(2) + '%,0) scale(1.12)';
+      }
+    }
+    var line = off + sh + 120, current = null;
     for (i = 0; i < spyLinks.length; i++) { if (spyLinks[i].t.getBoundingClientRect().top <= line) { current = spyLinks[i]; } }
     spyLinks.forEach(function (s) {
       var on = s === current;
@@ -286,7 +299,7 @@
 
   /* ---------- 7. scroll reveals ---------- */
   guard('reveal', function () {
-    var els = $$('.ds-reveal');
+    var els = $$('.ds-reveal, .ds-wipe');
     if (!hasIO || reduce) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -454,7 +467,7 @@
     });
     /* approved artist / dance school videos */
     var list = (C.media.artists || []).filter(function (a) { return a && safeUrl(a.video); });
-    var grid = $('[data-ds-artists-grid]'), empty = $('[data-ds-artists-empty]');
+    var grid = $('[data-ds-artists-grid]'), artSec = $('#ds-artists');
     if (list.length && grid) {
       list.forEach(function (a) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'ds-vcard';
@@ -469,8 +482,29 @@
         b.addEventListener('click', function () { openVideo(safeUrl(a.video), a.title || '', pu, b); });
         grid.appendChild(b);
       });
-      grid.hidden = false; if (empty) { empty.hidden = true; }
+      grid.hidden = false; if (artSec) { artSec.hidden = false; }
     }
+  });
+
+  /* ---------- 12b. optional text that appears only when you add verified content ---------- */
+  guard('voices', function () {
+    var sec = $('#ds-voices'), box = $('[data-ds-voices]'); if (!sec || !box) { return; }
+    var list = (C.testimonials || []).filter(function (t) { return t && String(t.quote || '').replace(/\s+/g, '') && String(t.name || '').replace(/\s+/g, ''); });
+    if (!list.length) { return; }
+    list.forEach(function (t) {
+      var f = document.createElement('figure'); f.className = 'ds-voice';
+      var b = document.createElement('blockquote'), p = document.createElement('p'); p.textContent = t.quote; b.appendChild(p); f.appendChild(b);
+      var c = document.createElement('figcaption'); c.textContent = t.name + (t.role ? ', ' + t.role : ''); f.appendChild(c);
+      box.appendChild(f);
+    });
+    sec.hidden = false;
+  });
+  guard('designerbio', function () {
+    var box = $('[data-ds-designer-bio]'); if (!box) { return; }
+    var list = (C.designerBio || []).filter(function (t) { return String(t || '').replace(/\s+/g, ''); });
+    if (!list.length) { return; }
+    list.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; box.appendChild(p); });
+    box.hidden = false;
   });
 
   /* ---------- 13. countdown to March 19, 2027 (Spain time) ---------- */

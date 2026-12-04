@@ -108,11 +108,15 @@ window.DANCE_SPAIN_2027_CONFIG = {
       lyrical:  { image: '', alt: '', video: '', poster: '' }
     },
 
-    /* DANCE EXPERIENCE — photo tiles in the editorial grid. */
+    /* DANCE EXPERIENCE — three big photos.
+       classes    : students in a dance class (small tile)
+       rehearsals : BIG photo for "Dance with students from Spain" (cultural exchange)
+       showcase   : BIG photo for "Finish on stage" (final showcase)
+       Tip: use wide photos (landscape or square) where the dancers are near the middle. */
     experience: {
-      classes:    { image: '', alt: '' },   /* students in a dance class */
-      rehearsals: { image: '', alt: '' },   /* joint rehearsals with Spanish students */
-      showcase:   { image: '', alt: '' }    /* a dance showcase */
+      classes:    { image: '', alt: '' },
+      rehearsals: { image: '', alt: '' },
+      showcase:   { image: '', alt: '' }
     },
 
     /* DESTINATIONS — also used for the Alhambra tile. */
@@ -128,9 +132,19 @@ window.DANCE_SPAIN_2027_CONFIG = {
     designer: { image: '', alt: 'Dr. José Luis Rodríguez, Tour Designer', video: '', poster: '' },
 
     /* ARTIST / DANCE SCHOOL VIDEOS — add ONLY approved, confirmed videos.
-       Until you add one, no names or profiles are shown on the page.
+       Until you add one, the whole "artists" section stays hidden. No names or profiles show.
        Example:
        { title: 'Welcome from our dance partner', video: 'https://youtu.be/XXXXXXXXXXX', poster: 'https://…/cover.jpg' } */
     artists: []
-  }
+  },
+
+  /* ---------- 7) OPTIONAL TEXT (hidden until you add VERIFIED content) ----------
+     testimonials : real quotes from past students or parents, with their written OK.
+                    Until you add one, the whole section stays hidden. Example:
+                    testimonials: [ { quote: 'Exact words they approved.', name: 'First name or initials', role: 'Parent' } ]
+     designerBio  : short, verified lines about Dr. Rodríguez (education, years in student
+                    travel). Until you add one, only the confirmed intro shows. Example:
+                    designerBio: [ 'One verified sentence per line.', 'Another verified sentence.' ] */
+  testimonials: [],
+  designerBio: []
 };

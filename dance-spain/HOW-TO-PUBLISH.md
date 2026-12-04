@@ -24,7 +24,16 @@ You can do all of this from your phone.
 - The page only changes things inside its own box (`#dance-spain-2027`). Your theme, header and footer are not touched.
 
 ## Add your photos and links
-See `media-assets.md`. Everything is in the SETTINGS block at the top. Leave a value as `''` if you do not have it yet.
+See `media-assets.md` (short steps for swapping image and video links). Everything is in the SETTINGS block at the top.
+Leave a value as `''` if you do not have it yet.
+
+## Update the Netlify test site (for phone review)
+Use `dance-spain-netlify-site.zip`. It holds one file, `index.html`.
+1. Open Netlify and your existing Dance Spain site.
+2. Go to **Deploys**. Tap **Browse to upload** (or drag the zip in).
+3. Pick the zip. Netlify publishes it in about a minute.
+4. Open the site link on your phone. It is set to **noindex** so search engines skip it while you review.
+To change photos on Netlify, open `index.html` in a text editor, change the links in the SETTINGS block, and upload again.
 
 ## The interest form
 By default, **Send My Interest** opens the visitor's email app with a ready message to JL@tourarchitex.com.
@@ -45,10 +54,12 @@ Try these in order:
 3. **Use your page builder's HTML or code widget** (for example in Elementor), and paste the whole file there.
 4. **Ask your web host or developer** to place `dance-spain-preview.html` at its own address, for example `tourarchitex.com/dance-spain/`, and link to it from your menu. Before they do, change `showSlotLabels: true` to `showSlotLabels: false` in its SETTINGS block, so the small "Photo slot" tags are off.
 
-## Before you go live (quick checklist)
-- [ ] Add approved photos (and videos). Get written permission for students and other schools.
+## Before you go live
+Open `CHECKLIST.md`. It lists every link, photo and detail that still needs your confirmation, and what I tested.
+Quick version:
+- [ ] Set up a real form tool, or accept that the form opens the visitor's email app.
+- [ ] Add approved photos and videos (written permission for students and other schools).
 - [ ] Upload a clean sample itinerary PDF (no "Semana Santa", no student limit) and add its link.
-- [ ] Add `applicationUrl` and `parentInfoUrl` when those pages are ready.
-- [ ] Add privacy and terms links if you have them.
-- [ ] Open the page on your phone. Tap the menu, swipe the carousel, open a FAQ, and try the form.
+- [ ] Add `applicationUrl`, `parentInfoUrl`, privacy and terms links when they are ready.
+- [ ] Open the page on your phone. Tap the menu, swipe the gallery, open a FAQ, and try the form.
 - [ ] Add prices, deadlines and accommodation **only** after Tour Architex confirms them.

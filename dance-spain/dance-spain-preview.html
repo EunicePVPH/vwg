@@ -128,11 +128,15 @@ window.DANCE_SPAIN_2027_CONFIG = {
       lyrical:  { image: '', alt: '', video: '', poster: '' }
     },
   //
-    /* DANCE EXPERIENCE — photo tiles in the editorial grid. */
+    /* DANCE EXPERIENCE — three big photos.
+       classes    : students in a dance class (small tile)
+       rehearsals : BIG photo for "Dance with students from Spain" (cultural exchange)
+       showcase   : BIG photo for "Finish on stage" (final showcase)
+       Tip: use wide photos (landscape or square) where the dancers are near the middle. */
     experience: {
-      classes:    { image: '', alt: '' },   /* students in a dance class */
-      rehearsals: { image: '', alt: '' },   /* joint rehearsals with Spanish students */
-      showcase:   { image: '', alt: '' }    /* a dance showcase */
+      classes:    { image: '', alt: '' },
+      rehearsals: { image: '', alt: '' },
+      showcase:   { image: '', alt: '' }
     },
   //
     /* DESTINATIONS — also used for the Alhambra tile. */
@@ -148,11 +152,21 @@ window.DANCE_SPAIN_2027_CONFIG = {
     designer: { image: '', alt: 'Dr. José Luis Rodríguez, Tour Designer', video: '', poster: '' },
   //
     /* ARTIST / DANCE SCHOOL VIDEOS — add ONLY approved, confirmed videos.
-       Until you add one, no names or profiles are shown on the page.
+       Until you add one, the whole "artists" section stays hidden. No names or profiles show.
        Example:
        { title: 'Welcome from our dance partner', video: 'https://youtu.be/XXXXXXXXXXX', poster: 'https://…/cover.jpg' } */
     artists: []
-  }
+  },
+  //
+  /* ---------- 7) OPTIONAL TEXT (hidden until you add VERIFIED content) ----------
+     testimonials : real quotes from past students or parents, with their written OK.
+                    Until you add one, the whole section stays hidden. Example:
+                    testimonials: [ { quote: 'Exact words they approved.', name: 'First name or initials', role: 'Parent' } ]
+     designerBio  : short, verified lines about Dr. Rodríguez (education, years in student
+                    travel). Until you add one, only the confirmed intro shows. Example:
+                    designerBio: [ 'One verified sentence per line.', 'Another verified sentence.' ] */
+  testimonials: [],
+  designerBio: []
 };
 </script>
 <style id="dance-spain-2027-css">
@@ -193,7 +207,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-sr{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0;}
 #dance-spain-2027 .ds-wrap{width:100%; max-width:calc(var(--ds-max) + var(--ds-pad)*2); margin:0 auto; padding-left:var(--ds-pad); padding-right:var(--ds-pad);}
 #dance-spain-2027 .ds-wrap--wide{max-width:calc(1560px + var(--ds-pad)*2);}
-#dance-spain-2027 .ds-sec{position:relative; padding:clamp(72px,11vw,148px) 0; scroll-margin-top:calc(var(--ds-nav-h-s) + var(--ds-offset));}
+#dance-spain-2027 .ds-sec{position:relative; padding:clamp(56px,9vw,124px) 0; scroll-margin-top:calc(var(--ds-nav-h-s) + var(--ds-offset));}
 #dance-spain-2027 .ds-sec--black{background:var(--ds-black); color:var(--ds-white);}
 #dance-spain-2027 .ds-sec--red{background:var(--ds-red); color:#fff;}
 #dance-spain-2027 .ds-eyebrow{font-size:14px; line-height:1.3; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--ds-red); margin-bottom:18px;}
@@ -210,7 +224,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-ulink:hover{text-decoration-color:currentColor; opacity:.82;}
 #dance-spain-2027 .ds-linkbtn{font-size:15px; font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; min-height:44px; padding:0 4px;}
 #dance-spain-2027 .ds-linkbtn:hover{color:var(--ds-red);}
-#dance-spain-2027 .ds-intro__grid,#dance-spain-2027 .ds-itin__grid,#dance-spain-2027 .ds-designer__grid,#dance-spain-2027 .ds-artists__grid,#dance-spain-2027 .ds-parents__grid,#dance-spain-2027 .ds-faq__grid,#dance-spain-2027 .ds-join__grid,#dance-spain-2027 .ds-foot__grid{grid-template-columns:minmax(0,1fr);}
+#dance-spain-2027 .ds-intro__grid,#dance-spain-2027 .ds-feat__grid,#dance-spain-2027 .ds-itin__grid,#dance-spain-2027 .ds-designer__grid,#dance-spain-2027 .ds-parents__grid,#dance-spain-2027 .ds-faq__grid,#dance-spain-2027 .ds-join__grid,#dance-spain-2027 .ds-foot__grid{grid-template-columns:minmax(0,1fr);}
 #dance-spain-2027 .ds-btn{display:inline-flex; align-items:center; justify-content:center; gap:.6em; min-height:56px; padding:0 30px; font-family:var(--ds-body); font-size:15px; font-weight:800; line-height:1.1; letter-spacing:.09em; text-transform:uppercase; text-align:center; border:2px solid transparent; cursor:pointer; text-decoration:none; transition:transform .25s var(--ds-ease),background-color .2s,color .2s,border-color .2s; -webkit-tap-highlight-color:transparent;}
 #dance-spain-2027 .ds-btn:hover{transform:translateY(-2px);}
 #dance-spain-2027 .ds-btn:active{transform:translateY(0);}
@@ -283,26 +297,39 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-hero__parents a:hover{text-decoration-color:var(--ds-red);}
 #dance-spain-2027 .ds-hero__date{position:relative; background:var(--ds-red); color:#fff; padding:24px var(--ds-pad) 28px;}
 #dance-spain-2027 .ds-hero__dates{font-family:var(--ds-display); font-size:clamp(60px,17vw,100px); line-height:.95; text-transform:uppercase;}
-#dance-spain-2027 .ds-hero__dates small{display:inline-block; font-size:.4em; letter-spacing:.04em; margin-left:.35em; vertical-align:baseline;}
+#dance-spain-2027 .ds-hero__mo{display:block; font-family:var(--ds-body); font-size:15px; font-weight:800; line-height:1.2; letter-spacing:.18em; margin-bottom:8px;}
+#dance-spain-2027 .ds-hero__num{letter-spacing:.012em; white-space:nowrap;}
+#dance-spain-2027 .ds-hero__num i{font-size:.5em; font-style:normal; margin-left:-.17em;}
+#dance-spain-2027 .ds-hero__dash{display:inline-block; font-weight:400; margin:0 .09em; transform:scaleX(1.55);}
+#dance-spain-2027 .ds-hero__yr{font-size:.4em; letter-spacing:.05em; margin-left:.1em;}
 #dance-spain-2027 .ds-hero__cities{font-size:15px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-top:10px;}
-#dance-spain-2027 .ds-hero__levels{display:inline-block; margin-top:12px; font-size:14px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; background:#fff; color:var(--ds-red); padding:7px 12px;}
+#dance-spain-2027 .ds-hero__levels{align-self:flex-start; display:inline-block; margin-top:12px; font-size:14px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; background:#fff; color:var(--ds-red); padding:7px 12px;}
 @media (min-width:640px){#dance-spain-2027 .ds-hero__ctas{flex-direction:row; max-width:none;}
 #dance-spain-2027 .ds-hero__ctas .ds-btn{min-width:240px;}}
 @media (min-width:900px){#dance-spain-2027 .ds-hero__inner{padding-top:56px; padding-bottom:64px;}
 #dance-spain-2027 .ds-hero__title{font-size:clamp(150px,min(17.5vw,24.5vh),300px);}
 #dance-spain-2027 .ds-hero__hook{font-size:16px; margin-bottom:18px;}
 #dance-spain-2027 .ds-hero__sub span{font-size:16px; padding:15px 42px 15px 22px;}
-#dance-spain-2027 .ds-hero__date{position:absolute; right:0; bottom:0; width:min(34vw,500px); display:flex; flex-direction:column; justify-content:flex-end; padding:40px 48px 44px 150px; clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);}
+#dance-spain-2027 .ds-hero__date{position:absolute; right:0; bottom:0; width:clamp(380px,36vw,560px); display:flex; flex-direction:column; justify-content:flex-end; padding:40px 40px 44px calc(clamp(380px,36vw,560px)*.24 + 28px); clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);}
 #dance-spain-2027 .ds-hero:not(.has-media) .ds-hero__date{top:0; padding-top:56px;}
-#dance-spain-2027 .ds-hero__dates{font-size:clamp(84px,8.4vw,132px);}
-#dance-spain-2027 .ds-hero__dates small{display:block; margin:.12em 0 0; font-size:.34em; letter-spacing:.08em;}}
-@media (min-width:1500px){#dance-spain-2027 .ds-hero__date{width:560px;}}
+#dance-spain-2027 .ds-hero__dates{font-size:clamp(56px,8vw,128px);}
+#dance-spain-2027 .ds-hero__mo{font-size:16px; margin-bottom:10px;}
+#dance-spain-2027 .ds-hero__yr{display:block; margin:.1em 0 0; font-size:.34em; letter-spacing:.08em;}}
 @keyframes ds-rise{from{ opacity:0; transform:translateY(36px); } to{ opacity:1; transform:none; }}
 @keyframes ds-kb{from{ transform:scale(1); } to{ transform:scale(1.07); }}
 @keyframes ds-marq{from{ transform:translateX(0); } to{ transform:translateX(-50%); }}
 #dance-spain-2027.ds-js .ds-in{opacity:0; animation:ds-rise .95s var(--ds-ease) calc(var(--i,0)*110ms + 120ms) forwards;}
 #dance-spain-2027.ds-js .ds-reveal{opacity:0; transform:translateY(34px); transition:opacity .85s ease,transform .85s var(--ds-ease); transition-delay:var(--d,0ms);}
 #dance-spain-2027.ds-js .ds-reveal.is-in{opacity:1; transform:none;}
+#dance-spain-2027.ds-js .ds-h2.ds-reveal{transform:translateY(.32em); transition:opacity .8s ease,transform 1s var(--ds-ease); transition-delay:var(--d,0ms);}
+#dance-spain-2027.ds-js .ds-h2.ds-reveal.is-in{transform:none;}
+#dance-spain-2027.ds-js .ds-wipe{opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .95s var(--ds-ease);}
+#dance-spain-2027.ds-js .ds-wipe.is-in{opacity:1; transform:none;}
+#dance-spain-2027.ds-js .ds-wipe > img,#dance-spain-2027.ds-js .ds-wipe > .ds-feat__stamp,#dance-spain-2027.ds-js .ds-wipe > .ds-slide__city{clip-path:inset(0 0 100% 0); transition:clip-path 1.1s var(--ds-ease) .1s,transform 1.8s var(--ds-ease);}
+#dance-spain-2027.ds-js .ds-wipe.is-in > img,#dance-spain-2027.ds-js .ds-wipe.is-in > .ds-feat__stamp,#dance-spain-2027.ds-js .ds-wipe.is-in > .ds-slide__city{clip-path:inset(0 0 0 0);}
+#dance-spain-2027.ds-js .ds-wipe:not([data-ds-par]) > img{transform:scale(1.14);}
+#dance-spain-2027.ds-js .ds-wipe.is-in:not([data-ds-par]) > img{transform:scale(1);}
+#dance-spain-2027.ds-js .ds-wipe.is-in.has-media:not([data-ds-par]):hover > img{transform:scale(1.045); transition-duration:1.1s,.9s;}
 #dance-spain-2027 .ds-marquee{position:relative; background:var(--ds-red); color:#fff; overflow:hidden;}
 #dance-spain-2027 .ds-marquee__track{display:flex; width:max-content; animation:ds-marq 34s linear infinite; will-change:transform;}
 #dance-spain-2027 .ds-marquee__group{display:flex; flex:none; align-items:center;}
@@ -312,12 +339,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 @media (hover:hover){#dance-spain-2027 .ds-marquee__track:hover{animation-play-state:paused;}}
 #dance-spain-2027 .ds-marquee__btn{position:absolute; right:12px; bottom:10px; z-index:2; min-height:44px; padding:0 16px; background:var(--ds-black); color:#fff; font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;}
 #dance-spain-2027 .ds-marquee__btn:hover{background:#fff; color:var(--ds-red);}
-#dance-spain-2027 .ds-intro__grid{display:grid; gap:56px;}
-#dance-spain-2027 .ds-intro__list{margin-top:34px;}
-#dance-spain-2027 .ds-intro__list li{display:grid; gap:2px; padding:16px 0; border-top:1px solid var(--ds-line);}
-#dance-spain-2027 .ds-intro__list li:last-child{border-bottom:1px solid var(--ds-line);}
-#dance-spain-2027 .ds-intro__list strong{font-family:var(--ds-display); font-weight:400; font-size:clamp(24px,3vw,30px); text-transform:uppercase; letter-spacing:.01em; line-height:1.1;}
-#dance-spain-2027 .ds-intro__list span{color:var(--ds-muted);}
+#dance-spain-2027 .ds-intro__grid{display:grid; gap:44px;}
 #dance-spain-2027 .ds-intro__stats{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 #dance-spain-2027 .ds-stat{aspect-ratio:1/1; padding:clamp(16px,2.6vw,30px); display:flex; flex-direction:column; justify-content:space-between;}
 #dance-spain-2027 .ds-stat b{font-family:var(--ds-display); font-weight:400; font-size:clamp(96px,26vw,230px); line-height:.8;}
@@ -326,7 +348,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-stat--black{background:var(--ds-black); color:#fff;}
 #dance-spain-2027 .ds-stat--orange{background:var(--ds-orange); color:#fff;}
 #dance-spain-2027 .ds-stat--sand{background:var(--ds-sand); color:var(--ds-black);}
-#dance-spain-2027 .ds-stat:nth-child(even){margin-top:clamp(24px,6vw,64px);}
+#dance-spain-2027 .ds-stat:nth-child(even){margin-top:clamp(18px,5vw,56px);}
 @media (min-width:960px){#dance-spain-2027 .ds-stat b{font-size:clamp(110px,11.5vw,170px);}}
 @media (min-width:960px){#dance-spain-2027 .ds-intro__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(48px,6vw,96px); align-items:start;}}
 #dance-spain-2027 .ds-slot{position:relative; overflow:hidden; background:var(--ds-black); color:#fff; isolation:isolate;}
@@ -371,7 +393,6 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-style__list li{position:relative; padding:6px 0 6px 22px; font-size:16px; line-height:1.45;}
 #dance-spain-2027 .ds-style__list li::before{content:''; position:absolute; left:0; top:15px; width:10px; height:10px; background:currentColor;}
 #dance-spain-2027 .ds-style__label{margin:22px 0 0; font-size:14px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;}
-#dance-spain-2027 .ds-style__tag{display:inline-block; margin:20px 0 0; font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; border:2px solid currentColor; padding:6px 12px;}
 #dance-spain-2027 .ds-style__actions{margin:20px 0 0; padding-bottom:30px;}
 #dance-spain-2027 .ds-style__inner > :first-child{padding-top:4px;}
 #dance-spain-2027 .ds-style__actions .ds-btn{min-height:52px;}
@@ -395,20 +416,20 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027.ds-js .ds-style__inner{padding:0; overflow:visible; max-width:30em;}
 #dance-spain-2027.ds-js .ds-style__actions{padding-bottom:0;}}
 #dance-spain-2027 .ds-mosaic{display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin-top:clamp(32px,5vw,56px);}
-#dance-spain-2027 .ds-tile{position:relative; display:flex; flex-direction:column; justify-content:space-between; min-height:280px; padding:clamp(20px,2.6vw,34px);}
+#dance-spain-2027 .ds-tile{position:relative; display:flex; flex-direction:column; justify-content:space-between; min-height:260px; padding:clamp(20px,2.6vw,34px);}
 #dance-spain-2027 .ds-tile__n{font-size:15px; font-weight:800; letter-spacing:.12em;}
 #dance-spain-2027 .ds-tile__t{font-family:var(--ds-display); font-weight:400; text-transform:uppercase; font-size:clamp(36px,9vw,56px); line-height:.98; letter-spacing:.005em; margin-top:34px;}
 #dance-spain-2027 .ds-tile__p{margin-top:12px; font-size:16px; line-height:1.5; max-width:30em;}
 @media (min-width:640px){#dance-spain-2027 .ds-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));}
-#dance-spain-2027 .ds-tile--1,#dance-spain-2027 .ds-tile--7{grid-column:1 / -1;}}
+#dance-spain-2027 .ds-tile--1,#dance-spain-2027 .ds-tile--6{grid-column:1 / -1;}}
 @media (min-width:1000px){#dance-spain-2027 .ds-mosaic{grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px;}
 #dance-spain-2027 .ds-tile{min-height:340px;}
 #dance-spain-2027 .ds-tile__t{font-size:clamp(38px,4.2vw,66px);}
 #dance-spain-2027 .ds-tile--1{grid-column:span 7; min-height:440px;}
 #dance-spain-2027 .ds-tile--2{grid-column:span 5; min-height:440px;}
-#dance-spain-2027 .ds-tile--3,#dance-spain-2027 .ds-tile--4,#dance-spain-2027 .ds-tile--5{grid-column:span 4;}
-#dance-spain-2027 .ds-tile--6{grid-column:span 5; min-height:420px;}
-#dance-spain-2027 .ds-tile--7{grid-column:span 7; min-height:420px;}}
+#dance-spain-2027 .ds-tile--3{grid-column:span 5; min-height:400px;}
+#dance-spain-2027 .ds-tile--4{grid-column:span 7; min-height:400px;}
+#dance-spain-2027 .ds-tile--5,#dance-spain-2027 .ds-tile--6{grid-column:span 6; min-height:360px;}}
 #dance-spain-2027 .ds-dest__head{display:flex; flex-direction:column; gap:24px; margin-bottom:clamp(30px,5vw,56px);}
 #dance-spain-2027 .ds-carousel__ctrl{display:flex; align-items:center; gap:10px;}
 #dance-spain-2027 .ds-carousel__count{font-family:var(--ds-display); font-size:30px; letter-spacing:.04em; margin-right:12px; min-width:76px;}
@@ -424,9 +445,6 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-slide__city{font-family:var(--ds-display); font-weight:400; font-size:clamp(64px,19vw,116px); line-height:.9; text-transform:uppercase; letter-spacing:.005em; color:inherit;}
 #dance-spain-2027 .ds-slide__body{padding:clamp(20px,3vw,30px); flex:1;}
 #dance-spain-2027 .ds-slide__kicker{font-size:14px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ds-red); margin-bottom:10px;}
-#dance-spain-2027 .ds-slide__list{margin-top:14px;}
-#dance-spain-2027 .ds-slide__list li{position:relative; padding:5px 0 5px 20px; font-size:16px; line-height:1.45;}
-#dance-spain-2027 .ds-slide__list li::before{content:''; position:absolute; left:0; top:14px; width:9px; height:9px; background:var(--ds-red);}
 @media (min-width:900px){#dance-spain-2027 .ds-dest__head{flex-direction:row; align-items:flex-end; justify-content:space-between;}
 #dance-spain-2027 .ds-slide{width:clamp(440px,38vw,560px);}
 #dance-spain-2027 .ds-slide__media{aspect-ratio:4/3.4;}}
@@ -464,11 +482,6 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-day__list li{grid-template-columns:minmax(0,1fr); gap:2px;}}
 @media (min-width:1000px){#dance-spain-2027 .ds-itin__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(50px,6vw,96px); align-items:start;}
 #dance-spain-2027 .ds-itin__intro{position:sticky; top:calc(var(--ds-nav-h-s) + var(--ds-offset) + 28px);}}
-#dance-spain-2027 .ds-artists__grid{display:grid; gap:40px; align-items:start;}
-#dance-spain-2027 .ds-artists__panel{background:var(--ds-char); padding:clamp(24px,3.4vw,40px);}
-#dance-spain-2027 .ds-artists__title{font-family:var(--ds-display); font-size:clamp(30px,4vw,42px); text-transform:uppercase; line-height:1.05; margin-bottom:12px;}
-#dance-spain-2027 .ds-artists__panel p + p,#dance-spain-2027 .ds-artists__panel p + a{margin-top:12px;}
-#dance-spain-2027 .ds-artists__panel .ds-btn{margin-top:22px;}
 #dance-spain-2027 .ds-vgrid{display:grid; gap:14px; grid-template-columns:minmax(0,1fr); margin-top:clamp(36px,5vw,64px);}
 #dance-spain-2027 .ds-vcard{position:relative; display:flex; flex-direction:column; justify-content:flex-end; width:100%; min-height:300px; padding:22px; text-align:left; background:var(--ds-char); color:#fff; overflow:hidden; isolation:isolate;}
 #dance-spain-2027 .ds-vcard > img{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .9s var(--ds-ease);}
@@ -477,21 +490,36 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-vcard__play{align-self:flex-start; background:var(--ds-red); color:#fff; font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:10px 16px; margin-bottom:14px;}
 #dance-spain-2027 .ds-vcard__title{font-family:var(--ds-display); font-size:clamp(26px,3.4vw,34px); line-height:1.05; text-transform:uppercase;}
 @media (min-width:700px){#dance-spain-2027 .ds-vgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media (min-width:1000px){#dance-spain-2027 .ds-artists__grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:80px;}
-#dance-spain-2027 .ds-vgrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-#dance-spain-2027 .ds-ben{margin-top:clamp(34px,5vw,60px); display:grid; grid-template-columns:minmax(0,1fr); border-top:3px solid #fff;}
-#dance-spain-2027 .ds-ben li{display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 14px; padding:22px 0 24px; border-bottom:1px solid rgba(255,255,255,.55);}
-#dance-spain-2027 .ds-ben__n{font-size:15px; font-weight:800; letter-spacing:.1em; padding-top:10px;}
-#dance-spain-2027 .ds-ben__w{font-family:var(--ds-display); font-weight:400; font-size:clamp(38px,9vw,68px); line-height:.98; text-transform:uppercase; letter-spacing:.005em; overflow-wrap:break-word;}
-#dance-spain-2027 .ds-ben__p{grid-column:2; font-size:17px; max-width:28em;}
-@media (min-width:900px){#dance-spain-2027 .ds-ben{grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(40px,6vw,96px);}
-#dance-spain-2027 .ds-ben li{grid-template-columns:52px minmax(0,1fr);}}
+@media (min-width:1000px){#dance-spain-2027 .ds-vgrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+#dance-spain-2027 .ds-feat__grid{display:grid; gap:34px; align-items:center;}
+#dance-spain-2027 .ds-feat__media{position:relative; width:100%; aspect-ratio:4/5; display:flex; align-items:flex-end; padding:clamp(18px,3vw,32px);}
+#dance-spain-2027 .ds-feat__media > img{transition:none; will-change:transform;}
+#dance-spain-2027 .ds-feat__media.has-media::before{display:none;}
+#dance-spain-2027 .ds-feat__stamp{font-family:var(--ds-display); font-size:clamp(72px,22vw,150px); line-height:.9; text-transform:uppercase; letter-spacing:.005em;}
+#dance-spain-2027 .ds-feat__media.has-media .ds-feat__stamp{display:none;}
+#dance-spain-2027 .ds-feat__steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:26px 0 0; counter-reset:fs;}
+#dance-spain-2027 .ds-feat__steps li{counter-increment:fs;}
+#dance-spain-2027 .ds-feat__steps li::before{content:'0' counter(fs); display:block; font-size:14px; font-weight:800; letter-spacing:.12em; margin-bottom:6px;}
+#dance-spain-2027 .ds-feat__steps b{display:block; font-family:var(--ds-display); font-weight:400; font-size:clamp(21px,5.7vw,40px); line-height:1; text-transform:uppercase; letter-spacing:.005em;}
+#dance-spain-2027 .ds-feat__steps span{display:block; font-size:15px; line-height:1.4; margin-top:6px;}
+#dance-spain-2027 .ds-fine--onred{color:rgba(255,255,255,.94);}
+@media (min-width:900px){#dance-spain-2027 .ds-feat__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(48px,7vw,110px);}
+#dance-spain-2027 .ds-feat__media{aspect-ratio:1/1.05;}
+#dance-spain-2027 .ds-feat__steps b{font-size:clamp(26px,2.8vw,40px);}}
+#dance-spain-2027 .ds-voices__list{display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(28px,4vw,52px); margin-top:clamp(26px,4vw,48px);}
+#dance-spain-2027 .ds-voice{margin:0; padding:0;}
+#dance-spain-2027 .ds-voice blockquote{margin:0; padding:0; border:0; background:none; font-style:normal; quotes:none; color:inherit; box-shadow:none;}
+#dance-spain-2027 .ds-voice blockquote::before,#dance-spain-2027 .ds-voice blockquote::after{content:none; display:none;}
+#dance-spain-2027 .ds-voice blockquote p{margin:0; color:inherit; font-style:normal; font-family:var(--ds-display); font-size:clamp(30px,6.4vw,54px); line-height:1.08; text-transform:uppercase; letter-spacing:.005em;}
+#dance-spain-2027 .ds-voice figcaption{margin-top:14px; font-size:15px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;}
+@media (min-width:900px){#dance-spain-2027 .ds-voices__list{grid-template-columns:repeat(2,minmax(0,1fr));}}
 #dance-spain-2027 .ds-designer__grid{display:grid; gap:40px; align-items:center;}
 #dance-spain-2027 .ds-designer__slot{aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; width:100%; max-width:520px;}
 #dance-spain-2027 .ds-designer__mono{font-family:var(--ds-display); font-size:clamp(110px,28vw,210px); line-height:1; letter-spacing:.02em; color:var(--ds-black); opacity:.9;}
 #dance-spain-2027 .ds-designer__slot.has-media .ds-designer__mono{display:none;}
 #dance-spain-2027 .ds-designer__play{margin-top:12px;}
-#dance-spain-2027 .ds-designer__role{font-size:15px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ds-red); margin:-8px 0 22px;}
+#dance-spain-2027 .ds-designer__role{display:inline-block; background:var(--ds-red); color:#fff; font-size:14px; font-weight:800; line-height:1.3; letter-spacing:.12em; text-transform:uppercase; padding:7px 14px; margin:0 0 24px;}
+#dance-spain-2027 .ds-designer__bio p{max-width:34em; margin-bottom:14px;}
 #dance-spain-2027 .ds-designer__contact{display:flex; flex-direction:column; gap:12px; margin-top:28px; max-width:440px;}
 @media (min-width:900px){#dance-spain-2027 .ds-designer__grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(48px,7vw,110px);}
 #dance-spain-2027 .ds-designer__contact{flex-direction:row; max-width:none; flex-wrap:wrap;}}
@@ -504,6 +532,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-confirm ul{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;}
 #dance-spain-2027 .ds-confirm li{background:var(--ds-sand); padding:5px 12px; font-weight:600; font-size:16px;}
 #dance-spain-2027 .ds-confirm p:last-child{margin:0; font-size:16px;}
+#dance-spain-2027 .ds-parents__contact{margin:16px 0 0 !important; font-size:16px;}
 #dance-spain-2027 .ds-parents__list > div{padding:20px 0; border-top:1px solid rgba(16,16,16,.22);}
 #dance-spain-2027 .ds-parents__list > div:last-child{border-bottom:1px solid rgba(16,16,16,.22);}
 #dance-spain-2027 .ds-parents__list dt{font-weight:800; font-size:19px; line-height:1.3; margin-bottom:6px;}
@@ -614,6 +643,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 #dance-spain-2027 .ds-modal__title:empty{display:none;}
 #dance-spain-2027 .ds-modal__fallback{position:absolute; top:0; left:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; text-align:center; padding:20px;}
 @media (prefers-reduced-motion:reduce){#dance-spain-2027.ds-js .ds-in,#dance-spain-2027.ds-js .ds-reveal{opacity:1 !important; transform:none !important; animation:none !important; transition:none !important;}
+#dance-spain-2027.ds-js .ds-wipe,#dance-spain-2027.ds-js .ds-wipe > img,#dance-spain-2027.ds-js .ds-wipe > .ds-feat__stamp,#dance-spain-2027.ds-js .ds-wipe > .ds-slide__city{opacity:1 !important; clip-path:none !important; transform:none !important; transition:none !important;}
 #dance-spain-2027 .ds-marquee__track{animation:none !important; width:auto; justify-content:center; flex-wrap:wrap;}
 #dance-spain-2027 .ds-marquee__group + .ds-marquee__group{display:none;}
 #dance-spain-2027 .ds-marquee__group{flex-wrap:wrap; justify-content:center;}
@@ -630,8 +660,8 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-nav__bar">
 <a class="ds-nav__logo" href="https://tourarchitex.com/" data-ds-link="website" aria-label="Tour Architex &amp; Associates, Inc. website"><span class="ds-logo" role="img" aria-label="Tour Architex &amp; Associates, Inc."></span></a>
 <nav class="ds-nav__links" id="ds-menu" aria-label="Dance Spain sections">
-<a href="#ds-experience">Experience</a>
 <a href="#ds-styles">Dance Styles</a>
+<a href="#ds-exchange">Experience</a>
 <a href="#ds-destinations">Destinations</a>
 <a href="#ds-itinerary">Itinerary</a>
 <a href="#ds-parents">For Parents</a>
@@ -648,7 +678,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-hero__scrim" aria-hidden="true"></div>
 <div class="ds-hero__inner">
 <p class="ds-hero__hook ds-in" style="--i:0">Ready to dance across Southern Spain?</p>
-<h1 class="ds-hero__title" id="ds-h-hero"><span class="ds-in" style="--i:1">Dance</span><span class="ds-hero__spain ds-in" style="--i:2">Spain</span></h1>
+<h1 class="ds-hero__title" id="ds-h-hero"><span class="ds-in" style="--i:1">Dance</span> <span class="ds-hero__spain ds-in" style="--i:2">Spain</span></h1>
 <p class="ds-hero__sub ds-in" style="--i:3"><span>The Southern Spain Dance Immersion</span></p>
 <div class="ds-hero__ctas ds-in" style="--i:4" data-ds-hero-ctas>
 <a class="ds-btn ds-btn--red" href="#ds-join">Register Your Interest</a>
@@ -657,7 +687,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <p class="ds-hero__parents ds-in" style="--i:5"><a href="#ds-parents">For Parents <span aria-hidden="true">&rarr;</span></a></p>
 </div>
 <div class="ds-hero__date ds-in" style="--i:6">
-<p class="ds-hero__dates"><span class="ds-sr">March </span>19&ndash;27<small>March 2027</small></p>
+<p class="ds-hero__dates"><span class="ds-hero__mo">March</span> <span class="ds-hero__num">19<b class="ds-hero__dash">&ndash;</b>27<i>,</i></span> <span class="ds-hero__yr">2027</span></p>
 <p class="ds-hero__cities">Madrid &middot; Granada &middot; Murcia</p>
 <p class="ds-hero__levels">Open to all levels</p>
 </div>
@@ -674,18 +704,10 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-intro__copy">
 <p class="ds-eyebrow ds-reveal">Not your ordinary spring break</p>
 <h2 class="ds-h2 ds-reveal" id="ds-h-intro">Different country. <span class="ds-t-red">New rhythms.</span> Your next adventure.</h2>
-<p class="ds-lead ds-reveal">Dance Spain mixes real dance classes with real travel. In nine days you will move to flamenco, hip hop, Latin and lyrical, explore historic Spanish cities, dance with students from Spain and finish on stage with a final showcase.</p>
-<p class="ds-reveal">It is dance education, travel, creativity, international friendships and cultural discovery in one trip. And you do not need any experience. Dance Spain is open to all levels.</p>
-<ul class="ds-intro__list ds-reveal">
-<li><strong>Dance education</strong><span>Classes with professional dancers, grouped by level and style.</span></li>
-<li><strong>Travel</strong><span>Madrid, Granada and Murcia, with an excursion to Cartagena.</span></li>
-<li><strong>Creativity</strong><span>Learn, rehearse and perform together.</span></li>
-<li><strong>International friendships</strong><span>Dance side by side with Spanish students.</span></li>
-<li><strong>Cultural discovery</strong><span>The Alhambra, flamenco shows and historic city walks.</span></li>
-</ul>
+<p class="ds-lead ds-reveal">Real dance classes. Real travel. Four styles, three cities, students from Spain and a final showcase on stage. No experience needed.</p>
 </div>
 <div class="ds-intro__stats" role="list" aria-label="Dance Spain at a glance">
-<div class="ds-stat ds-stat--red ds-reveal" role="listitem"><b>9</b><span>days in Spain<br>Mar 19&ndash;27, 2027</span></div>
+<div class="ds-stat ds-stat--red ds-reveal" role="listitem"><b>9</b><span>days in Spain<br>March 19&ndash;27, 2027</span></div>
 <div class="ds-stat ds-stat--black ds-reveal" style="--d:90ms" role="listitem"><b>3</b><span>cities, plus a trip to Cartagena</span></div>
 <div class="ds-stat ds-stat--orange ds-reveal" style="--d:180ms" role="listitem"><b>4</b><span>dance styles</span></div>
 <div class="ds-stat ds-stat--sand ds-reveal" style="--d:270ms" role="listitem"><b>1</b><span>final dance showcase</span></div>
@@ -697,7 +719,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <p class="ds-eyebrow ds-reveal">Explore your dance style</p>
 <h2 class="ds-h2 ds-reveal" id="ds-h-styles">Four styles. One unforgettable experience.</h2>
 <p class="ds-open ds-reveal"><span><strong>Open to all levels.</strong> No experience needed.</span></p>
-<p class="ds-note-line ds-reveal">Classes are grouped by level and style. Tap a style to explore it.</p>
+<p class="ds-note-line ds-reveal">Classes are grouped by level and style. Tap a style to explore.</p>
 </div>
 <div class="ds-wrap ds-wrap--wide ds-reveal">
 <div class="ds-stylelist" data-ds-styles>
@@ -708,7 +730,6 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <p class="ds-style__lead">Discover Spanish traditions, rhythm, technique and expressive movement.</p>
 <p class="ds-style__label">In the sample itinerary</p>
 <ul class="ds-style__list"><li>Flamenco class: technique and rhythm</li><li>Flamenco masterclass with a flamenco artist, plus a talk on the history of flamenco</li><li>Flamenco shows in the Sacromonte caves and at a traditional tablao</li></ul>
-<p class="ds-style__tag">Open to all levels</p>
 <div class="ds-style__actions"><button class="ds-btn ds-style__video" type="button" data-ds-video="styles.flamenco" data-ds-vtitle="Flamenco preview" hidden>Watch Flamenco preview</button></div>
 </div></div></article>
 <article class="ds-style ds-style--hiphop" data-ds-style>
@@ -717,8 +738,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-style__panel" id="ds-panel-hiphop" role="region" aria-labelledby="ds-tab-hiphop"><div class="ds-style__inner">
 <p class="ds-style__lead">Explore choreography, creativity and contemporary dance culture.</p>
 <p class="ds-style__label">In the sample itinerary</p>
-<ul class="ds-style__list"><li>Hip hop workshop</li><li>Groups are matched by level, so beginners are welcome</li></ul>
-<p class="ds-style__tag">Open to all levels</p>
+<ul class="ds-style__list"><li>Hip hop workshop</li></ul>
 <div class="ds-style__actions"><button class="ds-btn ds-style__video" type="button" data-ds-video="styles.hiphop" data-ds-vtitle="Hip Hop preview" hidden>Watch Hip Hop preview</button></div>
 </div></div></article>
 <article class="ds-style ds-style--latin" data-ds-style>
@@ -727,8 +747,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-style__panel" id="ds-panel-latin" role="region" aria-labelledby="ds-tab-latin"><div class="ds-style__inner">
 <p class="ds-style__lead">Discover rhythm, musicality, energy and connection through Latin dance.</p>
 <p class="ds-style__label">In the sample itinerary</p>
-<ul class="ds-style__list"><li>Latin dance class</li><li>Groups are matched by level, so beginners are welcome</li></ul>
-<p class="ds-style__tag">Open to all levels</p>
+<ul class="ds-style__list"><li>Latin dance class</li></ul>
 <div class="ds-style__actions"><button class="ds-btn ds-style__video" type="button" data-ds-video="styles.latin" data-ds-vtitle="Latin preview" hidden>Watch Latin preview</button></div>
 </div></div></article>
 <article class="ds-style ds-style--lyrical" data-ds-style>
@@ -737,27 +756,57 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-style__panel" id="ds-panel-lyrical" role="region" aria-labelledby="ds-tab-lyrical"><div class="ds-style__inner">
 <p class="ds-style__lead">Explore storytelling and emotional expression through movement.</p>
 <p class="ds-style__label">In the sample itinerary</p>
-<ul class="ds-style__list"><li>Lyrical dance class</li><li>Groups are matched by level, so beginners are welcome</li></ul>
-<p class="ds-style__tag">Open to all levels</p>
+<ul class="ds-style__list"><li>Lyrical dance class</li></ul>
 <div class="ds-style__actions"><button class="ds-btn ds-style__video" type="button" data-ds-video="styles.lyrical" data-ds-vtitle="Lyrical preview" hidden>Watch Lyrical preview</button></div>
 </div></div></article>
 </div>
 </div>
 </section>
+<section class="ds-sec ds-sec--red ds-feat ds-feat--exchange" id="ds-exchange" aria-labelledby="ds-h-exch">
+<div class="ds-wrap ds-feat__grid">
+<div class="ds-feat__copy">
+<p class="ds-eyebrow ds-reveal">Cultural exchange</p>
+<h2 class="ds-h2 ds-reveal" id="ds-h-exch">Dance with students from Spain.</h2>
+<p class="ds-lead ds-reveal">More than sightseeing. You will share a class, a rehearsal and a performance with students from Spain.</p>
+<ol class="ds-feat__steps ds-reveal">
+<li><b>Class</b><span>A joint dance class</span></li>
+<li><b>Rehearse</b><span>Prepare together</span></li>
+<li><b>Perform</b><span>A shared performance</span></li>
+</ol>
+<p class="ds-fine ds-fine--onred ds-reveal">In the sample itinerary: Monday, March 22, in Murcia. Preliminary.</p>
+</div>
+<div class="ds-feat__media ds-slot ds-c-black ds-wipe" data-ds-par data-ds-slot="experience.rehearsals" data-ds-alt="Students rehearsing together"><span class="ds-feat__stamp" aria-hidden="true">Mar 22<br>Murcia</span></div>
+</div>
+</section>
+<section class="ds-sec ds-sec--black ds-feat ds-feat--showcase" id="ds-showcase" aria-labelledby="ds-h-show">
+<div class="ds-wrap ds-feat__grid">
+<div class="ds-feat__media ds-slot ds-c-red ds-wipe" data-ds-par data-ds-slot="experience.showcase" data-ds-alt="Students performing at a dance showcase"><span class="ds-feat__stamp" aria-hidden="true">Mar 26<br>Madrid</span></div>
+<div class="ds-feat__copy">
+<p class="ds-eyebrow ds-reveal">The grand finale</p>
+<h2 class="ds-h2 ds-reveal" id="ds-h-show">Finish on stage.</h2>
+<p class="ds-lead ds-reveal">Everything you learn builds to one night: the final dance showcase in Madrid, then a farewell dinner to celebrate.</p>
+<ol class="ds-feat__steps ds-reveal">
+<li><b>Rehearse</b><span>Showcase rehearsal</span></li>
+<li><b>Perform</b><span>Final showcase</span></li>
+<li><b>Celebrate</b><span>Farewell dinner</span></li>
+</ol>
+<p class="ds-fine ds-fine--dark ds-reveal">In the sample itinerary: Friday, March 26, in Madrid. Preliminary.</p>
+</div>
+</div>
+</section>
 <section class="ds-sec ds-exp" id="ds-dance-experience" aria-labelledby="ds-h-exp">
 <div class="ds-wrap">
-<p class="ds-eyebrow ds-reveal">The dance experience</p>
-<h2 class="ds-h2 ds-reveal" id="ds-h-exp">Here is what is waiting for you.</h2>
+<p class="ds-eyebrow ds-reveal">Why Dance Spain</p>
+<h2 class="ds-h2 ds-reveal" id="ds-h-exp">More than a dance trip.</h2>
 </div>
 <div class="ds-wrap ds-wrap--wide">
 <div class="ds-mosaic">
-<div class="ds-tile ds-tile--1 ds-slot ds-c-black ds-reveal" data-ds-slot="experience.classes" data-ds-alt="Students training in a dance class"><span class="ds-tile__n">01</span><div><h3 class="ds-tile__t">Train with professional dancers</h3><p class="ds-tile__p">Learn in real dance classes led by professional dancers.</p></div></div>
-<div class="ds-tile ds-tile--2 ds-slot ds-c-red ds-reveal"><span class="ds-tile__n">02</span><div><h3 class="ds-tile__t">Learn new techniques</h3><p class="ds-tile__p">Try flamenco, hip hop, Latin and lyrical, in groups matched to your level.</p></div></div>
-<div class="ds-tile ds-tile--3 ds-slot ds-c-orange ds-reveal" data-ds-slot="experience.rehearsals" data-ds-alt="Students rehearsing together"><span class="ds-tile__n">03</span><div><h3 class="ds-tile__t">Dance alongside Spanish students</h3><p class="ds-tile__p">Share a joint class, a rehearsal and a performance with students from Spain.</p></div></div>
-<div class="ds-tile ds-tile--4 ds-slot ds-c-char ds-reveal" data-ds-slot="destinations.alhambra" data-ds-alt="The Alhambra in Granada"><span class="ds-tile__n">04</span><div><h3 class="ds-tile__t">Discover the history behind the movement</h3><p class="ds-tile__p">Hear the story of flamenco and visit places like the Alhambra.</p></div></div>
-<div class="ds-tile ds-tile--5 ds-slot ds-c-sand ds-reveal"><span class="ds-tile__n">05</span><div><h3 class="ds-tile__t">Rehearse and perform</h3><p class="ds-tile__p">Work toward a shared performance and a showcase rehearsal.</p></div></div>
-<div class="ds-tile ds-tile--6 ds-slot ds-c-red ds-reveal" data-ds-slot="experience.showcase" data-ds-alt="Students performing at a dance showcase"><span class="ds-tile__n">06</span><div><h3 class="ds-tile__t">Participate in a final showcase</h3><p class="ds-tile__p">Finish on stage, then celebrate with a farewell dinner.</p></div></div>
-<div class="ds-tile ds-tile--7 ds-slot ds-c-black ds-reveal"><span class="ds-tile__n">07</span><div><h3 class="ds-tile__t">Build confidence and friendships</h3><p class="ds-tile__p">Try something new, support each other and head home with new friends.</p></div></div>
+<div class="ds-tile ds-tile--1 ds-slot ds-c-black ds-reveal" style="--d:90ms" data-ds-slot="experience.classes" data-ds-alt="Students training in a dance class"><span class="ds-tile__n">01</span><div><h3 class="ds-tile__t">Train with professional dancers</h3><p class="ds-tile__p">Real classes, grouped by level and style. Build skill and confidence.</p></div></div>
+<div class="ds-tile ds-tile--2 ds-slot ds-c-red ds-reveal" style="--d:0ms"><span class="ds-tile__n">02</span><div><h3 class="ds-tile__t">Try four styles</h3><p class="ds-tile__p">Flamenco, hip hop, Latin and lyrical. Find your own way to express yourself.</p></div></div>
+<div class="ds-tile ds-tile--3 ds-slot ds-c-char ds-reveal" style="--d:90ms" data-ds-slot="destinations.alhambra" data-ds-alt="The Alhambra in Granada"><span class="ds-tile__n">03</span><div><h3 class="ds-tile__t">Discover the story behind the movement</h3><p class="ds-tile__p">Learn the history of flamenco and walk through the Alhambra.</p></div></div>
+<div class="ds-tile ds-tile--4 ds-slot ds-c-orange ds-reveal" style="--d:0ms"><span class="ds-tile__n">04</span><div><h3 class="ds-tile__t">Step into a new country</h3><p class="ds-tile__p">Explore Madrid, Granada and Murcia with your group and grow more independent.</p></div></div>
+<div class="ds-tile ds-tile--5 ds-slot ds-c-sand ds-reveal" style="--d:90ms"><span class="ds-tile__n">05</span><div><h3 class="ds-tile__t">Rehearse and perform as a team</h3><p class="ds-tile__p">Build teamwork and resilience, one rehearsal at a time.</p></div></div>
+<div class="ds-tile ds-tile--6 ds-slot ds-c-black ds-reveal" style="--d:0ms"><span class="ds-tile__n">06</span><div><h3 class="ds-tile__t">Come home with friends</h3><p class="ds-tile__p">International friendships and new confidence to take back to school.</p></div></div>
 </div>
 </div>
 </section>
@@ -766,7 +815,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div>
 <p class="ds-eyebrow ds-reveal">Where you will dance</p>
 <h2 class="ds-h2 ds-reveal" id="ds-h-dest">Spain is your stage.</h2>
-<p class="ds-lead ds-reveal">Madrid, Granada and Murcia, with an excursion to Cartagena. Every city adds something new to your dance story.</p>
+<p class="ds-lead ds-reveal">Madrid, Granada and Murcia, plus a day trip to Cartagena. Swipe to explore.</p>
 </div>
 <div class="ds-carousel__ctrl ds-reveal" data-ds-carousel-ctrl>
 <span class="ds-carousel__count" data-ds-count aria-live="polite">1 / 4</span>
@@ -778,25 +827,32 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-carousel__viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Destinations. Swipe or use the arrow buttons.">
 <ul class="ds-carousel__track">
 <li class="ds-slide" role="group" aria-roledescription="slide" aria-label="Madrid, 1 of 4">
-<div class="ds-slide__media ds-slot ds-c-red" data-ds-slot="destinations.madrid" data-ds-alt="Madrid, Spain"><h3 class="ds-slide__city">Madrid</h3></div>
-<div class="ds-slide__body"><p class="ds-slide__kicker">Flamenco school and tablao</p><p>Spain’s capital. Dance in a flamenco school, see a flamenco show at a traditional tablao and get ready for the showcase.</p><ul class="ds-slide__list"><li>Class at a flamenco school</li><li>Flamenco show at a traditional tablao</li><li>Showcase rehearsal and dancewear shopping</li><li>Dance showcase and farewell dinner</li></ul></div>
+<div class="ds-slide__media ds-slot ds-c-red ds-wipe" data-ds-slot="destinations.madrid" data-ds-alt="Madrid, Spain"><h3 class="ds-slide__city">Madrid</h3></div>
+<div class="ds-slide__body"><p class="ds-slide__kicker">Flamenco school and tablao</p><p>Spain’s capital. Dance in a flamenco school, see a flamenco show at a traditional tablao and get ready for the showcase.</p></div>
 </li>
 <li class="ds-slide" role="group" aria-roledescription="slide" aria-label="Granada, 2 of 4">
-<div class="ds-slide__media ds-slot ds-c-orange" data-ds-slot="destinations.granada" data-ds-alt="Granada, Spain"><h3 class="ds-slide__city">Granada</h3></div>
-<div class="ds-slide__body"><p class="ds-slide__kicker">Flamenco history and the Alhambra</p><p>Learn the history of flamenco, walk through the Alhambra and see flamenco in the Sacromonte caves.</p><ul class="ds-slide__list"><li>Flamenco masterclass with a flamenco artist</li><li>Talk on the history of flamenco</li><li>Guided tour of the Alhambra</li><li>Flamenco show in the Sacromonte caves</li><li>Albayzín walk, time to shop and a tapas experience</li></ul></div>
+<div class="ds-slide__media ds-slot ds-c-orange ds-wipe" data-ds-slot="destinations.granada" data-ds-alt="Granada, Spain"><h3 class="ds-slide__city">Granada</h3></div>
+<div class="ds-slide__body"><p class="ds-slide__kicker">Flamenco history and the Alhambra</p><p>Learn the history of flamenco, walk through the Alhambra and see flamenco in the Sacromonte caves.</p></div>
 </li>
 <li class="ds-slide" role="group" aria-roledescription="slide" aria-label="Murcia, 3 of 4">
-<div class="ds-slide__media ds-slot ds-c-char" data-ds-slot="destinations.murcia" data-ds-alt="Murcia, Spain"><h3 class="ds-slide__city">Murcia</h3></div>
-<div class="ds-slide__body"><p class="ds-slide__kicker">Dance, cathedral and Spanish students</p><p>Dance classes in several styles, time with students from Spain and a walk through the historic center.</p><ul class="ds-slide__list"><li>Flamenco technique and rhythm</li><li>Hip hop workshop, Latin and lyrical classes</li><li>Joint class, rehearsal and performance with Spanish students</li><li>Cathedral of Murcia and a historic walking tour</li></ul></div>
+<div class="ds-slide__media ds-slot ds-c-char ds-wipe" data-ds-slot="destinations.murcia" data-ds-alt="Murcia, Spain"><h3 class="ds-slide__city">Murcia</h3></div>
+<div class="ds-slide__body"><p class="ds-slide__kicker">Dance, cathedral and Spanish students</p><p>Dance classes in several styles, time with students from Spain and a walk through the historic center.</p></div>
 </li>
 <li class="ds-slide" role="group" aria-roledescription="slide" aria-label="Cartagena, 4 of 4">
-<div class="ds-slide__media ds-slot ds-c-sand" data-ds-slot="destinations.cartagena" data-ds-alt="Cartagena, Spain"><h3 class="ds-slide__city">Cartagena</h3></div>
-<div class="ds-slide__body"><p class="ds-slide__kicker">Coastal excursion</p><p>A day trip to the coast, with a Roman theatre and a picnic by the sea.</p><ul class="ds-slide__list"><li>Roman Theatre</li><li>Beach picnic at Cala Cortina</li></ul></div>
+<div class="ds-slide__media ds-slot ds-c-sand ds-wipe" data-ds-slot="destinations.cartagena" data-ds-alt="Cartagena, Spain"><h3 class="ds-slide__city">Cartagena</h3></div>
+<div class="ds-slide__body"><p class="ds-slide__kicker">Coastal excursion</p><p>A day trip to the coast, with a Roman theatre and a picnic by the sea.</p></div>
 </li>
 </ul>
 </div>
 </div>
 <div class="ds-wrap"><p class="ds-fine ds-fine--dark">The order of cities and activities is preliminary and will be confirmed by Tour Architex.</p></div>
+</section>
+<section class="ds-sec ds-sec--red ds-voices" id="ds-voices" aria-labelledby="ds-h-voices" hidden>
+<div class="ds-wrap">
+<p class="ds-eyebrow ds-reveal">Student and parent voices</p>
+<h2 class="ds-h2 ds-reveal" id="ds-h-voices">In their words.</h2>
+<div class="ds-voices__list" data-ds-voices></div>
+</div>
 </section>
 <section class="ds-sec ds-itin" id="ds-itinerary" aria-labelledby="ds-h-itin">
 <div class="ds-wrap ds-itin__grid">
@@ -858,53 +914,29 @@ window.DANCE_SPAIN_2027_CONFIG = {
 </div>
 </div>
 </section>
-<section class="ds-sec ds-sec--black ds-artists" id="ds-artists" aria-labelledby="ds-h-art">
-<div class="ds-wrap ds-artists__grid">
-<div>
+<section class="ds-sec ds-sec--red ds-artists" id="ds-artists" aria-labelledby="ds-h-art" hidden>
+<div class="ds-wrap">
 <p class="ds-eyebrow ds-reveal">Meet the artists and dance schools</p>
 <h2 class="ds-h2 ds-h2--col ds-reveal" id="ds-h-art">Learn from professional dancers in Spain.</h2>
-<p class="ds-lead ds-reveal">Your classes are led by professional dancers. As our dance partners and schools in Spain are confirmed, you will meet them here.</p>
-</div>
-<div class="ds-artists__panel ds-reveal" data-ds-artists-empty>
-<p class="ds-artists__title">Introductions coming soon</p>
-<p>We only show artists and schools once they are confirmed and have approved their video and profile. Want to know more now? Ask Jose.</p>
-<a class="ds-btn ds-btn--white" href="mailto:JL@tourarchitex.com?subject=Dance%20Spain%202027%20question%20about%20the%20dance%20classes" data-ds-mailto="Dance Spain 2027 question about the dance classes">Ask About the Classes</a>
-</div>
-</div>
-<div class="ds-wrap ds-vgrid" data-ds-artists-grid hidden></div>
-</section>
-<section class="ds-sec ds-sec--red ds-benefits" id="ds-benefits" aria-labelledby="ds-h-ben">
-<div class="ds-wrap">
-<p class="ds-eyebrow ds-reveal">Why Dance Spain</p>
-<h2 class="ds-h2 ds-reveal" id="ds-h-ben">More than a dance trip.</h2>
-<p class="ds-lead ds-reveal">Dance Spain is designed to help you grow, on the dance floor and off it.</p>
-<ul class="ds-ben">
-<li class="ds-reveal" style="--d:80ms"><span class="ds-ben__n">01</span><h3 class="ds-ben__w">Confidence</h3><p class="ds-ben__p">Dance in front of new people and discover what you can do.</p></li>
-<li class="ds-reveal" style="--d:0ms"><span class="ds-ben__n">02</span><h3 class="ds-ben__w">Creativity</h3><p class="ds-ben__p">Move, rehearse and create in four different dance styles.</p></li>
-<li class="ds-reveal" style="--d:80ms"><span class="ds-ben__n">03</span><h3 class="ds-ben__w">Resilience</h3><p class="ds-ben__p">Try something hard, keep going and be proud of your progress.</p></li>
-<li class="ds-reveal" style="--d:0ms"><span class="ds-ben__n">04</span><h3 class="ds-ben__w">Independence</h3><p class="ds-ben__p">Step out of your comfort zone in a new country.</p></li>
-<li class="ds-reveal" style="--d:80ms"><span class="ds-ben__n">05</span><h3 class="ds-ben__w">Teamwork</h3><p class="ds-ben__p">Rehearse and perform together as one group.</p></li>
-<li class="ds-reveal" style="--d:0ms"><span class="ds-ben__n">06</span><h3 class="ds-ben__w">Cultural understanding</h3><p class="ds-ben__p">See how dance, history and daily life connect in Spain.</p></li>
-<li class="ds-reveal" style="--d:80ms"><span class="ds-ben__n">07</span><h3 class="ds-ben__w">International friendships</h3><p class="ds-ben__p">Dance with students from Spain and meet people your age.</p></li>
-<li class="ds-reveal" style="--d:0ms"><span class="ds-ben__n">08</span><h3 class="ds-ben__w">Self-expression</h3><p class="ds-ben__p">Find new ways to tell your story through movement.</p></li>
-</ul>
+<div class="ds-vgrid" data-ds-artists-grid></div>
 </div>
 </section>
-<section class="ds-sec ds-designer" id="ds-designer" aria-labelledby="ds-h-des">
+<section class="ds-sec ds-sec--black ds-designer" id="ds-designer" aria-labelledby="ds-h-des">
 <div class="ds-wrap ds-designer__grid">
 <div class="ds-designer__photo ds-reveal">
 <div class="ds-slot ds-c-sand ds-designer__slot" data-ds-slot="designer" data-ds-alt="Dr. José Luis Rodríguez, Tour Designer"><span class="ds-designer__mono" aria-hidden="true">JLR</span></div>
-<button class="ds-btn ds-btn--black ds-designer__play" type="button" data-ds-video="designer" hidden>Watch the Introduction</button>
+<button class="ds-btn ds-btn--white ds-designer__play" type="button" data-ds-video="designer" hidden>Watch the Introduction</button>
 </div>
 <div class="ds-designer__copy">
 <p class="ds-eyebrow ds-reveal">Meet your tour designer</p>
 <h2 class="ds-h2 ds-h2--col ds-reveal" id="ds-h-des">Dr. José Luis Rodríguez</h2>
 <p class="ds-designer__role ds-reveal">Tour Designer &amp; Educator, Tour Architex</p>
-<p class="ds-lead ds-reveal">Dr. Rodríguez is the Tour Designer for Dance Spain and your main contact for the program.</p>
-<p class="ds-reveal">Have a question about the dance classes, the itinerary or how to apply? Reach out directly. Students, parents and dance teachers are all welcome to get in touch.</p>
+<p class="ds-lead ds-reveal">Dr. Rodríguez is the Tour Designer and an educator at Tour Architex, which designs student travel programs like Dance Spain. He is your first contact for every question.</p>
+<div class="ds-designer__bio ds-reveal" data-ds-designer-bio hidden></div>
+<p class="ds-reveal">Questions about the classes, the itinerary or how to apply? Ask him directly. Students, parents and dance teachers are all welcome.</p>
 <div class="ds-designer__contact ds-reveal">
 <a class="ds-btn ds-btn--red" href="mailto:JL@tourarchitex.com" data-ds-email-btn>Email Jose</a>
-<a class="ds-btn ds-btn--outline" href="tel:+16469325834" data-ds-phone-btn>Call or text (646) 932-5834</a>
+<a class="ds-btn ds-btn--ghost" href="tel:+16469325834" data-ds-phone-btn>Call or text (646) 932-5834</a>
 </div>
 </div>
 </div>
@@ -914,29 +946,27 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-parents__lead">
 <p class="ds-eyebrow ds-reveal">For parents and guardians</p>
 <h2 class="ds-h3 ds-reveal" id="ds-h-par">What parents want to know</h2>
-<p class="ds-reveal">Dance Spain is an educational dance and culture program for teenage students. This page shares what we can confirm today. We will share everything else as soon as it is final.</p>
+<p class="ds-reveal">Dance Spain is an educational dance and culture program. Here is what we can confirm today. We share the rest as soon as it is final.</p>
 <div class="ds-confirm ds-reveal">
-<p class="ds-confirm__title">Details to be confirmed</p>
+<p class="ds-confirm__title">Still being confirmed</p>
 <ul>
 <li>Accommodation</li>
 <li>Supervision</li>
 <li>Insurance</li>
 <li>Travel arrangements</li>
 </ul>
-<p>Ask Tour Architex anything while these are being finalized.</p>
+<p>Ask Tour Architex anything while these are finalized.</p>
 </div>
 <div class="ds-reveal">
 <a class="ds-btn ds-btn--red" href="mailto:JL@tourarchitex.com?subject=Dance%20Spain%202027%20parent%20information%20request" data-ds-parentinfo>Request Parent Information</a>
+<p class="ds-parents__contact"><a class="ds-ulink" href="mailto:JL@tourarchitex.com" data-ds-email>JL@tourarchitex.com</a> &middot; <a class="ds-ulink" href="tel:+16469325834" data-ds-phone>(646) 932-5834</a></p>
 </div>
 </div>
 <dl class="ds-parents__list">
-<div class="ds-reveal"><dt>Educational purpose</dt><dd>Dance Spain joins dance education with cultural education: classes with professional dancers, dance history, joint classes with Spanish students and visits such as the Alhambra.</dd></div>
-<div class="ds-reveal"><dt>Traveling with their dance teacher</dt><dd>Students travel with their own dance teacher.</dd></div>
-<div class="ds-reveal"><dt>Beginner-friendly</dt><dd>Open to all levels. No previous dance experience is needed, and classes are grouped by level and style.</dd></div>
-<div class="ds-reveal"><dt>Planned group activities</dt><dd>The sample itinerary includes group dance classes, rehearsals, walking tours, cultural visits, shared meals, flamenco shows and a final showcase.</dd></div>
-<div class="ds-reveal"><dt>Student preparation</dt><dd>Accepted students and families get next steps to prepare for departure. Tour Architex will share the details.</dd></div>
-<div class="ds-reveal"><dt>Application review</dt><dd>Tour Architex reviews every application. The full application requirements are still being confirmed.</dd></div>
-<div class="ds-reveal"><dt>Contacting Tour Architex</dt><dd>Dr. José Luis Rodríguez, Tour Designer<br><a class="ds-ulink" href="mailto:JL@tourarchitex.com" data-ds-email>JL@tourarchitex.com</a><br><a class="ds-ulink" href="tel:+16469325834" data-ds-phone>(646) 932-5834</a></dd></div>
+<div class="ds-reveal"><dt>Educational focus</dt><dd>Classes with professional dancers, dance history, joint classes with Spanish students and cultural visits such as the Alhambra.</dd></div>
+<div class="ds-reveal"><dt>Their own dance teacher</dt><dd>Students travel with their own dance teacher.</dd></div>
+<div class="ds-reveal"><dt>Planned group activities</dt><dd>Group classes, rehearsals, walking tours, shared meals and a final showcase. The itinerary is preliminary.</dd></div>
+<div class="ds-reveal"><dt>Every application is reviewed</dt><dd>Tour Architex reviews each application. The full requirements are still being confirmed.</dd></div>
 </dl>
 </div>
 </section>
@@ -1005,28 +1035,16 @@ window.DANCE_SPAIN_2027_CONFIG = {
 <div class="ds-acc__panel" id="ds-fa-6" role="region" aria-labelledby="ds-fq-6"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Students travel with their own dance teacher. Other supervision details are still being confirmed. Please contact Tour Architex for the latest information.</p></div></div></div>
 </div>
 <div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-7" aria-expanded="false" aria-controls="ds-fa-7" data-ds-acc><span>What cities will we visit?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-7" role="region" aria-labelledby="ds-fq-7"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Madrid, Granada and Murcia, with an excursion to Cartagena.</p></div></div></div>
+<h3><button class="ds-faq__q" type="button" id="ds-fq-7" aria-expanded="false" aria-controls="ds-fa-7" data-ds-acc><span>How much does the trip cost?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
+<div class="ds-acc__panel" id="ds-fa-7" role="region" aria-labelledby="ds-fq-7"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p></div></div></div>
 </div>
 <div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-8" aria-expanded="false" aria-controls="ds-fa-8" data-ds-acc><span>Is the itinerary final?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-8" role="region" aria-labelledby="ds-fq-8"><div class="ds-acc__inner"><div class="ds-faq__a"><p>No. The itinerary is preliminary. Activities, order and arrangements may change and are subject to confirmation by Tour Architex.</p></div></div></div>
+<h3><button class="ds-faq__q" type="button" id="ds-fq-8" aria-expanded="false" aria-controls="ds-fa-8" data-ds-acc><span>How do I apply?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
+<div class="ds-acc__panel" id="ds-fa-8" role="region" aria-labelledby="ds-fq-8"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Start with the interest form on this page. Tour Architex will then share the application steps. The full requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form.</p></div></div></div>
 </div>
 <div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-9" aria-expanded="false" aria-controls="ds-fa-9" data-ds-acc><span>How much does the trip cost?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-9" role="region" aria-labelledby="ds-fq-9"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p></div></div></div>
-</div>
-<div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-10" aria-expanded="false" aria-controls="ds-fa-10" data-ds-acc><span>How do I apply?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-10" role="region" aria-labelledby="ds-fq-10"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Start by registering your interest with the form on this page. Tour Architex will then share the application steps. The full application process is still being confirmed. Applications are reviewed, and accepted students receive payment instructions and next steps.</p></div></div></div>
-</div>
-<div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-11" aria-expanded="false" aria-controls="ds-fa-11" data-ds-acc><span>What documents will I need?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-11" role="region" aria-labelledby="ds-fq-11"><div class="ds-acc__inner"><div class="ds-faq__a"><p>The full application requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form. Contact Tour Architex for guidance.</p></div></div></div>
-</div>
-<div class="ds-faq__item" data-ds-acc-item>
-<h3><button class="ds-faq__q" type="button" id="ds-fq-12" aria-expanded="false" aria-controls="ds-fa-12" data-ds-acc><span>How can parents contact Jose?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-12" role="region" aria-labelledby="ds-fq-12"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Email <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or call or text <a href="tel:+16469325834">(646) 932-5834</a>. You can also use the Request Parent Information button on this page.</p></div></div></div>
+<h3><button class="ds-faq__q" type="button" id="ds-fq-9" aria-expanded="false" aria-controls="ds-fa-9" data-ds-acc><span>How can parents contact Jose?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
+<div class="ds-acc__panel" id="ds-fa-9" role="region" aria-labelledby="ds-fq-9"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Email <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or call or text <a href="tel:+16469325834">(646) 932-5834</a>. You can also use the Request Parent Information button on this page.</p></div></div></div>
 </div>
 </div>
 </div>
@@ -1106,7 +1124,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
 </div>
 <div class="ds-wrap ds-foot__legal">
 <p>&copy; <span data-ds-year>2026</span> Tour Architex &amp; Associates, Inc. Dance Spain 2027 details are preliminary and subject to confirmation.</p>
-<p class="ds-foot__policy" data-ds-policy hidden><a class="ds-ulink" href="#" data-ds-link="privacy" data-ds-hide-empty hidden>Privacy Policy</a> <a class="ds-ulink" href="#" data-ds-link="terms" data-ds-hide-empty hidden>Terms</a></p>
+<p class="ds-foot__policy" data-ds-policy hidden><a class="ds-ulink" href="#" data-ds-link="privacyUrl" data-ds-hide-empty hidden>Privacy Policy</a> <a class="ds-ulink" href="#" data-ds-link="termsUrl" data-ds-hide-empty hidden>Terms</a></p>
 </div>
 </footer>
 <div class="ds-ctabar" data-ds-ctabar aria-hidden="true"><a class="ds-btn ds-btn--red ds-btn--block" href="#ds-join" tabindex="-1">Register Your Interest</a></div>
@@ -1152,7 +1170,8 @@ window.DANCE_SPAIN_2027_CONFIG = {
     form: { mode: 'email', action: '', method: 'POST', extraFields: {} },
     countdown: { enabled: true, target: '2027-03-19T00:00:00+01:00' },
     layout: { fullWidth: true, stickyOffset: 0, loadGoogleFonts: true, showSlotLabels: false },
-    media: { logo: '', hero: { video: '', poster: '', images: [] }, artists: [] }
+    media: { logo: '', hero: { video: '', poster: '', images: [] }, artists: [] },
+    testimonials: [], designerBio: []
   };
   var C = merge(DEFAULTS, window.DANCE_SPAIN_2027_CONFIG || {});
   var K = C.contact;
@@ -1242,6 +1261,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
     for (i = 0; i < parts.length; i++) { o = o && o[parts[i]]; }
     return o;
   }
+  var parEls = [];
   function setSlot(el, path) {
     var e = entry(path), url = '', alt = '';
     if (e && typeof e === 'object') { url = safeUrl(e.image); alt = e.alt || ''; } else if (typeof e === 'string') { url = safeUrl(e); }
@@ -1253,11 +1273,12 @@ window.DANCE_SPAIN_2027_CONFIG = {
     if (!url) { return; }
     var img = new Image();
     img.alt = alt || el.getAttribute('data-ds-alt') || '';
-    img.decoding = 'async'; img.loading = 'lazy';
+    img.decoding = 'async'; img.loading = 'lazy'; try { img.fetchPriority = 'low'; } catch (e0) {}
     img.onload = function () {
       el.classList.add('has-media');
       var art = el.closest ? el.closest('[data-ds-style]') : null;
       if (art) { art.classList.add('has-media'); }
+      if (el.hasAttribute('data-ds-par')) { parEls.push({ el: el, img: img }); queue(); }
       if (label && label.parentNode) { label.parentNode.removeChild(label); }
     };
     img.onerror = function () { if (img.parentNode) { img.parentNode.removeChild(img); } el.classList.remove('has-media'); };
@@ -1370,7 +1391,17 @@ window.DANCE_SPAIN_2027_CONFIG = {
       var span = rr.height - window.innerHeight, p = span > 0 ? (-rr.top) / span : 0;
       progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')';
     }
-    var line = off + sh + 120, current = null, i;
+    var i;
+    if (!reduce && parEls.length) {
+      var vh = window.innerHeight;
+      for (i = 0; i < parEls.length; i++) {
+        var pr0 = parEls[i].el.getBoundingClientRect();
+        if (pr0.bottom < -80 || pr0.top > vh + 80) { continue; }
+        var pr = ((pr0.top + pr0.height / 2) - vh / 2) / (vh / 2 + pr0.height / 2);
+        parEls[i].img.style.transform = 'translate3d(0,' + (pr * -5).toFixed(2) + '%,0) scale(1.12)';
+      }
+    }
+    var line = off + sh + 120, current = null;
     for (i = 0; i < spyLinks.length; i++) { if (spyLinks[i].t.getBoundingClientRect().top <= line) { current = spyLinks[i]; } }
     spyLinks.forEach(function (s) {
       var on = s === current;
@@ -1397,7 +1428,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
   if (location.hash && /^#ds-/.test(location.hash)) { var hid = location.hash.slice(1); window.addEventListener('load', function () { setTimeout(function () { scrollToId(hid, false); }, 350); }); }
   /* ---------- 7. scroll reveals ---------- */
   guard('reveal', function () {
-    var els = $$('.ds-reveal');
+    var els = $$('.ds-reveal, .ds-wipe');
     if (!hasIO || reduce) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -1560,7 +1591,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
     });
     /* approved artist / dance school videos */
     var list = (C.media.artists || []).filter(function (a) { return a && safeUrl(a.video); });
-    var grid = $('[data-ds-artists-grid]'), empty = $('[data-ds-artists-empty]');
+    var grid = $('[data-ds-artists-grid]'), artSec = $('#ds-artists');
     if (list.length && grid) {
       list.forEach(function (a) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'ds-vcard';
@@ -1575,8 +1606,28 @@ window.DANCE_SPAIN_2027_CONFIG = {
         b.addEventListener('click', function () { openVideo(safeUrl(a.video), a.title || '', pu, b); });
         grid.appendChild(b);
       });
-      grid.hidden = false; if (empty) { empty.hidden = true; }
+      grid.hidden = false; if (artSec) { artSec.hidden = false; }
     }
+  });
+  /* ---------- 12b. optional text that appears only when you add verified content ---------- */
+  guard('voices', function () {
+    var sec = $('#ds-voices'), box = $('[data-ds-voices]'); if (!sec || !box) { return; }
+    var list = (C.testimonials || []).filter(function (t) { return t && String(t.quote || '').replace(/\s+/g, '') && String(t.name || '').replace(/\s+/g, ''); });
+    if (!list.length) { return; }
+    list.forEach(function (t) {
+      var f = document.createElement('figure'); f.className = 'ds-voice';
+      var b = document.createElement('blockquote'), p = document.createElement('p'); p.textContent = t.quote; b.appendChild(p); f.appendChild(b);
+      var c = document.createElement('figcaption'); c.textContent = t.name + (t.role ? ', ' + t.role : ''); f.appendChild(c);
+      box.appendChild(f);
+    });
+    sec.hidden = false;
+  });
+  guard('designerbio', function () {
+    var box = $('[data-ds-designer-bio]'); if (!box) { return; }
+    var list = (C.designerBio || []).filter(function (t) { return String(t || '').replace(/\s+/g, ''); });
+    if (!list.length) { return; }
+    list.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; box.appendChild(p); });
+    box.hidden = false;
   });
   /* ---------- 13. countdown to March 19, 2027 (Spain time) ---------- */
   guard('countdown', function () {
