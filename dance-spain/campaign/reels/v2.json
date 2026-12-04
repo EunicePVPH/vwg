@@ -14,8 +14,8 @@
  "music": {
   "file": "audio/v2-music.mp3",
   "gainDb": 0,
-  "duckDb": -13,
-  "fadeOut": 1.6
+  "duckDb": -15,
+  "fadeOut": 0.25
  },
  "captionsFile": "audio/v2-words.json",
  "grade": {

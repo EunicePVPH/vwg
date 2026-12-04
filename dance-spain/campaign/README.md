@@ -36,7 +36,7 @@ All three end on the same call to action over moving footage: logo · DANCE SPAI
 - **Swap a clip:** add the file to `footage/`, add it to `media.config.json`, change `clip` and `in` in the cut. Run `tools/build.sh v1`.
 - **Change words, dates or the call to action:** `facts` in `media.config.json` for the card, `overlays` in the reel file for the rest.
 - **Change the voiceover:** write the new line in `audio/vN-captions.txt` the same way, make the new voice file, transcribe it to get `vN-words.asr.json`, run `tools/make_phrases.py`, then re-time the cuts and words.
-- **Change the music:** replace `audio/vN-music.mp3`, then set `beat.bpm` and `beat.first` in the reel file (the build prints nothing about the beat, so check it by ear or with a beat tool).
+- **Change the music:** run `python3 -I tools/fit_music.py new.mp3 audio/vN-music.mp3 --bpm <reel bpm> --first <reel first beat> --length <reel length>`. It stretches the track slightly if needed and lines its first beat up with the grid in the reel file (`beat.bpm`, `beat.first`), so no cut moves. Then run `tools/mix_audio.py` and `tools/assemble.py`. Add `--skip-beats N` to cut whole beats from the start so a track's final chord finishes with the reel.
 
 ## Rebuild
 `tools/build.sh all` (needs python3 + numpy + Pillow, node + Playwright, ffmpeg).

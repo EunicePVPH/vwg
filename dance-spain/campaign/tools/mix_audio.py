@@ -28,7 +28,7 @@ def loudnorm_two_pass(src, dst, I, TP=-2.0, LRA=9):
 mus = os.path.join(ROOT, reel["music"]["file"])
 fade = reel["music"].get("fadeOut", 0.5)
 # music: trim to the reel length, fade the end
-ff("-i", mus, "-af", f"aresample=48000,atrim=0:{dur},afade=t=out:st={dur - fade}:d={fade}", "-ac", "2", prefix + "-music-raw.wav")
+ff("-i", mus, "-af", f"aresample=48000,apad=whole_dur={dur},atrim=0:{dur},afade=t=out:st={dur - fade}:d={fade}", "-ac", "2", prefix + "-music-raw.wav")
 if "voice" not in reel:
     m = loudnorm_two_pass(prefix + "-music-raw.wav", prefix + "-mix.wav", -14)
     ff("-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo", "-t", str(dur), prefix + "-nomusic.wav")
@@ -43,10 +43,10 @@ loudnorm_two_pass(prefix + "-vo-raw.wav", prefix + "-vo.wav", -16, -2.0, 7)
 loudnorm_two_pass(prefix + "-music-raw.wav", prefix + "-music-lvl.wav", -17, -2.0, 11)
 duck = reel["music"].get("duckDb", -12)
 # ratio chosen so that a normal speech peak pulls the music down by about |duckDb| dB
-ratio = 3.5 if duck > -13 else 4.5
+ratio = 3.5 if duck > -13 else (4.5 if duck > -15 else 6)
 ff("-i", prefix + "-music-lvl.wav", "-i", prefix + "-vo.wav",
    "-filter_complex",
-   f"[1:a]asplit=2[vsc][vmix];[0:a][vsc]sidechaincompress=threshold=0.028:ratio={ratio}:attack=18:release=420:makeup=1[duck];"
+   f"[1:a]asplit=2[vsc][vmix];[0:a][vsc]sidechaincompress=threshold=0.02:ratio={ratio}:attack=12:release=400:makeup=1[duck];"
    "[duck][vmix]amix=inputs=2:normalize=0:duration=first[m]", "-map", "[m]", "-ac", "2", prefix + "-premix.wav")
 m = loudnorm_two_pass(prefix + "-premix.wav", prefix + "-mix.wav", -14, -2.0, 9)
 # music-free: the voice alone at -16 LUFS

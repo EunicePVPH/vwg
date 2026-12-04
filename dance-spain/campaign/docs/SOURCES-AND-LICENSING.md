@@ -35,16 +35,17 @@ Jose named these as preferred sources. None could be reached from this environme
 - Latin dance instructors. Names and links: **to be provided by Jose**.
 
 ## Music
-Made with **ElevenLabs Music v2.5** on 4 Dec 2026, one track per reel, instrumental. The prompt for each is below.
-A speech check on V1 and V2 found no words or singing. V3's track was regenerated once because the first one ended too early.
+**Second version, 4 Dec 2026 (current).** Made with **ElevenLabs Music v2.5**, one lively flamenco-pop track per reel, instrumental, asked for a catchy guitar hook and a groove (rumba flamenca feel, nylon guitar, palmas, cajon, bouncy bass). A speech check on all three found no words or singing. Each track came out at the tempo the reel was already cut to (120, 108 and 100 BPM), so the picture did not need re-cutting. `tools/fit_music.py` lined up the first beat and trimmed whole beats from the start so each track's final chord lands with the end of the reel.
 
-| Reel | Prompt (summary) | Length | Tempo found |
+| Reel | Prompt (summary) | Tempo | In the reel |
 |---|---|---|---|
-| V1 | Modern flamenco-inspired dance instrumental, fast nylon-string guitar, palmas, cajón, punchy dance beat, high energy, big finish, no vocals, no piano | 35 s | 120 BPM |
-| V2 | Exciting contemporary dance soundtrack with Spanish flavour, nylon guitar, light palmas, cajón, warm bass, room for a voiceover, builds to a celebratory finish | 60 s | 108 BPM |
-| V3 | Warm, inspiring, uplifting instrumental, gentle nylon guitar, soft handclaps, light cajón, builds to a warm finish, final strummed chord | 40 s | 100 BPM |
+| V1 | Lively modern flamenco-pop dance track, rumba flamenca groove, fast nylon guitar rasgueado with a catchy repeating hook, syncopated palmas, cajon and congas, funky slap bass, punchy kick, high energy, big finish, no vocals, no piano | 120 BPM | 33.0 s |
+| V2 | Groovy upbeat flamenco-pop, rumba flamenca rhythm, nylon guitar with a catchy repeating riff, bouncy bass, cajon, light palmas and shakers, space for a voiceover, builds to a celebratory finish, no vocals, no piano | 108 BPM | 57.4 s |
+| V3 | Warm, lively flamenco-inspired feel-good groove, nylon guitar with a catchy hook, bouncy bass, cajon and palmas, room for a voiceover, strong finish with a final chord, no vocals, no piano | 100 BPM | 34.2 s |
 
-**Licence:** the files are generated for this account. The rules depend on the ElevenLabs plan. **Please confirm in your ElevenLabs account or its terms that your plan allows commercial use** (for example, ads and social posts for a paid trip). If it does not, replace the music, or ask me to rebuild with licensed music you choose. The music is one file per reel in `audio/`, so a swap is easy.
+The first (calmer) tracks are kept in `audio/alt/` in case you want them back.
+
+**Licence:** the files are generated for this account. The rules depend on the ElevenLabs plan. **Please confirm in your ElevenLabs account or its terms that your plan allows commercial use** (for example, ads and social posts for a paid trip). If it does not, replace the music, or ask me to rebuild with licensed music you choose. The music is one file per reel in `audio/`, so a swap is easy (`tools/fit_music.py` fits a new track to the reel's beat).
 
 ## Voiceovers
 Made with **ElevenLabs v4** text to speech.
@@ -55,7 +56,7 @@ Made with **ElevenLabs v4** text to speech.
 - **I cannot listen to audio.** Please play both voiceovers once on your phone and tell me if any word sounds wrong. A fix is one new take.
 - The scripts are in `audio/v2-captions.txt` and `audio/v3-captions.txt`. They contain no prices, deadlines, instructor names or other facts that were not in your brief.
 
-Credits used on 4 Dec 2026 (approximate): voices 1,361 · four music tracks 6,364 · four speech checks 1,028. About 8,750 credits in all (roughly US$1.90 at the rate shown).
+Credits used on 4 Dec 2026 (approximate): voices 1,361 · first four music tracks 6,364 · three new music tracks 4,773 · speech checks 1,028 + 784. About 14,300 credits in all (roughly US$3.10 at the rate shown).
 
 ## Fonts, logo, map
 - Fonts: **Anton** and **Inter**, both SIL Open Font Licence 1.1, self-hosted in `fonts/`.

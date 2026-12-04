@@ -11,7 +11,7 @@ Checked on 4 Dec 2026 on the finished MP4 files (not the parts). Every number be
 | Sound | AAC 48 kHz stereo | same | same |
 | File size | 34.1 MiB | 63.0 MiB | 33.7 MiB |
 | Loudness | −14.0 LUFS | −14.2 LUFS | −14.0 LUFS |
-| Loudest peak | −1.2 dBFS | −1.8 dBFS | −1.4 dBFS |
+| Loudest peak | −1.2 dBFS | −1.4 dBFS | −1.9 dBFS |
 | Black frames | none | none | none |
 | Frozen picture (1 s or more) | none | none | none |
 | Silent gaps (1 s or more) | none | none | none |
@@ -45,8 +45,14 @@ Checked on the final frames.
 ## 5. Voice and captions (V2, V3)
 - A voiceover is present in both reels. A speech check (ASR) heard every line correctly, including Flamenco, Madrid, Granada and Murcia.
 - Captions are timed to the spoken words (the word being said is highlighted in red). Caption size is 100 px, inside the safe area, and they are hidden while a larger on-screen word or the final card would collide with them.
-- The music lowers by about 12–13 dB while the voice speaks and comes back in the gaps.
+- The music lowers while the voice speaks and comes back in the gaps. Measured over every spoken phrase, the voice sits a median 15 dB above the music in V2 and 14 dB in V3. The quietest short phrases are 3.7 dB above (V2) and 3.8 dB above (V3), so they depend on the ducking working; please check by ear.
 - `.srt` files for all three reels are in `out/`.
+
+## 5b. Music (second version)
+- New lively flamenco-pop tracks replaced the first set (see `SOURCES-AND-LICENSING.md`). A speech check found no singing or words in any of them.
+- Each track's tempo was measured on the finished sound: V1 120.0 BPM, first beat 0.47 s; V2 108.1 BPM, first beat 0.53 s; V3 100.0 BPM, first beat 0.57 s. These match the beat grid the cuts were made on (120 / 0.47, 108 / 0.52, 100 / 0.57), so cuts still land on the beat.
+- Each track ends on its own final chord near the end of the reel (V3's final strum lands just after the voice finishes). The end fade is short (0.25–0.4 s) so the finish is not faded away.
+- **I cannot hear the music.** Beat, tempo, loudness and "no singing" were measured. Whether it feels catchy and groovy is for your ears.
 
 ## 6. Problems found and fixed during QA
 | Reel | Problem | Fix |
