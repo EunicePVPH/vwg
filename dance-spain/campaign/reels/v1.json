@@ -1,0 +1,969 @@
+{
+ "id": "v1",
+ "title": "Feel The Rhythm",
+ "audience": "Students and general social audience (no voiceover, kinetic type)",
+ "duration": 33.0,
+ "beat": {
+  "bpm": 120,
+  "first": 0.47
+ },
+ "music": {
+  "file": "audio/v1-music.mp3",
+  "gainDb": 0,
+  "fadeOut": 0.4
+ },
+ "grade": {
+  "contrast": 1.12,
+  "color": 1.12,
+  "vignette": 0.4
+ },
+ "cuts": [
+  {
+   "at": 0.0,
+   "clip": "Vid2",
+   "in": 28.0,
+   "zoom": [
+    1.05,
+    1.16
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "punch": 0.05,
+   "note": "LOVE: hair flip close-up (flamenco class)"
+  },
+  {
+   "at": 0.5,
+   "clip": "Vid1",
+   "in": 17.0,
+   "zoom": [
+    1.25,
+    1.32
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "punch": 0.05,
+   "note": "TO: arms-up group pose"
+  },
+  {
+   "at": 1.0,
+   "clip": "Vid7",
+   "in": 9.0,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "focus": [
+    [
+     0.34,
+     0.58
+    ],
+    [
+     0.36,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "note": "DANCE?: flamenco spin"
+  },
+  {
+   "at": 1.5,
+   "clip": "Vid4",
+   "in": 15.0,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "focus": [
+    [
+     0.62,
+     0.5
+    ],
+    [
+     0.62,
+     0.5
+    ]
+   ],
+   "punch": 0.05,
+   "note": "palmas push-in"
+  },
+  {
+   "at": 2.0,
+   "clip": "Vid7",
+   "in": 0.8,
+   "speed": 0.85,
+   "zoom": [
+    1.2,
+    1.5
+   ],
+   "focus": [
+    [
+     0.42,
+     0.52
+    ],
+    [
+     0.4,
+     0.5
+    ]
+   ],
+   "note": "YOUR NEXT STAGE: dancer on a stage"
+  },
+  {
+   "at": 3.5,
+   "clip": "Vid3",
+   "in": 5.0,
+   "zoom": [
+    1.7,
+    1.95
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "IS SPAIN: group flamenco push-in"
+  },
+  {
+   "at": 5.0,
+   "clip": "Vid4",
+   "in": 0.8,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "punch": 0.04,
+   "note": "FLAMENCO: palmas"
+  },
+  {
+   "at": 6.0,
+   "clip": "Vid6",
+   "in": 1.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.6
+    ],
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   "punch": 0.04,
+   "note": "FLAMENCO: footwork close-up"
+  },
+  {
+   "at": 7.0,
+   "clip": "Vid7",
+   "in": 11.0,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "punch": 0.04,
+   "note": "FLAMENCO: skirt spin"
+  },
+  {
+   "at": 8.0,
+   "clip": "Vid2",
+   "in": 31.0,
+   "speed": [
+    1.0,
+    0.65
+   ],
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "note": "FLAMENCO: close-up slows into the cut"
+  },
+  {
+   "at": 9.0,
+   "clip": "Vid5",
+   "in": 0.3,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.45,
+     0.5
+    ],
+    [
+     0.45,
+     0.5
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "HIP HOP slot (stand-in rehearsal footage)"
+  },
+  {
+   "at": 10.0,
+   "clip": "Vid1",
+   "in": 1.5,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "HIP HOP slot (stand-in)"
+  },
+  {
+   "at": 11.0,
+   "clip": "Vid5",
+   "in": 2.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "HIP HOP slot (stand-in)"
+  },
+  {
+   "at": 12.0,
+   "clip": "Vid1",
+   "in": 11.0,
+   "zoom": [
+    1.35,
+    1.45
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "LATIN slot (stand-in)"
+  },
+  {
+   "at": 13.0,
+   "clip": "Vid9",
+   "in": 4.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "LATIN slot (stand-in)"
+  },
+  {
+   "at": 14.0,
+   "clip": "Vid1",
+   "in": 20.5,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "LATIN slot (stand-in)"
+  },
+  {
+   "at": 15.0,
+   "clip": "Vid9",
+   "in": 8.0,
+   "speed": 0.7,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.4
+    ],
+    [
+     0.5,
+     0.4
+    ]
+   ],
+   "standIn": true,
+   "note": "LYRICAL slot (stand-in, slow motion)"
+  },
+  {
+   "at": 16.5,
+   "clip": "Vid5",
+   "in": 21.0,
+   "speed": 0.75,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "standIn": true,
+   "note": "LYRICAL slot (stand-in, slow motion)"
+  },
+  {
+   "at": 18.0,
+   "split": [
+    {
+     "clip": "Vid7",
+     "in": 14.0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": [
+      [
+       0.3,
+       0.55
+      ],
+      [
+       0.32,
+       0.55
+      ]
+     ]
+    },
+    {
+     "clip": "Vid5",
+     "in": 5.0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "note": "DIFFERENT CULTURES: split screen"
+  },
+  {
+   "at": 20.0,
+   "split": [
+    {
+     "clip": "Vid6",
+     "in": 3.0,
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      [
+       0.5,
+       0.6
+      ],
+      [
+       0.5,
+       0.6
+      ]
+     ]
+    },
+    {
+     "clip": "Vid4",
+     "in": 20.0,
+     "zoom": [
+      1.2,
+      1.3
+     ],
+     "focus": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "note": "SHARED RHYTHM: split screen"
+  },
+  {
+   "at": 22.0,
+   "clip": "Vid7",
+   "in": 5.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.34,
+     0.52
+    ],
+    [
+     0.32,
+     0.52
+    ]
+   ],
+   "punch": 0.04,
+   "note": "SPAIN IS YOUR STAGE"
+  },
+  {
+   "at": 23.5,
+   "clip": "Vid2",
+   "in": 26.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "punch": 0.05,
+   "note": "YOUR STAGE: energy close-up"
+  },
+  {
+   "at": 25.0,
+   "clip": "Vid5",
+   "in": 20.5,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "ALL LEVELS: students learning"
+  },
+  {
+   "at": 26.0,
+   "clip": "Vid9",
+   "in": 5.5,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "ALL LEVELS"
+  },
+  {
+   "at": 27.0,
+   "clip": "Vid1",
+   "in": 17.5,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "ALL LEVELS: group pose (cut into the final card)"
+  },
+  {
+   "at": 27.5,
+   "clip": "Vid2",
+   "in": 34.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "FINAL CARD: moving close-ups under the call to action"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "scrim",
+   "t": 0,
+   "until": 27.5,
+   "top": 0.3,
+   "bottom": 0.5
+  },
+  {
+   "type": "slab",
+   "t": 0.0,
+   "until": 0.47,
+   "x": 540,
+   "y": 880,
+   "align": "center",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "LOVE",
+     "size": 280,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 0.47,
+   "until": 0.97,
+   "x": 540,
+   "y": 880,
+   "align": "center",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "TO",
+     "size": 280,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 0.97,
+   "until": 2.0,
+   "x": 540,
+   "y": 880,
+   "align": "center",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "DANCE?",
+     "size": 280,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 2.0,
+   "until": 5.0,
+   "x": 60,
+   "y": 1130,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "lines": [
+    {
+     "text": "YOUR NEXT STAGE",
+     "size": 118,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 3.5,
+   "until": 5.0,
+   "x": 60,
+   "y": 1282,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "lines": [
+    {
+     "text": "IS SPAIN",
+     "size": 250,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 4.78,
+   "dur": 0.34,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "tabs",
+   "t": 5.1,
+   "until": 18.0,
+   "y": 262,
+   "names": [
+    "FLAMENCO",
+    "HIP HOP",
+    "LATIN",
+    "LYRICAL"
+   ],
+   "schedule": [
+    5.0,
+    9.0,
+    12.0,
+    15.0
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 5.12,
+   "until": 9.0,
+   "x": 60,
+   "y": 1230,
+   "align": "left",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "FLAMENCO",
+     "size": 230,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 9.0,
+   "until": 12.0,
+   "x": 60,
+   "y": 1230,
+   "align": "left",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "HIP HOP",
+     "size": 230,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 12.0,
+   "until": 15.0,
+   "x": 60,
+   "y": 1230,
+   "align": "left",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "LATIN",
+     "size": 230,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 15.0,
+   "until": 18.0,
+   "x": 60,
+   "y": 1230,
+   "align": "left",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "LYRICAL",
+     "size": 230,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 17.8,
+   "dur": 0.34,
+   "color": "black",
+   "color2": "red",
+   "dir": "rl"
+  },
+  {
+   "type": "slab",
+   "t": 18.0,
+   "until": 20.0,
+   "x": 60,
+   "y": 330,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "DIFFERENT",
+     "size": 150,
+     "bg": "black",
+     "color": "white"
+    },
+    {
+     "text": "CULTURES.",
+     "size": 150,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 20.0,
+   "until": 22.0,
+   "x": 60,
+   "y": 1130,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "SHARED",
+     "size": 190,
+     "bg": "red",
+     "color": "white"
+    },
+    {
+     "text": "RHYTHM.",
+     "size": 190,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 21.82,
+   "dur": 0.34,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "slab",
+   "t": 22.0,
+   "until": 23.5,
+   "x": 540,
+   "y": 1150,
+   "align": "center",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "SPAIN IS",
+     "size": 250,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 23.5,
+   "until": 25.0,
+   "x": 540,
+   "y": 1150,
+   "align": "center",
+   "anim": "slam",
+   "lines": [
+    {
+     "text": "YOUR STAGE",
+     "size": 185,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 25.0,
+   "until": 27.5,
+   "x": 60,
+   "y": 1130,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "ALL LEVELS",
+     "size": 200,
+     "bg": "black",
+     "color": "white"
+    },
+    {
+     "text": "WELCOME",
+     "size": 200,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "sheet",
+   "t": 27.5,
+   "alpha": 0.66,
+   "fade": 0.3,
+   "red": true
+  },
+  {
+   "type": "cta",
+   "t": 27.5,
+   "y": 390,
+   "times": {
+    "logo": 27.55,
+    "title": 27.75,
+    "date": 28.2,
+    "levels": 28.6,
+    "payment": 29.0,
+    "pill": 29.45,
+    "sub": 29.85
+   }
+  }
+ ],
+ "cover": {
+  "y": 760,
+  "lines": [
+   {
+    "text": "FEEL THE",
+    "size": 230,
+    "bg": "black",
+    "color": "white"
+   },
+   {
+    "text": "RHYTHM",
+    "size": 230,
+    "bg": "red",
+    "color": "white"
+   }
+  ],
+  "footer": "COMMENT DANCE"
+ },
+ "filename": "Dance-Spain-V1-Feel-The-Rhythm"
+}

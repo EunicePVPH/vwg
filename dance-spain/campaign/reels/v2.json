@@ -1,0 +1,1026 @@
+{
+ "id": "v2",
+ "title": "Beyond The Dance Studio",
+ "audience": "Students, young creators and teens (creator-style voiceover)",
+ "duration": 57.4,
+ "beat": {
+  "bpm": 108,
+  "first": 0.52
+ },
+ "voice": {
+  "file": "audio/v2-voiceover.mp3",
+  "gainDb": 0
+ },
+ "music": {
+  "file": "audio/v2-music.mp3",
+  "gainDb": 0,
+  "duckDb": -13,
+  "fadeOut": 1.6
+ },
+ "captionsFile": "audio/v2-words.json",
+ "grade": {
+  "contrast": 1.1,
+  "color": 1.1,
+  "vignette": 0.38
+ },
+ "cuts": [
+  {
+   "at": 0.0,
+   "clip": "Vid2",
+   "in": 28.0,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "punch": 0.03,
+   "note": "Love to dance? hair-flip close-up"
+  },
+  {
+   "at": 1.6,
+   "clip": "Vid9",
+   "in": 5.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "your usual studio"
+  },
+  {
+   "at": 3.85,
+   "clip": "Vid9",
+   "in": 10.0,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.42
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ]
+  },
+  {
+   "at": 5.52,
+   "clip": "Vid7",
+   "in": 2.5,
+   "zoom": [
+    1.15,
+    1.35
+   ],
+   "focus": [
+    [
+     0.42,
+     0.52
+    ],
+    [
+     0.4,
+     0.52
+    ]
+   ],
+   "note": "but in Spain? (flamenco stage)"
+  },
+  {
+   "at": 7.2,
+   "clip": "Vid1",
+   "in": 5.0,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "this spring break (group)"
+  },
+  {
+   "at": 8.85,
+   "clip": "Vid4",
+   "in": 12.0,
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ]
+   ],
+   "note": "your passion beyond borders"
+  },
+  {
+   "at": 10.5,
+   "clip": "Vid7",
+   "in": 16.0,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.38,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ]
+   ],
+   "speed": 0.9,
+   "note": "Learn Flamenco from Spanish artists"
+  },
+  {
+   "at": 12.75,
+   "clip": "Vid5",
+   "in": 0.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.45,
+     0.5
+    ],
+    [
+     0.45,
+     0.5
+    ]
+   ],
+   "standIn": true,
+   "note": "Hip Hop slot (stand-in)"
+  },
+  {
+   "at": 14.4,
+   "clip": "Vid9",
+   "in": 9.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.42
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "speed": 0.8,
+   "standIn": true,
+   "note": "Latin / Lyrical slot (stand-in)"
+  },
+  {
+   "at": 15.52,
+   "clip": "Vid2",
+   "in": 8.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.5,
+     0.58
+    ]
+   ],
+   "note": "dance alongside students (big class)"
+  },
+  {
+   "at": 18.3,
+   "clip": "Vid4",
+   "in": 18.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "experience a whole new world"
+  },
+  {
+   "at": 21.08,
+   "clip": "Vid1",
+   "in": 13.5,
+   "zoom": [
+    1.25,
+    1.35
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "make new friends"
+  },
+  {
+   "at": 23.3,
+   "clip": "Vid7",
+   "in": 18.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.35,
+     0.5
+    ]
+   ],
+   "note": "discover Spanish culture"
+  },
+  {
+   "at": 25.52,
+   "clip": "Vid7",
+   "in": 20.5,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.38,
+     0.52
+    ],
+    [
+     0.4,
+     0.52
+    ]
+   ],
+   "note": "take the stage"
+  },
+  {
+   "at": 27.19,
+   "clip": "Vid3",
+   "in": 9.0,
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "final dance showcase"
+  },
+  {
+   "at": 29.4,
+   "clip": "Vid2",
+   "in": 26.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "punch": 0.04,
+   "note": "New moves."
+  },
+  {
+   "at": 30.5,
+   "clip": "Vid1",
+   "in": 22.0,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.04,
+   "note": "New friends."
+  },
+  {
+   "at": 31.6,
+   "clip": "Vid4",
+   "in": 25.0,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "punch": 0.04,
+   "note": "New memories."
+  },
+  {
+   "at": 32.5,
+   "clip": "Vid2",
+   "in": 30.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "speed": [
+    1.0,
+    0.7
+   ],
+   "note": "This is Dance Spain."
+  },
+  {
+   "at": 34.4,
+   "clip": "Vid3",
+   "in": 16.0,
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "Nine days of dance, culture"
+  },
+  {
+   "at": 36.63,
+   "clip": "Vid7",
+   "in": 13.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ]
+   ],
+   "note": "adventure across Madrid"
+  },
+  {
+   "at": 38.3,
+   "clip": "Vid1",
+   "in": 14.0,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "Granada and Murcia"
+  },
+  {
+   "at": 40.0,
+   "clip": "Vid2",
+   "in": 10.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.5,
+     0.58
+    ]
+   ],
+   "note": "March 19th through 27th, 2027"
+  },
+  {
+   "at": 43.3,
+   "clip": "Vid5",
+   "in": 20.0,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "standIn": true,
+   "note": "just starting out"
+  },
+  {
+   "at": 44.96,
+   "clip": "Vid9",
+   "in": 4.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "dancing for years"
+  },
+  {
+   "at": 46.63,
+   "clip": "Vid4",
+   "in": 2.0,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "note": "there's a place for you"
+  },
+  {
+   "at": 48.3,
+   "clip": "Vid1",
+   "in": 7.0,
+   "zoom": [
+    1.25,
+    1.35
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "Payment plans are available"
+  },
+  {
+   "at": 50.0,
+   "clip": "Vid2",
+   "in": 33.4,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "speed": 0.9,
+   "note": "FINAL CARD: moving close-ups under the call to action"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "scrim",
+   "t": 0,
+   "until": 50.0,
+   "top": 0.3,
+   "bottom": 0.52
+  },
+  {
+   "type": "captions",
+   "from": 0,
+   "to": 52.25,
+   "y": 1345,
+   "size": 100,
+   "skip": [
+    [
+     29.2,
+     34.45
+    ],
+    [
+     37.6,
+     39.95
+    ],
+    [
+     40.0,
+     43.35
+    ],
+    [
+     48.1,
+     50.15
+    ]
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 5.4,
+   "dur": 0.3,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "slab",
+   "t": 8.9,
+   "until": 10.45,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "BEYOND",
+     "size": 160,
+     "bg": "black",
+     "color": "white"
+    },
+    {
+     "text": "BORDERS.",
+     "size": 160,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 10.62,
+   "until": 12.75,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "FLAMENCO",
+     "size": 200,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 13.2,
+   "until": 14.0,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "HIP HOP",
+     "size": 170,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 14.0,
+   "until": 14.65,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "LATIN",
+     "size": 170,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 14.65,
+   "until": 15.55,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "LYRICAL",
+     "size": 170,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 29.3,
+   "until": 30.4,
+   "x": 540,
+   "y": 1050,
+   "align": "center",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "NEW MOVES.",
+     "size": 190,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 30.4,
+   "until": 31.4,
+   "x": 540,
+   "y": 1050,
+   "align": "center",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "NEW FRIENDS.",
+     "size": 170,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 31.4,
+   "until": 32.45,
+   "x": 540,
+   "y": 1050,
+   "align": "center",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "NEW MEMORIES.",
+     "size": 150,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 32.3,
+   "dur": 0.3,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "slab",
+   "t": 32.6,
+   "until": 34.4,
+   "x": 60,
+   "y": 1000,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "THIS IS",
+     "size": 130,
+     "bg": "black",
+     "color": "white"
+    },
+    {
+     "text": "DANCE SPAIN",
+     "size": 176,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 34.55,
+   "until": 37.55,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "9 DAYS",
+     "size": 170,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 37.7,
+   "until": 38.25,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "MADRID",
+     "size": 165,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 38.25,
+   "until": 39.1,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "GRANADA",
+     "size": 165,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 39.1,
+   "until": 39.98,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "MURCIA",
+     "size": 165,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 40.05,
+   "until": 43.3,
+   "x": 540,
+   "y": 1000,
+   "align": "center",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "MARCH 19\u201327",
+     "size": 175,
+     "bg": "red",
+     "color": "white"
+    },
+    {
+     "text": "2027",
+     "size": 230,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 46.7,
+   "until": 48.1,
+   "x": 60,
+   "y": 320,
+   "align": "left",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "ALL LEVELS WELCOME",
+     "size": 64,
+     "bg": "black",
+     "color": "white",
+     "font": "ui",
+     "ls": "0.06em"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 48.15,
+   "until": 50.0,
+   "x": 540,
+   "y": 1000,
+   "align": "center",
+   "anim": "wipe",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "PAYMENT PLANS",
+     "size": 130,
+     "bg": "red",
+     "color": "white"
+    },
+    {
+     "text": "AVAILABLE",
+     "size": 130,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 49.85,
+   "dur": 0.3,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "sheet",
+   "t": 50.0,
+   "alpha": 0.66,
+   "fade": 0.3,
+   "red": true
+  },
+  {
+   "type": "cta",
+   "t": 50.0,
+   "y": 390,
+   "times": {
+    "logo": 50.08,
+    "title": 50.3,
+    "date": 50.85,
+    "levels": 51.3,
+    "payment": 51.7,
+    "pill": 52.3,
+    "sub": 52.75
+   }
+  }
+ ],
+ "cover": {
+  "y": 760,
+  "lines": [
+   {
+    "text": "BEYOND THE",
+    "size": 158,
+    "bg": "black",
+    "color": "white"
+   },
+   {
+    "text": "DANCE STUDIO",
+    "size": 158,
+    "bg": "red",
+    "color": "white"
+   }
+  ],
+  "footer": "COMMENT DANCE"
+ },
+ "filename": "Dance-Spain-V2-Beyond-The-Dance-Studio"
+}

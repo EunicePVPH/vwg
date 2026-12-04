@@ -1,0 +1,72 @@
+# QA report · Dance Spain 2027 reels
+
+Checked on 4 Dec 2026 on the finished MP4 files (not the parts). Every number below was measured. Anything I could not check is listed at the end.
+
+## 1. File checks
+
+| | V1 Feel The Rhythm | V2 Beyond The Dance Studio | V3 Give Their Passion A Passport |
+|---|---|---|---|
+| Length | 33.0 s | 57.4 s | 34.2 s |
+| Picture | 1080×1920, 30 fps, H.264 High, yuv420p | same | same |
+| Sound | AAC 48 kHz stereo | same | same |
+| File size | 34.1 MiB | 63.0 MiB | 33.7 MiB |
+| Loudness | −14.0 LUFS | −14.2 LUFS | −14.0 LUFS |
+| Loudest peak | −1.2 dBFS | −1.8 dBFS | −1.4 dBFS |
+| Black frames | none | none | none |
+| Frozen picture (1 s or more) | none | none | none |
+| Silent gaps (1 s or more) | none | none | none |
+
+Social platforms play around −14 LUFS, so the reels should not be turned down or up. All peaks are under 0 dBFS, so the sound does not clip. The files are set up to start playing before they finish loading (`faststart`).
+
+## 2. Is it real dance video?
+- **Every frame is built on a real video clip.** There are no still images, no AI-made images and no slideshow.
+- Red and black wipe transitions cover the picture for about 0.3 s each: V1 three wipes (about 1.0 s, 3% of the reel), V2 three (0.9 s, 1.6%), V3 one (0.3 s, 0.9%). So **at least 97% of every reel is unobscured real footage**, against the 85% asked for.
+- The final call-to-action card sits over moving footage in all three reels. The picture is dimmed about 66% so the words can be read, and it keeps moving underneath.
+- Average shot length: V1 1.3 s (26 cuts), V2 2.1 s (28 cuts), V3 2.6 s (13 cuts). The longest shots are the closing shots under the final card (V1 5.6 s, V2 7.5 s, V3 4.9 s), where the clip keeps moving. Cuts land on the beat of the music. The reels use zoom, speed changes and split screens.
+
+## 3. Do the labels match the picture?
+
+| Label on screen | What the picture shows | Result |
+|---|---|---|
+| FLAMENCO (all reels) | Flamenco dress and footwork, flamenco class, palmas | **Match** |
+| HIP HOP (V1 9–12 s) | General studio group dance (stand-in) | **Not proven by the picture** |
+| LATIN (V1 12–15 s, V2) | General studio dance (stand-in) | **Not proven by the picture** |
+| LYRICAL (V1 15–18 s, V2) | Adult dancer, slow motion (stand-in) | **Not proven by the picture** |
+
+Stand-in time inside each reel: **V1 9.0 s (27%)**, V2 4.5 s (8%), V3 3.0 s (9%). No Hip Hop, Latin or Lyrical footage could be obtained (see `SOURCES-AND-LICENSING.md`). These slots are listed in `FOOTAGE-REPLACEMENT-LIST.md`. **Replace them before posting if each label must be proven by the picture.**
+
+## 4. Words, dates, contact
+Checked on the final frames.
+- Final card in all three reels: Tour Architex logo (unmodified), **DANCE SPAIN**, **MARCH 19–27, 2027**, **ALL LEVELS WELCOME**, **PAYMENT PLANS AVAILABLE** (its own red line, easy to see), **COMMENT DANCE**, **FOR MORE INFORMATION**.
+- Search of every reel file, the config and the voiceover scripts found **no** "Semana Santa", no student limit, no prices, no deadlines and no instructor names.
+- Nothing says the dancers are Tour Architex students, or that any clip was filmed in Madrid, Granada or Murcia. City names appear only as a list of where the trip goes.
+- "9 DAYS" is correct for March 19 to 27.
+
+## 5. Voice and captions (V2, V3)
+- A voiceover is present in both reels. A speech check (ASR) heard every line correctly, including Flamenco, Madrid, Granada and Murcia.
+- Captions are timed to the spoken words (the word being said is highlighted in red). Caption size is 100 px, inside the safe area, and they are hidden while a larger on-screen word or the final card would collide with them.
+- The music lowers by about 12–13 dB while the voice speaks and comes back in the gaps.
+- `.srt` files for all three reels are in `out/`.
+
+## 6. Problems found and fixed during QA
+| Reel | Problem | Fix |
+|---|---|---|
+| V1 | Dancer cut off at the frame edge in one shot | Camera focus moved |
+| V1 | One soft split-screen half | Replaced with a sharper clip |
+| V2 | Foreground hands in one shot | Moved to a cleaner part of the clip |
+| V2 | Word block "DANCE SPAIN" ran past the right edge | Size 215 → 176. Every word block in all three reels was then checked by pixel position: none touch the edge |
+| V2, V3 | Captions were too small and faded | Larger (100 px), clearer and brighter |
+| V2, V3 | Captions looked washed out when they ran over the final card (the dim layer was on top of them) | The dim layer now sits behind all text |
+| V3 | "COMMENT DANCE" caption showed behind the button | Captions stop before the button appears |
+| V3 | Music track ended early (silence) | New 40 s track |
+| All | "COMMENT DANCE" and title text too wide | Sizes reduced and checked |
+
+## 7. What I could not check, or that is not perfect
+- **I cannot listen to audio.** Loudness, gaps and word timing are measured, but not heard. **Please play both voiceovers on your phone** and tell me if any word sounds wrong or the voice does not fit. A fix is one new take.
+- **I did not test playback on a real phone.** The files use the most common phone-friendly settings (H.264 High, 8-bit, AAC, faststart). Please play one on your phone.
+- **Picture quality.** Most source clips are 720p. Filled to a full phone screen they look slightly soft. Clips filmed at 1080p or better will look sharper.
+- **No real footwork or hand-clap sound.** The clips carry no usable sound (rights unknown, or silent), so the soundtrack is music only. V1's music-free file is therefore silent video by design.
+- **Partner branding.** The "Romero" logo shows on shirts and on the wall in some flamenco clips. Written OK from that school is needed before posting.
+- **Permission for every clip is unverified.** The reels are drafts until that is confirmed.
+- **Music and voice licence.** Confirm your ElevenLabs plan allows commercial use.
+- The wipes between shots are short red or black bars. They are a deliberate style choice, not footage.

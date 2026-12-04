@@ -1,0 +1,404 @@
+{
+ "id": "v3",
+ "title": "Give Their Passion A Passport",
+ "audience": "Parents (warm adult voiceover)",
+ "duration": 34.2,
+ "beat": {
+  "bpm": 100,
+  "first": 0.57
+ },
+ "voice": {
+  "file": "audio/v3-voiceover.mp3",
+  "gainDb": 0
+ },
+ "music": {
+  "file": "audio/v3-music.mp3",
+  "gainDb": 0,
+  "duckDb": -12,
+  "fadeOut": 1.8
+ },
+ "captionsFile": "audio/v3-words.json",
+ "grade": {
+  "contrast": 1.08,
+  "color": 1.08,
+  "vignette": 0.34
+ },
+ "cuts": [
+  {
+   "at": 0.0,
+   "clip": "Vid4",
+   "in": 15.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.62,
+     0.5
+    ],
+    [
+     0.62,
+     0.5
+    ]
+   ],
+   "note": "Does your teen love to dance?"
+  },
+  {
+   "at": 1.77,
+   "clip": "Vid7",
+   "in": 3.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.42,
+     0.52
+    ],
+    [
+     0.42,
+     0.52
+    ]
+   ],
+   "speed": 0.85,
+   "note": "Imagine where that passion could take them"
+  },
+  {
+   "at": 4.77,
+   "clip": "Vid1",
+   "in": 1.0,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "This spring break, give them the opportunity"
+  },
+  {
+   "at": 6.57,
+   "clip": "Vid7",
+   "in": 8.2,
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ]
+   ],
+   "note": "experience Spain through dance"
+  },
+  {
+   "at": 9.57,
+   "clip": "Vid7",
+   "in": 13.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ]
+   ],
+   "note": "learn from professional dancers"
+  },
+  {
+   "at": 11.37,
+   "clip": "Vid4",
+   "in": 3.0,
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "note": "connect with Spanish students"
+  },
+  {
+   "at": 12.57,
+   "clip": "Vid7",
+   "in": 18.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.35,
+     0.5
+    ]
+   ],
+   "note": "discover a new culture"
+  },
+  {
+   "at": 14.37,
+   "clip": "Vid2",
+   "in": 26.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "build confidence on and off the dance floor"
+  },
+  {
+   "at": 17.97,
+   "clip": "Vid3",
+   "in": 18.0,
+   "zoom": [
+    1.6,
+    1.75
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "traveling with their dance teacher"
+  },
+  {
+   "at": 20.37,
+   "clip": "Vid4",
+   "in": 22.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "FINAL CARD begins (moving footage under the card)"
+  },
+  {
+   "at": 23.97,
+   "clip": "Vid5",
+   "in": 21.0,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "standIn": true,
+   "note": "All levels welcome"
+  },
+  {
+   "at": 26.97,
+   "clip": "Vid1",
+   "in": 20.0,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "Give their passion a passport"
+  },
+  {
+   "at": 29.37,
+   "clip": "Vid2",
+   "in": 34.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "speed": 0.9,
+   "note": "Comment DANCE"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "scrim",
+   "t": 0,
+   "until": 20.3,
+   "top": 0.3,
+   "bottom": 0.52
+  },
+  {
+   "type": "captions",
+   "from": 0,
+   "to": 29.4,
+   "y": 1345,
+   "size": 100,
+   "skip": [
+    [
+     20.2,
+     27.3
+    ]
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 7.6,
+   "until": 9.1,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "SPAIN",
+     "size": 210,
+     "bg": "red",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "slab",
+   "t": 14.8,
+   "until": 17.6,
+   "x": 60,
+   "y": 300,
+   "align": "left",
+   "anim": "slam",
+   "exit": "wipe",
+   "gap": 10,
+   "lines": [
+    {
+     "text": "CONFIDENCE",
+     "size": 150,
+     "bg": "black",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "wipe",
+   "t": 20.15,
+   "dur": 0.3,
+   "color": "red",
+   "color2": "black"
+  },
+  {
+   "type": "sheet",
+   "t": 20.3,
+   "alpha": 0.66,
+   "fade": 0.3,
+   "red": true
+  },
+  {
+   "type": "cta",
+   "t": 20.3,
+   "y": 390,
+   "times": {
+    "logo": 20.35,
+    "title": 20.4,
+    "date": 21.5,
+    "levels": 24.58,
+    "payment": 25.75,
+    "pill": 29.5,
+    "sub": 30.0
+   }
+  }
+ ],
+ "cover": {
+  "y": 720,
+  "lines": [
+   {
+    "text": "GIVE THEIR",
+    "size": 190,
+    "bg": "black",
+    "color": "white"
+   },
+   {
+    "text": "PASSION A",
+    "size": 190,
+    "bg": "black",
+    "color": "white"
+   },
+   {
+    "text": "PASSPORT",
+    "size": 190,
+    "bg": "red",
+    "color": "white"
+   }
+  ],
+  "footer": "COMMENT DANCE"
+ },
+ "filename": "Dance-Spain-V3-Give-Their-Passion-A-Passport"
+}

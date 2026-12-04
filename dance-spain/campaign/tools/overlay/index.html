@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dance Spain reel overlay</title>
+<style>
+@font-face{font-family:'Anton';src:url('../../fonts/anton-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url('../../fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url('../../fonts/inter-latin-800-normal.woff2') format('woff2');font-weight:800}
+html,body{margin:0;padding:0;background:transparent}
+#stage{isolation:isolate;position:relative;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:'Inter',sans-serif}
+.abs{position:absolute;white-space:nowrap;will-change:transform}
+.disp{font-family:'Anton','Impact',sans-serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.ui{font-family:'Inter',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;line-height:1}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.logo{position:absolute;background:#fff;display:flex;align-items:center;justify-content:center;border-radius:22px;overflow:hidden}
+.logo img{display:block}
+.cap{position:absolute;left:0;width:1080px;text-align:center;font-family:'Anton','Impact',sans-serif;text-transform:uppercase;line-height:1.22;color:#FAF7F2;white-space:normal}
+.cap span.w{display:inline-block;padding:0 14px;margin:0 2px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="overlay.js"></script>
+</body>
+</html>

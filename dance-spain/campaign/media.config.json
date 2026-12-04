@@ -1,0 +1,101 @@
+{
+  "_about": "Central media config for the three Dance Spain 2027 reels. Every clip, audio file and brand value used by the build lives here. To swap in approved footage, change the `file` of a clip (or add a new clip) and keep the edit lists in reels/*.json pointing at the clip id.",
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "brand": {
+    "red": "#BB0923",
+    "black": "#101010",
+    "warmWhite": "#FAF7F2",
+    "logo": "assets/tour-architex-logo.jpg",
+    "fonts": { "display": "Anton (OFL)", "ui": "Inter 600/800 (OFL)" }
+  },
+  "facts": {
+    "title": "Dance Spain",
+    "subtitle": "The Southern Spain Dance Immersion",
+    "dates": "March 19–27, 2027",
+    "levels": "All levels welcome",
+    "payment": "Payment plans available",
+    "cta": "Comment DANCE",
+    "ctaSub": "For more information"
+  },
+  "clips": {
+    "Vid1": {
+      "file": "footage/Vid1.mp4", "width": 720, "height": 1280, "duration": 26.1,
+      "what": "Group of 8 young women in team jerseys dancing a high-energy group choreography in a studio (wide shot).",
+      "styleVerified": "none (group choreography, style not confirmed)",
+      "source": "Client Google Drive upload 'Vid 1.mp4'",
+      "permission": "UNVERIFIED: ask Jose who filmed it and whether the dancers/guardians agreed to promo use",
+      "clipAudio": "studio music playback; muted in every reel",
+      "standIn": true
+    },
+    "Vid2": {
+      "file": "footage/Vid2.mp4", "width": 720, "height": 1280, "duration": 40.3,
+      "what": "Large flamenco-school class (Carmen Romero Flamenco Institute branding on shirts). 0–25 s wide, 26–40 s close-ups of a dancer.",
+      "styleVerified": "flamenco class (school branding visible)",
+      "source": "Client Google Drive upload 'Vid 2.mp4'; school: Carmen Romero Flamenco Institute (partner named by Jose)",
+      "permission": "UNVERIFIED: partner footage, needs written OK from the institute and guardians",
+      "clipAudio": "studio music playback; muted in every reel",
+      "standIn": false
+    },
+    "Vid3": {
+      "file": "footage/Vid3.mp4", "width": 720, "height": 1280, "duration": 43.6,
+      "what": "Large group in black skirts/shirts rehearsing a flamenco-style group routine in a sunlit studio.",
+      "styleVerified": "flamenco-style group class (not confirmed by source)",
+      "source": "Client Google Drive upload 'Vid 3.mp4'",
+      "permission": "UNVERIFIED",
+      "clipAudio": "studio music playback; muted in every reel",
+      "standIn": false
+    },
+    "Vid4": {
+      "file": "footage/Vid4.mp4", "width": 720, "height": 1280, "duration": 32.7,
+      "what": "Students in ruffle skirts and flamenco shoes doing palmas (hand claps) in class.",
+      "styleVerified": "flamenco (palmas, flamenco shoes and skirts)",
+      "source": "Client Google Drive upload 'Vid 4.mp4'",
+      "permission": "UNVERIFIED: identifiable minors",
+      "clipAudio": "class audio; muted in every reel",
+      "standIn": false
+    },
+    "Vid5": {
+      "file": "footage/Vid5.mp4", "width": 720, "height": 900, "duration": 28.6,
+      "what": "Teens and young adults in black rehearsing/learning moves in a bright hall (no sound).",
+      "styleVerified": "none (rehearsal, style not confirmed)",
+      "source": "Client Google Drive upload 'Vid 5.mp4' (looks like stock footage; original licence unknown)",
+      "permission": "UNVERIFIED: licence unknown",
+      "clipAudio": "none",
+      "standIn": true
+    },
+    "Vid6": {
+      "file": "footage/Vid6.mp4", "width": 720, "height": 900, "duration": 7.6,
+      "what": "Close-up of flamenco shoes and footwork on a warm-lit floor (no sound).",
+      "styleVerified": "flamenco footwork (zapateado)",
+      "source": "Client Google Drive upload 'Vid 6.mp4'",
+      "permission": "UNVERIFIED",
+      "clipAudio": "none",
+      "standIn": false
+    },
+    "Vid7": {
+      "file": "footage/Vid7.mp4", "width": 720, "height": 900, "duration": 24.0,
+      "what": "Live flamenco performance: dancer in a red polka-dot dress with guitarist and cajón player in a whitewashed courtyard (no sound).",
+      "styleVerified": "flamenco (live tablao-style performance)",
+      "source": "Client Google Drive upload 'Vid 7.mp4'",
+      "permission": "UNVERIFIED: performers are professionals, venue unknown",
+      "clipAudio": "none",
+      "standIn": false
+    },
+    "Vid9": {
+      "file": "footage/Vid9.mp4", "width": 720, "height": 900, "duration": 14.8,
+      "what": "Adult dancer improvising in a bright studio with others moving around her (no sound).",
+      "styleVerified": "none (contemporary/improvised, style not confirmed)",
+      "source": "Client Google Drive upload 'Vid 9.mp4' (looks like stock footage; original licence unknown)",
+      "permission": "UNVERIFIED: licence unknown",
+      "clipAudio": "none",
+      "standIn": true
+    }
+  },
+  "audio": {
+    "v1Music": { "file": "audio/v1-music.mp3", "bpm": 120, "firstBeat": 0.47, "source": "ElevenLabs Music v2.5, prompt in docs/SOURCES-AND-LICENSING.md" },
+    "v2Music": { "file": "audio/v2-music.mp3", "bpm": 108, "firstBeat": 0.52, "source": "ElevenLabs Music v2.5" },
+    "v3Music": { "file": "audio/v3-music.mp3", "bpm": 100, "firstBeat": 0.57, "source": "ElevenLabs Music v2.5" },
+    "v2Voice": { "file": "audio/v2-voiceover.mp3", "words": "audio/v2-words.json", "voice": "Elodie (Bubbly & Upbeat Social Media), ElevenLabs v4" },
+    "v3Voice": { "file": "audio/v3-voiceover.mp3", "words": "audio/v3-words.json", "voice": "Kate (Warm), ElevenLabs v4" }
+  }
+}
