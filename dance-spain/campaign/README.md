@@ -21,6 +21,7 @@ All three end on the same call to action over moving footage: logo · DANCE SPAI
 | `footage/` | Put the raw clips here. **Not in git** (identifiable minors, unverified permission) |
 | `tools/` | `compose_base.py` (picture), `overlay_render.js` + `overlay/` (text, captions, call to action), `mix_audio.py` (sound), `assemble.py` (final MP4), `make_srt.py`, `make_phrases.py`, `build.sh` |
 | `fonts/`, `assets/` | Anton and Inter (OFL), the unmodified Tour Architex logo |
+| `promo45/` | The 45 s promo reel rebuilt on real dance footage (own shot list, text layer and `build.sh`, see `promo45/README.md`) |
 | `docs/` | Sources and licensing, footage replacement list, QA report (`QA-REPORT.md`) |
 | `out/` | Finished files and parts. **Not in git.** Holds the three MP4s, `music-free/`, `voiceover/`, `covers/` and the `.srt` files |
 

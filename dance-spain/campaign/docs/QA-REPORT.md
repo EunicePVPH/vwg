@@ -76,3 +76,12 @@ Checked on the final frames.
 - **Permission for every clip is unverified.** The reels are drafts until that is confirmed.
 - **Music and voice licence.** Confirm your ElevenLabs plan allows commercial use.
 - The wipes between shots are short red or black bars. They are a deliberate style choice, not footage.
+
+## 8. Promo reel 45 s on real footage (added)
+The first promo reel was rebuilt on real dance video (`promo45/`). Checked on the finished MP4.
+- **File:** 45.0 s, 1080×1920, 30 fps, H.264 High, AAC 48 kHz stereo, 41.4 MB, −14.9 LUFS, loudest peak −1.3 dBFS. No black frames, no frozen picture of 1 s or more, no silent gaps.
+- **Picture:** real dance video behind every scene, including the title, dates, payment-plans card and final card. The words sit on dark plates over a soft dimming layer. Dates read MARCH 19–27, 2027; the cities are a text list; the last card shows "PAYMENT PLANS AVAILABLE", COMMENT "DANCE", FOR MORE INFORMATION and the unmodified logo.
+- **Labels:** FLAMENCO sits on flamenco clips (match). HIP HOP, LATIN and LYRICAL (about 15–18 s) and the four-styles group shot (about 13 s) sit on stand-in clips, so those are **not proven by the picture**.
+- **Sound:** the lively Latin dance-party soundtrack from the first reel (no piano, no singing). I cannot hear it; tempo and loudness were measured.
+- **Not perfect:** 720p clips look slightly soft; permission for every clip is unverified; red curtains briefly cover the frame at 24.0–24.6 s as a design element.
+

@@ -19,6 +19,16 @@ These slots say Hip Hop, Latin or Lyrical, but the picture is general studio dan
 | Vid 9 (adult dancer) | V1, V2 | Looks like stock footage with an unknown licence. Shows an adult, not a student |
 | Vid 1 (jersey group) | V1, V2, V3 | Source and permission unknown, dancers are young |
 
+## Promo reel 45 s (`promo45/`): slots to replace
+| Time | Label | Stand-in now |
+|---|---|---|
+| about 13 s | Four styles together | Vid 1 |
+| about 15 s | HIP HOP | Vid 5 |
+| about 16 s | LATIN | Vid 1 |
+| about 17 s | LYRICAL | Vid 5, slow motion |
+
+To swap one, change its `clip` and `in` in `promo45/reel.json` and run `promo45/build.sh`.
+
 ## Needs written permission (keep if granted)
 | Clip | From | Ask for |
 |---|---|---|

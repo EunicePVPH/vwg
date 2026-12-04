@@ -1,0 +1,767 @@
+{
+ "id": "p45",
+ "title": "Dance Spain 2027 promo reel (on real dance footage)",
+ "duration": 45.0,
+ "beat": {
+  "bpm": 120,
+  "first": 0.0
+ },
+ "grade": {
+  "contrast": 1.12,
+  "color": 1.12,
+  "vignette": 0.4
+ },
+ "cuts": [
+  {
+   "at": 0.0,
+   "clip": "Vid2",
+   "in": 28.0,
+   "zoom": [
+    1.05,
+    1.16
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "punch": 0.05,
+   "note": "HOOK READY: hair-flip close-up (flamenco class)"
+  },
+  {
+   "at": 1.0,
+   "clip": "Vid1",
+   "in": 17.0,
+   "zoom": [
+    1.25,
+    1.32
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "punch": 0.05,
+   "note": "HOOK ACROSS: arms-up group pose"
+  },
+  {
+   "at": 1.5,
+   "clip": "Vid4",
+   "in": 15.0,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "focus": [
+    [
+     0.62,
+     0.5
+    ],
+    [
+     0.62,
+     0.5
+    ]
+   ],
+   "punch": 0.05,
+   "note": "HOOK SOUTHERN: palmas push-in"
+  },
+  {
+   "at": 2.0,
+   "clip": "Vid7",
+   "in": 9.0,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "focus": [
+    [
+     0.34,
+     0.58
+    ],
+    [
+     0.36,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "note": "HOOK SPAIN?: flamenco spin"
+  },
+  {
+   "at": 3.0,
+   "clip": "Vid3",
+   "in": 5.0,
+   "zoom": [
+    1.7,
+    1.95
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "HOOK end: group flamenco push-in"
+  },
+  {
+   "at": 4.0,
+   "clip": "Vid7",
+   "in": 0.8,
+   "speed": 0.85,
+   "zoom": [
+    1.2,
+    1.5
+   ],
+   "focus": [
+    [
+     0.42,
+     0.52
+    ],
+    [
+     0.4,
+     0.5
+    ]
+   ],
+   "note": "TITLE DANCE SPAIN: dancer on a stage"
+  },
+  {
+   "at": 6.0,
+   "clip": "Vid2",
+   "in": 31.0,
+   "speed": [
+    1.0,
+    0.65
+   ],
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "note": "TITLE sub + logo: class close-up slows"
+  },
+  {
+   "at": 8.0,
+   "clip": "Vid2",
+   "in": 8.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.5,
+     0.58
+    ]
+   ],
+   "note": "DATE: big class of students"
+  },
+  {
+   "at": 10.0,
+   "clip": "Vid4",
+   "in": 18.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "CITIES: students in class"
+  },
+  {
+   "at": 12.0,
+   "clip": "Vid1",
+   "in": 13.5,
+   "zoom": [
+    1.25,
+    1.35
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "FIND YOUR RHYTHM: group"
+  },
+  {
+   "at": 13.0,
+   "clip": "Vid1",
+   "in": 11.0,
+   "zoom": [
+    1.35,
+    1.45
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "FOUR STYLES: group (stand-in)"
+  },
+  {
+   "at": 14.0,
+   "clip": "Vid6",
+   "in": 1.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.6
+    ],
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   "punch": 0.04,
+   "note": "FLAMENCO: footwork close-up"
+  },
+  {
+   "at": 15.0,
+   "clip": "Vid5",
+   "in": 0.3,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.45,
+     0.5
+    ],
+    [
+     0.45,
+     0.5
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "HIP HOP slot (stand-in rehearsal footage)"
+  },
+  {
+   "at": 16.0,
+   "clip": "Vid1",
+   "in": 20.5,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.05,
+   "standIn": true,
+   "note": "LATIN slot (stand-in)"
+  },
+  {
+   "at": 17.0,
+   "clip": "Vid5",
+   "in": 21.0,
+   "speed": 0.75,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "standIn": true,
+   "note": "LYRICAL slot (stand-in, slow motion)"
+  },
+  {
+   "at": 18.0,
+   "clip": "Vid4",
+   "in": 18.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "NOT YOUR ORDINARY SPRING BREAK: students"
+  },
+  {
+   "at": 20.0,
+   "clip": "Vid5",
+   "in": 20.5,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "ALL LEVELS: students learning"
+  },
+  {
+   "at": 21.0,
+   "clip": "Vid1",
+   "in": 1.0,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "NO EXPERIENCE NEEDED: group"
+  },
+  {
+   "at": 22.0,
+   "split": [
+    {
+     "clip": "Vid7",
+     "in": 14.0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": [
+      [
+       0.3,
+       0.55
+      ],
+      [
+       0.32,
+       0.55
+      ]
+     ]
+    },
+    {
+     "clip": "Vid5",
+     "in": 5.0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "note": "DIFFERENT CULTURES: split screen"
+  },
+  {
+   "at": 23.0,
+   "split": [
+    {
+     "clip": "Vid6",
+     "in": 3.0,
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      [
+       0.5,
+       0.6
+      ],
+      [
+       0.5,
+       0.6
+      ]
+     ]
+    },
+    {
+     "clip": "Vid4",
+     "in": 20.0,
+     "zoom": [
+      1.2,
+      1.3
+     ],
+     "focus": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "note": "SHARED RHYTHM: split screen"
+  },
+  {
+   "at": 24.0,
+   "clip": "Vid7",
+   "in": 5.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.34,
+     0.52
+    ],
+    [
+     0.32,
+     0.52
+    ]
+   ],
+   "punch": 0.04,
+   "note": "SPAIN IS YOUR STAGE: curtains open on a stage"
+  },
+  {
+   "at": 25.0,
+   "clip": "Vid2",
+   "in": 26.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "punch": 0.05,
+   "note": "YOUR STAGE: energy close-up"
+  },
+  {
+   "at": 26.0,
+   "clip": "Vid7",
+   "in": 18.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.35,
+     0.5
+    ]
+   ],
+   "note": "SPOTLIGHT: flamenco performance"
+  },
+  {
+   "at": 27.5,
+   "clip": "Vid7",
+   "in": 20.5,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focus": [
+    [
+     0.38,
+     0.52
+    ],
+    [
+     0.4,
+     0.52
+    ]
+   ],
+   "note": "SPOTLIGHT: flamenco performance"
+  },
+  {
+   "at": 29.0,
+   "clip": "Vid3",
+   "in": 9.0,
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "SHOWCASE: group push-in"
+  },
+  {
+   "at": 30.0,
+   "clip": "Vid1",
+   "in": 22.0,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "punch": 0.04,
+   "note": "PAYMENT PLANS: group"
+  },
+  {
+   "at": 31.5,
+   "clip": "Vid4",
+   "in": 25.0,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "punch": 0.04,
+   "note": "PAYMENT PLANS: students"
+  },
+  {
+   "at": 33.0,
+   "clip": "Vid2",
+   "in": 30.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "speed": [
+    1.0,
+    0.7
+   ],
+   "note": "PAYMENT PLANS: close-up slows into the final card"
+  },
+  {
+   "at": 34.0,
+   "clip": "Vid3",
+   "in": 16.0,
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "focus": [
+    [
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.43
+    ]
+   ],
+   "note": "FINAL CARD: moving group under the call to action"
+  },
+  {
+   "at": 36.0,
+   "clip": "Vid4",
+   "in": 22.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "note": "FINAL CARD: students"
+  },
+  {
+   "at": 38.0,
+   "clip": "Vid7",
+   "in": 13.0,
+   "zoom": [
+    1.1,
+    1.3
+   ],
+   "focus": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ]
+   ],
+   "note": "FINAL CARD: flamenco"
+  },
+  {
+   "at": 40.0,
+   "clip": "Vid2",
+   "in": 34.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "note": "FINAL CARD: class close-ups"
+  },
+  {
+   "at": 42.0,
+   "clip": "Vid1",
+   "in": 14.0,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "focus": [
+    [
+     0.5,
+     0.56
+    ],
+    [
+     0.5,
+     0.56
+    ]
+   ],
+   "note": "FINAL CARD: group"
+  },
+  {
+   "at": 43.5,
+   "clip": "Vid2",
+   "in": 34.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "speed": 0.9,
+   "note": "FINAL CARD: last moving shot"
+  }
+ ]
+}
