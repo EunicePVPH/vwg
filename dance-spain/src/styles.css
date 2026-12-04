@@ -749,3 +749,7 @@ select.ds-input{ background-image:linear-gradient(45deg,transparent 50%,var(--ds
 .ds-cd__cell b.is-tick{ animation:ds-tick .4s ease-out; }
 @keyframes ds-tick{ from{ transform:translate3d(0,-7%,0); opacity:.5; } to{ transform:none; opacity:1; } }
 @media (prefers-reduced-motion:reduce){ .ds-cd__cell b.is-tick{ animation:none !important; } }
+
+/* Social call to action under the join headline */
+.ds-join__social{ margin:0 0 18px; font-size:18px; line-height:1.5; font-weight:600; }
+.ds-join__social strong{ font-family:var(--ds-display); font-weight:400; letter-spacing:.04em; font-size:1.25em; text-transform:uppercase; }

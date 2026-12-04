@@ -51,3 +51,6 @@ Everything is in **one file: `assets/media-config.js`**. Each photo is one line 
 1. Photos and video from Dance Spain trips, schools and partners, **with written permission** (extra care for students under 18).
 2. Footage from Carmen Romero and other Spanish dance schools, only after they approve.
 3. If you must use stock, buy or download from a source with a clear commercial licence, and keep the receipt or licence page with the file.
+
+## The promo reel
+The reel (`reel/`) does **not** use these concept photos. It is made only from type, color blocks, the logo and a simple map, so it is safe to post. Add real, approved footage later.

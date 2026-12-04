@@ -152,7 +152,7 @@ FAQ = [
     ('Who will accompany the students?',
      '<p>Students travel with their own dance teacher. Other supervision details are still being confirmed. Please contact Tour Architex for the latest information.</p>'),
     ('How much does the trip cost?',
-     '<p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:%s">%s</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p>' % (MAIL, MAIL)),
+     '<p>Payment plans are available. Final pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:%s">%s</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p>' % (MAIL, MAIL)),
     ('How do I apply?',
      '<p>Start with the interest form on this page. Tour Architex will then share the application steps. The full requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form.</p>'),
     ('How can parents contact Jose?',
@@ -467,14 +467,25 @@ def main():
           '<meta property="og:url" content="' + site + '">\n'
           '<meta property="og:image" content="' + site + 'assets/photos/studio-jump.jpg">\n'
           '<meta name="twitter:card" content="summary_large_image">\n')
-    net_page = page(None, extra_head=og, before='<script src="assets/media-config.js"></script>\n')
+    # fonts are shipped with the Netlify site (faster, works offline, no third-party request)
+    ff = ''.join('@font-face{font-family:"%s";font-style:normal;font-weight:%s;font-display:swap;src:url(assets/fonts/%s) format("woff2")}'
+                 % (fam, wt, fn) for fam, wt, fn in (
+                     ('Anton', 400, 'anton-latin-400-normal.woff2'), ('Inter', 400, 'inter-latin-400-normal.woff2'),
+                     ('Inter', 500, 'inter-latin-500-normal.woff2'), ('Inter', 600, 'inter-latin-600-normal.woff2'),
+                     ('Inter', 700, 'inter-latin-700-normal.woff2'), ('Inter', 800, 'inter-latin-800-normal.woff2')))
+    font_head = ('<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '<link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '<style>' + ff + '</style>\n')
+    net_page = page(None, extra_head=og + font_head, before='<script src="assets/media-config.js"></script>\n')
     with open(os.path.join(net, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(net_page)
-    net_cfg = cfg_full.replace('tempMediaNotice: false', 'tempMediaNotice: true')
+    net_cfg = cfg_full.replace('tempMediaNotice: false', 'tempMediaNotice: true').replace('loadGoogleFonts: true', 'loadGoogleFonts: false')
     with open(os.path.join(net, 'assets', 'media-config.js'), 'w', encoding='utf-8') as f:
         f.write(net_cfg + '\n')
     for name in ('_headers', 'robots.txt'):
         shutil.copyfile(os.path.join(HERE, 'netlify', name), os.path.join(net, name))
+    shutil.rmtree(os.path.join(net, 'assets', 'fonts'), ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, 'netlify', 'fonts'), os.path.join(net, 'assets', 'fonts'))
 
     # zip (index.html + assets without the un-optimized originals)
     zpath = os.path.join(OUT, 'dance-spain-netlify-site.zip')

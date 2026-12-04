@@ -3,7 +3,8 @@
 Short and simple. Tick these off after Jose approves the design.
 
 ## 0. First: put the new design on Netlify
-- [ ] I could **not** publish from my work area (Netlify is blocked there). Upload `dance-spain-netlify-site.zip` yourself. Steps are in `HOW-TO-PUBLISH.md`. It takes about 2 minutes on your phone.
+- [ ] I could **not** publish to Netlify from my work area. Both upload routes (`api.netlify.com` and `netlify-mcp.netlify.app`) are blocked there. Upload `dance-spain-netlify-site.zip` yourself. Steps are in `HOW-TO-PUBLISH.md`. It takes about 2 minutes on your phone.
+- [ ] Until then, a **private preview** of the same site is on claude.ai (link in the chat). Mail links, phone links and the share sheet do not work inside that preview. They work on Netlify.
 
 ## 1. Photos and video (replace all the temporary ones)
 - [ ] Every photo on the page is a **temporary AI concept image** (see `PHOTO-SOURCES.md`). Replace them with real photos, with written permission. Extra care for students under 18.
@@ -33,10 +34,17 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] `links.applicationUrl`, `links.parentInfoUrl`, `links.privacyUrl`, `links.termsUrl`
 - [ ] `links.sampleItineraryPdf`: a **clean** itinerary PDF. Your current PDF still says "SEMANA SANTA 2027" and "10–15 student dancers". Remove both before uploading.
 
+## 4b. The promo reel (new)
+- [ ] Watch `reel/Dance_Spain_2027_Promo_Reel.mp4` with sound on. It is 45 seconds, 9:16. The final screen (COMMENT "DANCE", payment plans, website) is fully visible for about 9 seconds.
+- [ ] **Set up the "DANCE" comment reply before you post it** (for example a ManyChat comment keyword that sends the student and parent info). Without it, people will comment and get no answer.
+- [ ] Confirm the wording **"Payment plans available"** is right. The reel and the site give **no amounts, schedules or terms**. Add them only when Tour Architex approves them.
+- [ ] The reel has **no photos or footage** yet (type, colors, the map and music only). When Jose approves real clips, they can be added.
+- [ ] Music is original (made by code, no samples). Fonts are free (SIL Open Font License). The map outline is public domain. Details: `reel/README.md`.
+
 ## 5. What I tested (phone-size screens first)
 | Check | Result |
 |---|---|
-| Widths 360, 390, 430, 768, 1024 and 1440 px | No sideways scrolling and no cut-off text |
+| Widths 360, 390, 430, 768, 1024 and 1440 px (re-checked after the latest changes) | No sideways scrolling, no errors, fonts load, no broken images |
 | Hero | Letters fly in, red label wipes in, photos slide in and keep swapping |
 | Find Your Rhythm (4 styles) | Tap and arrow keys work. Photos, headline and text change together |
 | Spain map | Tapping Madrid, Granada, Murcia or Cartagena (on the map or the buttons) works |
@@ -47,5 +55,7 @@ Short and simple. Tick these off after Jose approves the design.
 | JavaScript off | Page is still readable |
 | "Semana Santa", the 10–15 limit, prices, deadlines | Not on the page |
 | Buttons with no real link or video | Hidden |
+| Reel | Every moment of the reel (2,700 time steps) draws without errors. The kick lands on every beat of the final screen. Final screen holds about 9 seconds |
+| Payment plans line | On the parent cards, in the cost FAQ and on the reel. No amounts |
 
 **Not tested:** the live Netlify site (blocked from my work area), the real WordPress site (the WordPress files were rebuilt from this design but not re-tested yet), real photos, and a real form tool. I also could not test on a real Android phone, only on phone-size screens.

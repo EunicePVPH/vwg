@@ -206,7 +206,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
   layout: {
     fullWidth: true,
     stickyOffset: 0,
-    loadGoogleFonts: true,
+    loadGoogleFonts: false,
     showSlotLabels: false,
     tempMediaNotice: true
   },

@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://tourarchitex-dancespain.netlify.app/">
 <meta property="og:image" content="https://tourarchitex-dancespain.netlify.app/assets/photos/studio-jump.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2) format("woff2")}</style>
 <style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#FAF7F2}</style>
 </head>
 <body>
@@ -675,6 +678,8 @@
 #dance-spain-2027 .ds-cd__cell b.is-tick{animation:ds-tick .4s ease-out;}
 @keyframes ds-tick{from{ transform:translate3d(0,-7%,0); opacity:.5; } to{ transform:none; opacity:1; }}
 @media (prefers-reduced-motion:reduce){#dance-spain-2027 .ds-cd__cell b.is-tick{animation:none !important;}}
+#dance-spain-2027 .ds-join__social{margin:0 0 18px; font-size:18px; line-height:1.5; font-weight:600;}
+#dance-spain-2027 .ds-join__social strong{font-family:var(--ds-display); font-weight:400; letter-spacing:.04em; font-size:1.25em; text-transform:uppercase;}
 </style>
 <div id="dance-spain-2027" class="ds-root" lang="en">
 <script>(function(){var r=document.getElementById('dance-spain-2027');if(r){r.className+=' ds-js';}})();</script>
@@ -1102,6 +1107,7 @@
 <div class="ds-pcard ds-calm"><dt>Their own dance teacher</dt><dd>Students travel with their own dance teacher.</dd></div>
 <div class="ds-pcard ds-calm"><dt>Planned group activities</dt><dd>Group classes, rehearsals, walking tours, shared meals and a final showcase. The itinerary is preliminary.</dd></div>
 <div class="ds-pcard ds-calm"><dt>Every application is reviewed</dt><dd>Tour Architex reviews each application. The full requirements are still being confirmed.</dd></div>
+<div class="ds-pcard ds-calm"><dt>Payment plans available</dt><dd>Families can ask about payment plans. Final prices and payment steps are still being confirmed, so please contact Tour Architex.</dd></div>
 </dl>
 <div class="ds-parents__foot">
 <div class="ds-confirm ds-calm">
@@ -1188,7 +1194,7 @@
 </div>
 <div class="ds-faq__item" data-ds-acc-item>
 <h3><button class="ds-faq__q" type="button" id="ds-fq-7" aria-expanded="false" aria-controls="ds-fa-7" data-ds-acc><span>How much does the trip cost?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
-<div class="ds-acc__panel" id="ds-fa-7" role="region" aria-labelledby="ds-fq-7"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p></div></div></div>
+<div class="ds-acc__panel" id="ds-fa-7" role="region" aria-labelledby="ds-fq-7"><div class="ds-acc__inner"><div class="ds-faq__a"><p>Payment plans are available. Final pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:JL@tourarchitex.com">JL@tourarchitex.com</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p></div></div></div>
 </div>
 <div class="ds-faq__item" data-ds-acc-item>
 <h3><button class="ds-faq__q" type="button" id="ds-fq-8" aria-expanded="false" aria-controls="ds-fa-8" data-ds-acc><span>How do I apply?</span><span class="ds-plus" aria-hidden="true"></span></button></h3>
@@ -1207,6 +1213,7 @@
 <p class="ds-eyebrow ds-reveal" data-from="left">Register your interest</p>
 <h2 class="ds-h2 ds-h2--col" id="ds-h-join" data-kin="words" data-kin-dir="alt">Make Spain your next stage.</h2>
 <p class="ds-lead ds-reveal" data-from="up">Tell us a little about you. It takes about two minutes, and it is not an application. Spots are limited, so ask your dance teacher too.</p>
+<p class="ds-join__social ds-reveal" data-from="up">Saw our reel? Comment <strong>&ldquo;DANCE&rdquo;</strong> on the post for more information.</p>
 <fieldset class="ds-aud ds-reveal" data-from="up">
 <legend class="ds-sr">I am a</legend>
 <label class="ds-aud__opt"><input type="radio" name="audience_choice" value="Student" checked form="ds-form"><span>I&rsquo;m a Student</span></label>

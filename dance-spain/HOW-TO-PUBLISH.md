@@ -3,7 +3,7 @@
 You can do this from your phone.
 
 ## A. Put the new design on Netlify (do this now)
-I could not publish it myself: my work area is not allowed to reach Netlify. The new design is ready in a zip file.
+I could not publish it myself: my work area is not allowed to reach Netlify (both upload routes are blocked). The new design is ready in a zip file. It now also carries its own fonts (`assets/fonts`), so it loads faster and looks the same on every phone.
 
 1. Download `dance-spain-netlify-site.zip` and, if you can, unzip it. (`index.html` must sit at the top of the folder, not inside another folder. In this zip it does.)
 2. Open Netlify in your phone browser. Go to your **tourarchitex-dancespain** project, then **Deploys**.
