@@ -18,11 +18,21 @@
 
 The word **DANCE** in the call to action pulses on every beat (every 0.5 s) and hits harder on each bar (every 2 s). The music is 120 BPM, so the picture and the sound share one beat grid. A big drop lands at 34.0 s, exactly when the call to action appears.
 
+## The sound
+Latin dance-party style at 120 BPM: kick on every beat, palmas (flamenco claps) and snare on 2 and 4, shakers, congas, cowbell, castanets, a punchy bass, bright brass hits and a brass hook. There is **no piano, no keys and no pad**. Moments to listen for:
+- 0–4 s: a brass hit lands on each word of the hook.
+- 4–12 s and 18–26 s: the brass hook plays over the full groove.
+- 14 s: flamenco stamps. 15 s: hip hop beat. 16–18 s: claves, congas and cowbell.
+- 26–30 s: the beat drops back, then a snare roll builds.
+- 30–34 s: a brass hit on PAYMENT / PLANS / AVAILABLE, whistles and a riser.
+- 34 s: the drop. A brass hit lands on every beat so DANCE pulses in time.
+Change the style in `audio.py`. The part that sets the mood is the `RIFF`, the chord lists (`SECTIONS`) and the layer gains at the bottom (`mix`).
+
 ## What is not in it
 No prices, plan amounts, schedules or financing terms. No photos or footage. No "Semana Santa". No student limit.
 
 ## Rebuild
-Needs python3 + numpy, node + Playwright (Chromium) and ffmpeg. Run `./reel.sh` (takes about 6 minutes).
+Needs python3 + numpy, node + Playwright (Chromium) and ffmpeg. Run `./reel.sh` (takes about 6 minutes). To change only the music, run `python3 audio.py build/audio.wav`, normalise it as in `reel.sh`, and replace the sound under the finished video with `ffmpeg -i old.mp4 -i build/audio_norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart new.mp4`. The picture does not need to be drawn again.
 - `web/reel.js`: every scene. It is a pure function of time (`setT(seconds)`), so each frame is exact.
 - `audio.py`: the music and effects, made from scratch (no samples).
 - `render.js`: draws the frames and encodes the video. `node render.js stills <folder> 12 36 40.2` saves single frames to check.

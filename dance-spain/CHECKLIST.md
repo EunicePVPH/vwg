@@ -39,7 +39,7 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] **Set up the "DANCE" comment reply before you post it** (for example a ManyChat comment keyword that sends the student and parent info). Without it, people will comment and get no answer.
 - [ ] Confirm the wording **"Payment plans available"** is right. The reel and the site give **no amounts, schedules or terms**. Add them only when Tour Architex approves them.
 - [ ] The reel has **no photos or footage** yet (type, colors, the map and music only). When Jose approves real clips, they can be added.
-- [ ] Music is original (made by code, no samples). Fonts are free (SIL Open Font License). The map outline is public domain. Details: `reel/README.md`.
+- [ ] Music is original (made by code, no samples): Latin dance-party style with brass, congas and cowbell. No piano. Tell me if you want it more Latin, more pop or more hip hop, and the music can change without redrawing the picture. A different speed would need the picture timed again. Fonts are free (SIL Open Font License). The map outline is public domain. Details: `reel/README.md`.
 
 ## 5. What I tested (phone-size screens first)
 | Check | Result |
