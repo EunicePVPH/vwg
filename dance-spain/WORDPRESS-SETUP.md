@@ -4,6 +4,12 @@
 
 You do not need a plugin for the design. You only need Fluent Forms for the form.
 
+## The easy way: send me two things, I send you one finished file
+1. Your **Fluent Forms number** (the number in `[fluentform id="9"]`). *Already done: yours is 9.*
+2. Your **photo folder address**, or just the **File URL of any one uploaded photo** (I will cut off the file name for you).
+
+I fill them in and send you **one HTML file** to paste into one Custom HTML block. Nothing to edit. Steps 3 and 5 below are then already done.
+
 ---
 
 ## Where the photos and files are
@@ -75,9 +81,9 @@ When you save the form, Fluent Forms shows a **shortcode** like `[fluentform id=
 1. Open `dance-spain-wordpress.html`. **Select all, then copy.**
 2. Open your WordPress page. Tap **+** and add **one Custom HTML block**.
 3. **Paste everything** into that one block. Do not split it.
-4. Near the top is the SETTINGS block. Find the line `assetBase: ''` (it is in the `layout` part, close to `tempMediaNotice`). Put your **photo folder address** from Step 1 between the quote marks. Example:
+4. **Skip this step if I already filled in your photo folder address.** Otherwise: near the top is the SETTINGS block. Find the line `assetBase: ''` (it is in the `layout` part, close to `tempMediaNotice`). Put your **photo folder address** from Step 1 between the quote marks. Example:
    `assetBase: 'https://yoursite.com/wp-content/uploads/2026/12'`
-5. Search for `YOUR_FORM_ID`. Replace it with your form number from Step 2. Keep the quote marks and the square brackets: `[fluentform id="3"]`
+5. **Skip this step if the first lines of the file say your form number is already filled in.** Otherwise search for `YOUR_FORM_ID` and replace it with your form number from Step 2. Keep the quote marks and the square brackets: `[fluentform id="3"]`
 6. **Publish** and look at the page on your phone.
 
 Tip: it is easier to make the two edits in steps 4 and 5 in a text app **before** you paste, then paste once.

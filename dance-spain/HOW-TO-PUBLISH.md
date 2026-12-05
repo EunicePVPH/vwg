@@ -31,7 +31,7 @@ Full steps are in **`WORDPRESS-SETUP.md`**. Short version:
 2. Build your form in Fluent Forms. Copy its number.
 3. Open `dance-spain-wordpress.html`, **select all, then copy**.
 4. In WordPress, open the page, tap **+** and add **one Custom HTML block**. **Paste** everything into it.
-5. In the SETTINGS block, put the photo folder address in `assetBase: ''`. Replace `YOUR_FORM_ID` with your form number.
+5. In the SETTINGS block, put the photo folder address in `assetBase: ''`. Replace `YOUR_FORM_ID` with your form number. (If you send me both, I fill them in and send one finished file.)
 6. Publish and check the page on your phone.
 
 The Netlify preview keeps its built-in form (it opens an email, and never says "thank you" by itself). The WordPress version uses Fluent Forms instead.

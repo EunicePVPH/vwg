@@ -11,6 +11,9 @@ Turns the pieces in this folder into these files:
     ../dance-spain-wordpress.html              ONE snippet for a WordPress "Custom HTML" block (Fluent Forms spot)
     ../dance-spain-wordpress-minified.txt      the same snippet on a single line
 
+The WordPress files get the Fluent Forms number and the photo folder address from wp-settings.json
+(or from the environment variables DS_FORM_ID and DS_ASSET_BASE).
+
 You do NOT need to run this to use the site. It is only for developers who want to change
 the source (config.js, body.html, styles.css, app.js) and rebuild.
 
@@ -285,6 +288,23 @@ def gen_faq():
     return '\n'.join(out)
 
 
+def wp_settings():
+    """Values for the WordPress files: Fluent Forms number and the photo folder address.
+    Read from wp-settings.json. Environment variables DS_FORM_ID and DS_ASSET_BASE override it."""
+    try:
+        with open(os.path.join(HERE, 'wp-settings.json'), encoding='utf-8') as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        cfg = {}
+    form_id = str(os.environ.get('DS_FORM_ID', cfg.get('formId', '')) or '').strip()
+    base = str(os.environ.get('DS_ASSET_BASE', cfg.get('assetBase', '')) or '').strip().rstrip('/')
+    if form_id and not re.fullmatch(r'\d+', form_id):
+        raise SystemExit('formId must be a number, got: %r' % form_id)
+    if base and not re.match(r'https?://[^\s\'"<>]+$', base):
+        raise SystemExit('assetBase must be a web address starting with http:// or https://, got: %r' % base)
+    return form_id or 'YOUR_FORM_ID', base
+
+
 FLUENT_AUD = (
     '<p class="ds-join__aud ds-reveal" data-from="up">Students and parents can both fill this in. '
     'We contact the parent or guardian.</p>\n')
@@ -293,7 +313,7 @@ FLUENT_FORM = (
     '<div class="ds-form ds-form--fluent ds-reveal" data-from="right" id="ds-form" data-ds-fluent>\n'
     '<p class="ds-form__title">Interest form</p>\n'
     '<div class="ds-fluent__slot" data-ds-fluent-slot>\n'
-    '[fluentform id="YOUR_FORM_ID"]\n'
+    '[fluentform id="{{FORM_ID}}"]\n'
     '</div>\n'
     '<div class="ds-fluent__fallback" data-ds-fluent-fallback hidden>\n'
     '<p>The form is not showing right now. Please email Jose and we will reply.</p>\n'
@@ -304,12 +324,12 @@ FLUENT_FORM = (
     '</div>')
 
 
-def build_body(fluent=False):
+def build_body(fluent=False, form_id='YOUR_FORM_ID'):
     b = read('body.html')
     for tag, new in (('AUD', FLUENT_AUD), ('FORM', FLUENT_FORM)):
         pat = re.compile(r'<!--NATIVE-%s-->\n(.*?)\n?<!--/NATIVE-%s-->' % (tag, tag), re.S)
         assert len(pat.findall(b)) == 1, tag
-        b = pat.sub(lambda m: new.rstrip('\n') if fluent else m.group(1), b)
+        b = pat.sub(lambda m: new.rstrip('\n').replace('{{FORM_ID}}', form_id) if fluent else m.group(1), b)
     assert 'NATIVE-' not in b
     for k, v in (('{{BANDS}}', gen_bands()), ('{{RHYTHM}}', gen_rhythm()), ('{{CITIES}}', gen_cities()),
                  ('{{DAYS}}', gen_days()), ('{{STEPS}}', gen_steps()), ('{{FAQ}}', gen_faq())):
@@ -418,22 +438,27 @@ def main():
     css = prefix_css(read('styles.css'))
     js = read('app.js').strip()
     body = compact_lines(build_body())
-    body_wp = compact_lines(build_body(fluent=True))
+    form_id, asset_base = wp_settings()
+    body_wp = compact_lines(build_body(fluent=True, form_id=form_id))
     logo_b64 = read('logo.b64').strip()
     logo_css = '%s{--ds-logo:url("data:image/jpeg;base64,%s")}' % (ROOT, logo_b64)
 
-    header = (
-        '<!-- ============================================================\n'
-        '  DANCE SPAIN 2027  |  Tour Architex  |  WordPress Custom HTML snippet\n'
-        '  1. Upload the 16 photos to Media > Add New (see WORDPRESS-SETUP.md).\n'
-        '  2. Paste this WHOLE file into ONE "Custom HTML" block.\n'
-        '  3. In the SETTINGS block just below, fill in layout.assetBase\n'
-        '     (the web address of the folder your photos are in).\n'
-        '  4. Find YOUR_FORM_ID (in the Interest form part of the page) and replace it\n'
-        '     with your Fluent Forms number. Keep the quote marks and the square brackets.\n'
-        '  5. Everything is scoped to #dance-spain-2027 and will not change your theme.\n'
-        '  If your editor strips the script, see HOW-TO-PUBLISH.md (fallback steps).\n'
-        '============================================================ -->')
+    steps = ['Upload the 16 photos to Media > Add New (see WORDPRESS-SETUP.md).',
+             'Paste this WHOLE file into ONE "Custom HTML" block.']
+    if not asset_base:
+        steps.append('In the SETTINGS block just below, fill in layout.assetBase (the web address of the folder your photos are in).')
+    if form_id == 'YOUR_FORM_ID':
+        steps.append('Find YOUR_FORM_ID (in the Interest form part of the page) and replace it with your Fluent Forms number. Keep the quote marks and the square brackets.')
+    else:
+        steps.append('The Fluent Forms number (%s) is already filled in.' % form_id)
+    if asset_base:
+        steps.append('The photo folder address is already filled in.')
+    steps.append('Everything is scoped to #dance-spain-2027 and will not change your theme.')
+    header = ('<!-- ============================================================\n'
+              '  DANCE SPAIN 2027  |  Tour Architex  |  WordPress Custom HTML snippet\n'
+              + ''.join('  %d. %s\n' % (i + 1, t) for i, t in enumerate(steps)) +
+              '  If your editor strips the script, see HOW-TO-PUBLISH.md (fallback steps).\n'
+              '============================================================ -->')
 
     def snippet(cfg, minify=False, external_cfg=False, body_html=None, with_header=True):
         bh = body_html if body_html is not None else body
@@ -469,6 +494,9 @@ def main():
     # tells the page which WordPress uploads folder holds those files.
     assert cfg_full.count('tempMediaNotice: false') == 1
     wp_cfg = comment(cfg_full).replace('tempMediaNotice: false', 'tempMediaNotice: true')
+    if asset_base:
+        assert wp_cfg.count("assetBase: ''") == 1
+        wp_cfg = wp_cfg.replace("assetBase: ''", "assetBase: '" + asset_base + "'")
     wp = snippet(wp_cfg, body_html=body_wp)
     mini = snippet(wp_cfg, minify=True, body_html=body_wp)
 
