@@ -30,7 +30,7 @@
   }
   var DEFAULTS = {
     contact: { name: 'Dr. José Luis Rodríguez', role: 'Tour Designer', email: 'JL@tourarchitex.com', phoneDisplay: '(646) 932-5834', phoneDial: '+16469325834' },
-    links: { website: 'https://tourarchitex.com/', sampleItineraryPdf: '', applicationUrl: '', parentInfoUrl: '', privacyUrl: '', termsUrl: '' },
+    links: { website: 'https://tourarchitex.com/', itineraryPdf: '', applicationUrl: '', parentInfoUrl: '', privacyUrl: '', termsUrl: '' },
     form: { mode: 'email', action: '', method: 'POST', extraFields: {} },
     countdown: { enabled: true, target: '2027-03-19T00:00:00+01:00' },
     share: { url: '', title: 'Dance Spain 2027', text: 'Dance Spain 2027: March 19–27, 2027. Who wants to dance with me?' },
@@ -136,8 +136,8 @@
     $$('[data-ds-phone]').forEach(function (a) { a.textContent = K.phoneDisplay; a.setAttribute('href', 'tel:' + K.phoneDial); });
     $$('[data-ds-phone-btn]').forEach(function (a) { btnText(a, 'Call or text ' + K.phoneDisplay); a.setAttribute('href', 'tel:' + K.phoneDial); });
     $$('[data-ds-mailto]').forEach(function (a) { a.setAttribute('href', mailto(a.getAttribute('data-ds-mailto'))); });
-    var it = $('[data-ds-itinerary]'), pdf = safeUrl(L.sampleItineraryPdf);
-    if (it && pdf) { it.setAttribute('href', pdf); it.setAttribute('target', '_blank'); it.setAttribute('rel', 'noopener'); it.setAttribute('download', ''); btnText(it, 'Download Sample Itinerary (PDF)'); }
+    var it = $('[data-ds-itinerary]'), pdf = safeUrl(L.itineraryPdf);
+    if (it && pdf) { it.setAttribute('href', pdf); it.setAttribute('target', '_blank'); it.setAttribute('rel', 'noopener'); it.setAttribute('download', ''); btnText(it, 'Download the Itinerary (PDF)'); }
     var app = $('[data-ds-apply]'), appUrl = safeUrl(L.applicationUrl);
     if (app && appUrl) { app.setAttribute('href', appUrl); $('[data-ds-apply-wrap]').hidden = false; }
     var pi = $('[data-ds-parentinfo]'), piUrl = safeUrl(L.parentInfoUrl);
@@ -1071,13 +1071,26 @@
     var box = $('[data-ds-fluent]'); if (!box) { return; }
     var slot = $('[data-ds-fluent-slot]', box), fb = $('[data-ds-fluent-fallback]', box);
     if (!slot || !fb) { return; }
+    var fid = String(box.getAttribute('data-ds-form-id') || '').replace(/[^0-9]/g, '');
+    /* Some editors and page builders do not run the shortcode inside an HTML block.
+       If the same Fluent form was added anywhere else on this page (for example in a
+       separate Shortcode block), move it into this card so it gets the page's look. */
+    function adopt() {
+      if (!fid || slot.querySelector('form')) { return; }
+      var f = document.getElementById('fluentform_' + fid) || document.querySelector('form[data-form_id="' + fid + '"]');
+      if (!f || slot.contains(f)) { return; }
+      var wrap = f.closest ? f.closest('.fluentform') : null;
+      var node = wrap && !wrap.contains(box) ? wrap : f;
+      try { slot.innerHTML = ''; slot.appendChild(node); } catch (e) {}
+    }
     function check() {
+      adopt();
       var ok = !!slot.querySelector('form');
       slot.hidden = !ok; fb.hidden = ok;
       box.classList.toggle('is-empty', !ok);
     }
     check();
-    window.addEventListener('load', function () { check(); setTimeout(check, 2500); });
+    window.addEventListener('load', function () { check(); setTimeout(check, 1200); setTimeout(check, 3000); setTimeout(check, 7000); });
   });
 
   guard('ctabar', function () {

@@ -40,7 +40,7 @@ PINS = json.loads(read('map/pins.json'))
 
 
 # ----------------------------------------------------------------------------
-# CONTENT (all facts come from the supplied flyer, sample itinerary and brief)
+# CONTENT (all facts come from the supplied flyer, itinerary and brief)
 # ----------------------------------------------------------------------------
 STYLES = [
     # key, name, hook, lead, itinerary items, alt (main), alt (second)
@@ -132,12 +132,12 @@ DAY_ALT = {
     27: 'Friends walking together through a sunny Spanish old town'}
 
 STEPS = [
-    ('Register your interest', 'Fill in the short interest form on this page. It is not an application.', ''),
-    ('Complete the application', 'Tour Architex will share the application with you.', 'Application requirements pending confirmation'),
-    ('Submit requested supporting documents', 'Documents being discussed: a valid passport and a recommendation letter.', 'Pending confirmation'),
-    ('Application review', 'Tour Architex reviews each application.', ''),
-    ('Receive acceptance and payment instructions', 'Accepted students and families get the next steps.', ''),
-    ('Prepare for departure', 'Get ready for Spain with your dance teacher and your group.', ''),
+    ('Register your interest', 'Fill in the short interest form on this page. It is not an application.'),
+    ('Complete the application', 'Tour Architex will share the application with you.'),
+    ('Submit requested supporting documents', 'Send the documents Tour Architex asks for, such as a valid passport and a recommendation letter.'),
+    ('Application review', 'Tour Architex reviews each application.'),
+    ('Receive acceptance and payment instructions', 'Accepted students and families get the next steps.'),
+    ('Prepare for departure', 'Get ready for Spain with your dance teacher and your group.'),
 ]
 STEP_FROM = ['left', 'up', 'right', 'left', 'down', 'right']
 
@@ -146,19 +146,19 @@ FAQ = [
     ('Do I need dance experience?',
      '<p>No. Dance Spain is open to all levels and no previous dance experience is needed. Classes are grouped by level and style.</p>'),
     ('What styles will I learn?',
-     '<p>Flamenco, hip hop, Latin and lyrical. The sample itinerary includes a class or workshop in each style, plus flamenco shows and a talk on the history of flamenco.</p>'),
+     '<p>Flamenco, hip hop, Latin and lyrical. The itinerary includes a class or workshop in each style, plus flamenco shows and a talk on the history of flamenco.</p>'),
     ('Can boys and girls participate?',
-     '<p>Yes. Dance Spain is for teenage student dancers, and everyone is welcome to register their interest. Rooming and group arrangements are still being confirmed, so please contact Tour Architex with any questions.</p>'),
+     '<p>Yes. Dance Spain is for teenage student dancers, and everyone is welcome. Please contact Tour Architex with any questions about rooming and group arrangements.</p>'),
     ('Will I dance with Spanish students?',
-     '<p>Yes. The sample itinerary includes a joint dance class with Spanish students, a rehearsal and a performance together.</p>'),
+     '<p>Yes. The itinerary includes a joint dance class with Spanish students, a rehearsal and a performance together.</p>'),
     ('Will there be a final performance?',
-     '<p>Yes. The sample itinerary includes a final dance showcase and a farewell dinner. Details may change, and Tour Architex will confirm them.</p>'),
+     '<p>Yes. The itinerary includes a final dance showcase and a farewell dinner.</p>'),
     ('Who will accompany the students?',
-     '<p>Students travel with their own dance teacher. Other supervision details are still being confirmed. Please contact Tour Architex for the latest information.</p>'),
+     '<p>Students travel with their own dance teacher. Please contact Tour Architex with any questions about supervision.</p>'),
     ('How much does the trip cost?',
-     '<p>Pricing has not been published yet. Please contact Dr. José Luis Rodríguez at <a href="mailto:%s">%s</a> or <a href="tel:+16469325834">(646) 932-5834</a> for the latest information.</p>' % (MAIL, MAIL)),
+     '<p>Please contact Dr. José Luis Rodríguez at <a href="mailto:%s">%s</a> or <a href="tel:+16469325834">(646) 932-5834</a> for pricing and payment details.</p>' % (MAIL, MAIL)),
     ('How do I apply?',
-     '<p>Start with the interest form on this page. Tour Architex will then share the application steps. The full requirements are still being confirmed. A valid passport and a recommendation letter are being considered. No audition is needed. Please do not send passport or medical information through the interest form.</p>'),
+     '<p>Start with the interest form on this page. Tour Architex will then send you the application steps and tell you which documents to share, such as a valid passport and a recommendation letter. No audition is needed. Please do not send passport or medical information through the interest form.</p>'),
     ('How can parents contact Jose?',
      '<p>Email <a href="mailto:%s">%s</a> or call or text <a href="tel:+16469325834">(646) 932-5834</a>. You can also use the Request Parent Information button on this page.</p>' % (MAIL, MAIL)),
 ]
@@ -196,7 +196,7 @@ def gen_rhythm():
         out.append('<h3 class="ds-rp__name" data-kin="letters" data-kin-dir="scatter">%s</h3>' % esc(name))
         out.append('<p class="ds-rp__hook ds-pa" style="--k:3">%s</p>' % esc(hook))
         out.append('<p class="ds-rp__lead ds-pa" style="--k:4">%s</p>' % esc(lead))
-        out.append('<p class="ds-rp__label ds-pa" style="--k:5">In the sample itinerary</p>')
+        out.append('<p class="ds-rp__label ds-pa" style="--k:5">In the itinerary</p>')
         out.append('<ul class="ds-rp__list ds-pa" style="--k:6">%s</ul>' % ''.join('<li>%s</li>' % esc(i) for i in items))
         out.append('<div class="ds-rp__actions ds-pa" style="--k:7"><button class="ds-btn ds-btn--ghost" type="button" data-ds-video="styles.%s" data-ds-vtitle="%s preview" hidden><span>Watch %s preview</span></button></div>' % (key, esc(name), esc(name)))
         out.append('</div></div>')
@@ -272,9 +272,8 @@ def gen_days():
 
 def gen_steps():
     out = []
-    for n, (t, p, pend) in enumerate(STEPS, 1):
-        pe = '<span class="ds-step__pending">%s</span>' % esc(pend) if pend else ''
-        out.append('<li class="ds-step ds-st" data-from="%s"><div class="ds-step__n" aria-hidden="true">%d</div><h3 class="ds-step__t"><span class="ds-sr">Step %d: </span>%s</h3><p class="ds-step__p">%s</p>%s</li>' % (STEP_FROM[n - 1], n, n, esc(t), esc(p), pe))
+    for n, (t, p) in enumerate(STEPS, 1):
+        out.append('<li class="ds-step ds-st" data-from="%s"><div class="ds-step__n" aria-hidden="true">%d</div><h3 class="ds-step__t"><span class="ds-sr">Step %d: </span>%s</h3><p class="ds-step__p">%s</p></li>' % (STEP_FROM[n - 1], n, n, esc(t), esc(p)))
     return '\n'.join(out)
 
 
@@ -315,7 +314,7 @@ FLUENT_AUD = (
     'We contact the parent or guardian.</p>\n')
 
 FLUENT_FORM = (
-    '<div class="ds-form ds-form--fluent ds-reveal" data-from="right" id="ds-form" data-ds-fluent>\n'
+    '<div class="ds-form ds-form--fluent ds-reveal" data-from="right" id="ds-form" data-ds-fluent data-ds-form-id="{{FORM_ID}}">\n'
     '<p class="ds-form__title">Interest form</p>\n'
     '<div class="ds-fluent__slot" data-ds-fluent-slot>\n'
     '[fluentform id="{{FORM_ID}}"]\n'

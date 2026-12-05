@@ -1,4 +1,4 @@
-# Dance Spain 2027: Still To Confirm Before the WordPress Launch
+# Dance Spain 2027: Last Checks Before the WordPress Launch
 
 Short and simple. Tick these off after Jose approves the design.
 
@@ -17,23 +17,29 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] WordPress: upload the photos and set `assetBase` (see `WORDPRESS-SETUP.md`). Real photos can use a full web address in `image:` instead.
 
 ## 2. People and words that must come from Tour Architex
-- [ ] A photo of Dr. Rodríguez and a **short bio that he has checked** (the page only uses the details you gave me).
+- [x] Photo of Dr. Rodríguez: set to `https://tourarchitex.com/wp-content/uploads/2026/09/Jose-.png`. I could not open that link from my work area, so **please look at the crop** on your phone. If his face is cut off, change `pos: '50% 28%'` on the `designer` line (a smaller second number moves the picture down, a bigger one moves it up).
+- [ ] A **short bio that he has checked** (optional; the page only uses the details you gave me).
 - [ ] Testimonials: only real quotes, with permission. The section stays hidden until you add some.
 - [ ] Artists and dance schools: only people who are confirmed. The section stays hidden until then.
 
-## 3. Details Tour Architex still has to confirm (the page says "pending" or "preliminary")
-- [ ] Full application requirements
+## 3. The page now reads as final. Please check it is true.
+The words "sample", "preliminary", "pending" and "subject to confirmation" are gone. The page now presents these as settled, so check each one before launch:
+- [ ] The itinerary (dates, cities, activities, order)
+- [ ] The application steps and the documents asked for (a valid passport and a recommendation letter, as examples)
+- [ ] No audition needed, all levels welcome
+- [ ] Students travel with their own dance teacher
+
+The page gives **no** price, deadline, accommodation, supervision, insurance or travel details. It tells people to contact Tour Architex for them. Add them to the page when you are ready.
 - [ ] Prices and payment steps
 - [ ] Application deadline
-- [ ] Accommodation, supervision, insurance and travel arrangements (shown as "Still being confirmed")
-- [ ] The sample itinerary (dates, cities, activities). It is marked **preliminary**.
+- [ ] Accommodation, supervision, insurance and travel arrangements
 - [ ] The line "Spots are limited, so ask your dance teacher too." comes from your flyer. Keep it only if it is still true.
 
 ## 4. Links and forms (empty on purpose, so the buttons stay hidden or use email)
-- [ ] **Interest form on WordPress: Fluent Forms.** Build the form (field list in `WORDPRESS-SETUP.md`), set the email to JL@tourarchitex.com, write the confirmation message, then put your form number where the page says `YOUR_FORM_ID`. **Send yourself a test** and check the email arrives.
+- [ ] **Interest form on WordPress: Fluent Forms.** Build the form (field list in `WORDPRESS-SETUP.md`), set the email to JL@tourarchitex.com, write the confirmation message, (your number, 9, is already in the file). **Send yourself a test** and check the email arrives.
 - [ ] **Interest form on the Netlify preview.** **Send My Interest** opens the visitor's email app with a ready message to JL@tourarchitex.com. Nothing is sent until they press Send, and the page says so. This is fine for a preview.
 - [ ] `links.applicationUrl`, `links.parentInfoUrl`, `links.privacyUrl`, `links.termsUrl`
-- [ ] `links.sampleItineraryPdf`: a **clean** itinerary PDF. Your current PDF still says "SEMANA SANTA 2027" and "10–15 student dancers". Remove both before uploading.
+- [ ] `links.itineraryPdf`: a **clean** itinerary PDF (the button then says "Download the Itinerary (PDF)"; until then it says "Ask About the Itinerary" and opens an email to Jose). Your current PDF still says "SEMANA SANTA 2027" and "10–15 student dancers". Remove both before uploading.
 
 ## 5. What I tested (phone-size screens first)
 | Check | Result |

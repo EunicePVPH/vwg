@@ -97,7 +97,7 @@ Tip: it is easier to make the two edits in steps 4 and 5 in a text app **before*
 | What you see | What to do |
 |---|---|
 | Plain color boxes where photos should be | The photo folder address is wrong or empty. Test it: paste your folder address, then `/flamenco-courtyard.jpg`, in a browser tab. The photo should open. The "Better with friends" photo stack hides itself if no photos load |
-| A box that says **"The form is not showing right now"** with an **Email Jose** button | The form did not load. Check the form number, check that Fluent Forms is on, and check that the form is saved. If those are fine, your editor may not run shortcodes inside this block. Tell me which editor or page builder you use |
+| A box that says **"The form is not showing right now"** with an **Email Jose** button | The page could not find the form. **1)** Look at the **real page**, not the editor. The editor's preview cannot run Fluent Forms, so it always shows this box. Use **Update**, then **View Page** (or **Preview in new tab**). **2)** In Fluent Forms, open **All Forms** and check that form **9** exists, is saved and is on. **3)** Still the box? Your editor may not run shortcodes inside a Custom HTML block (some page builders do not). Add a **Shortcode** block on the same page, anywhere, with `[fluentform id="9"]`. The page finds that form by its number and **moves it into the Interest form card** by itself, with the same look. You can leave the old line in place |
 | Odd gaps or stray lines after pasting | Use `dance-spain-wordpress-minified.txt` instead (one line) |
 | Form fields look a little different from the page | Leave Fluent Forms styling at its default. The page overrides it inside the white card. Tell me what looks off |
 | Your theme's own header covers the page menu | Set `stickyOffset` in the SETTINGS block to your header's height, for example `80` |
@@ -111,6 +111,7 @@ Tip: it is easier to make the two edits in steps 4 and 5 in a text app **before*
 - A stand-in for the Fluent Forms form: fields, two-column rows, chips, error messages, the success message and the black Send button. All of it picked up the page's look on phone and computer sizes (360, 390 and 1280 px).
 - Photos loading from an uploads folder through `assetBase`, and the page staying clean when they do not load.
 - The email box that appears when the form does not load.
+- A form added in a separate Shortcode block (before or after the page): the page moves it into the Interest form card, and it still shows errors and the thank-you message. A different form number is left alone.
 
 **Not tested:**
 - **The real Fluent Forms plugin.** The stand-in is a copy of its page markup that I wrote from memory. The look should carry over, but please check the real form on your phone and tell me what looks off. Small fixes are quick.

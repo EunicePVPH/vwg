@@ -411,8 +411,7 @@
 /* ---------- Itinerary (tap a day) ---------- */
 .ds-itin{ background:var(--ds-white); padding-bottom:clamp(48px,8vw,100px); }
 .ds-itin__head{ display:grid; gap:12px; align-items:end; }
-.ds-itin__head .ds-notice{ margin:0 0 20px; max-width:34em; }
-.ds-notice{ background:var(--ds-black); color:#fff; padding:16px 20px; font-size:16px; line-height:1.5; }
+.ds-itin__head .ds-lead{ margin:0 0 20px; max-width:34em; }
 .ds-daybar{ display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; padding:6px 0 14px; margin:0; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
 .ds-daytab{ flex:none; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; width:66px; min-height:78px; background:#fff; border:2px solid var(--ds-black); transition:background-color .25s,color .25s,transform .4s var(--ds-spring),border-color .25s; -webkit-tap-highlight-color:transparent; }
 .ds-daytab b{ font-family:var(--ds-display); font-weight:400; font-size:38px; line-height:1; }
@@ -706,12 +705,9 @@ select.ds-input{ background-image:linear-gradient(45deg,transparent 50%,var(--ds
 @media (min-width:900px){ .ds-designer__grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(48px,7vw,110px); } .ds-designer__contact{ flex-direction:row; max-width:none; flex-wrap:wrap; } }
 .ds-confirm__title{ font-weight:800; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--ds-orange); margin-bottom:10px !important; }
 .ds-parents__contact{ margin:16px 0 0 !important; font-size:16px; }
-.ds-flag{ margin:0 0 clamp(30px,5vw,54px); }
-.ds-flag span{ display:inline-block; background:var(--ds-orange); color:#fff; font-size:15px; font-weight:700; line-height:1.4; padding:10px 18px; }
 .ds-steplist{ display:grid; grid-template-columns:minmax(0,1fr); gap:0 clamp(28px,4vw,64px); counter-reset:ds-step; }
 .ds-step__n{ font-family:var(--ds-display); font-size:clamp(72px,16vw,112px); line-height:.85; color:var(--ds-red); }
 .ds-step__t{ font-family:var(--ds-display); font-weight:400; font-size:clamp(26px,3.2vw,34px); line-height:1.05; text-transform:uppercase; margin:14px 0 8px; }
-.ds-step__pending{ display:inline-block; margin-top:10px; font-size:14px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ds-orange); }
 .ds-steps__note{ margin-top:30px; max-width:44em; padding-top:22px; border-top:2px solid var(--ds-black); }
 @media (min-width:700px){ .ds-steplist{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:1000px){ .ds-steplist{ grid-template-columns:repeat(3,minmax(0,1fr)); } }

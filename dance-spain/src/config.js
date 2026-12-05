@@ -118,7 +118,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
     ],
 
     /* TOUR DESIGNER, approved photo of Dr. José Luis Rodríguez + optional intro video. */
-    designer: { image: '', alt: 'Dr. José Luis Rodríguez, Tour Designer', video: '', poster: '' },
+    designer: { image: 'https://tourarchitex.com/wp-content/uploads/2026/09/Jose-.png', alt: 'Dr. José Luis Rodríguez, Tour Designer at Tour Architex', video: '', poster: '', pos: '50% 28%' },
 
     /* OPTIONAL MUSIC, only if you have a licensed track. A "Sound off / Sound on"
        button appears in the menu bar. Sound NEVER starts by itself: visitors must
@@ -144,8 +144,8 @@ window.DANCE_SPAIN_2027_CONFIG = {
 
   /* ---------- 3) LINKS ----------
      Leave '' until you have the real link.
-     sampleItineraryPdf : link to the itinerary PDF. While empty, the button
-                          becomes "Request the Sample Itinerary" (email to Jose).
+     itineraryPdf       : link to the itinerary PDF. While empty, the button
+                          reads "Ask About the Itinerary" (email to Jose).
      applicationUrl     : your existing application page or an approved form
                           provider. While empty, no application button shows.
      parentInfoUrl      : page for parent info / info session. While empty,
@@ -153,7 +153,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
      privacyUrl/termsUrl: only fill in links you have checked. Empty = hidden. */
   links: {
     website: 'https://tourarchitex.com/',
-    sampleItineraryPdf: '',
+    itineraryPdf: '',
     applicationUrl: '',
     parentInfoUrl: '',
     privacyUrl: '',
@@ -225,7 +225,7 @@ window.DANCE_SPAIN_2027_CONFIG = {
                     Until you add one, the whole section stays hidden. Example:
                     testimonials: [ { quote: 'Exact words they approved.', name: 'First name or initials', role: 'Parent' } ]
      designerBio  : short, verified lines about Dr. Rodríguez (education, years in student
-                    travel). Until you add one, only the confirmed intro shows. Example:
+                    travel). Until you add one, only the short intro shows. Example:
                     designerBio: [ 'One verified sentence per line.', 'Another verified sentence.' ] */
   testimonials: [],
   designerBio: []
