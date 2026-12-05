@@ -117,4 +117,4 @@ Tip: it is easier to make the two edits in steps 4 and 5 in a text app **before*
 - A real WordPress site and real hosting.
 - A real Android phone. I tested phone-size screens.
 
-The temporary photos show a small note ("Concept photos, not real participants"). It is on while `tempMediaNotice` is `true`. Set it to `false` when you have real photos.
+The small "Concept photos, not real participants" notes are **off** in the finished WordPress file, at your request. To show them again, change `tempMediaNotice: false` to `tempMediaNotice: true` in the SETTINGS block.

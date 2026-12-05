@@ -306,7 +306,8 @@ def wp_settings():
     for name, url in photos.items():
         if not re.fullmatch(r'[a-z0-9\-]+', name) or not re.match(r'https?://[^\s\'"<>]+$', str(url)):
             raise SystemExit('photoUrls: bad entry %r -> %r' % (name, url))
-    return form_id or 'YOUR_FORM_ID', base, photos
+    notice = bool(cfg.get('conceptNotice', True))   # the small "Concept photos" notes
+    return form_id or 'YOUR_FORM_ID', base, photos, notice
 
 
 FLUENT_AUD = (
@@ -442,7 +443,7 @@ def main():
     css = prefix_css(read('styles.css'))
     js = read('app.js').strip()
     body = compact_lines(build_body())
-    form_id, asset_base, photo_urls = wp_settings()
+    form_id, asset_base, photo_urls, concept_notice = wp_settings()
     body_wp = compact_lines(build_body(fluent=True, form_id=form_id))
     logo_b64 = read('logo.b64').strip()
     logo_css = '%s{--ds-logo:url("data:image/jpeg;base64,%s")}' % (ROOT, logo_b64)
@@ -497,7 +498,7 @@ def main():
     # The photo paths stay as assets/photos/<name>.jpg. layout.assetBase (set by the site owner)
     # tells the page which WordPress uploads folder holds those files.
     assert cfg_full.count('tempMediaNotice: false') == 1
-    wp_cfg = comment(cfg_full).replace('tempMediaNotice: false', 'tempMediaNotice: true')
+    wp_cfg = comment(cfg_full).replace('tempMediaNotice: false', 'tempMediaNotice: ' + ('true' if concept_notice else 'false'))
     if asset_base:
         assert wp_cfg.count("assetBase: ''") == 1
         wp_cfg = wp_cfg.replace("assetBase: ''", "assetBase: '" + asset_base + "'")

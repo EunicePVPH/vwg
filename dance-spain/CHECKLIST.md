@@ -13,7 +13,7 @@ Short and simple. Tick these off after Jose approves the design.
 - [ ] A showcase photo or video, the exchange photos and 6 to 10 photos for "Better with friends".
 - [ ] Footage from Carmen Romero and other schools: only after they approve it.
 - [ ] Optional music: only a track you have the licence for. Sound never plays by itself.
-- [ ] When done, set `tempMediaNotice: false` (in `assets/media-config.js` on Netlify, or in the SETTINGS block on WordPress) so the "concept photos" notes go away.
+- [ ] The "concept photos" notes are **off** on the WordPress file (your choice) and **on** in the Netlify preview. Switch with `tempMediaNotice` (`true` shows them, `false` hides them). Keep in mind the photos are still AI images: do not describe them as real participants or trips.
 - [ ] WordPress: upload the photos and set `assetBase` (see `WORDPRESS-SETUP.md`). Real photos can use a full web address in `image:` instead.
 
 ## 2. People and words that must come from Tour Architex
