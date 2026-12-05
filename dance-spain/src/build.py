@@ -444,6 +444,19 @@ def main():
     body = compact_lines(build_body())
     form_id, asset_base, photo_urls, concept_notice = wp_settings()
     body_wp = compact_lines(build_body(fluent=True, form_id=form_id))
+    # Search-engine data (JSON-LD) for the WordPress page. Only facts supplied by the owner; no prices.
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': 'https://tourarchitex.com/#organization', 'name': 'Tour Architex & Associates, Inc.',
+         'url': 'https://tourarchitex.com/'},
+        {'@type': 'Event', 'name': 'Dance Spain 2027: The Southern Spain Dance Immersion',
+         'description': DESC, 'startDate': '2027-03-19', 'endDate': '2027-03-27',
+         'eventStatus': 'https://schema.org/EventScheduled',
+         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+         'location': [{'@type': 'Place', 'name': c, 'address': {'@type': 'PostalAddress', 'addressLocality': c, 'addressCountry': 'ES'}}
+                      for c in ('Murcia', 'Granada', 'Madrid')],
+         'organizer': {'@id': 'https://tourarchitex.com/#organization'}}]}
+    ld_tag = '<script type="application/ld+json" id="dance-spain-2027-ld">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+    body_wp = ld_tag + body_wp
     logo_b64 = read('logo.b64').strip()
     logo_css = '%s{--ds-logo:url("data:image/jpeg;base64,%s")}' % (ROOT, logo_b64)
 
