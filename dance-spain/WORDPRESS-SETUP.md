@@ -33,7 +33,7 @@ You do not need a plugin for the design. You only need Fluent Forms for the form
    `https://yoursite.com/wp-content/uploads/2026/12`
    Keep it. You need it in Step 3.
 
-If WordPress adds `-1` to a file name, a photo with that name was uploaded before. Delete the old copy and upload again, so the names stay the same.
+If WordPress adds `-1` to a file name, a photo with that name was uploaded before. **If you already uploaded an earlier set of these photos, delete them first** (Media, then select and delete), then upload again. The photos changed on December 5, so old copies show the repeated faces.
 
 ---
 

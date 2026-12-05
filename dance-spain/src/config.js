@@ -41,13 +41,13 @@ window.DANCE_SPAIN_2027_CONFIG = {
       videoOnMobile: false,
       collage: [
         { image: 'assets/photos/flamenco-courtyard.jpg', alt: 'Teen dancer in a red flamenco dress turning in a sunny courtyard', pos: '50% 38%' },
-        { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Teen dancers freezing a hip hop pose in a studio', pos: '52% 40%' },
-        { image: 'assets/photos/studio-jump.jpg', alt: 'Dancers jumping together in a bright studio', pos: '50% 45%' },
-        { image: 'assets/photos/lyrical-leap.jpg', alt: 'Teen dancer in a graceful leap in front of studio windows', pos: '50% 45%' },
-        { image: 'assets/photos/latin-class.jpg', alt: 'Students learning a Latin partner dance', pos: '45% 40%' },
-        { image: 'assets/photos/international-friends.jpg', alt: 'Students from different countries laughing together in a rehearsal', pos: '55% 40%' },
-        { image: 'assets/photos/friends-walking.jpg', alt: 'Friends walking arm in arm through a sunny Spanish old town', pos: '50% 40%' },
-        { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Students rehearsing flamenco in a sunlit studio', pos: '50% 40%' }
+        { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Silhouettes of teen dancers freezing in hip hop poses in a studio', pos: '52% 40%' },
+        { image: 'assets/photos/studio-jump.jpg', alt: 'Silhouettes of dancers jumping in front of bright studio windows', pos: '50% 45%' },
+        { image: 'assets/photos/lyrical-leap.jpg', alt: 'Dancer in a flowing dress leaping in front of studio windows, seen from behind', pos: '50% 45%' },
+        { image: 'assets/photos/latin-class.jpg', alt: 'Two students dancing a Latin partner dance, a skirt swirling', pos: '45% 40%' },
+        { image: 'assets/photos/international-friends.jpg', alt: 'Many hands stacked together in a circle on a studio floor', pos: '55% 40%' },
+        { image: 'assets/photos/friends-walking.jpg', alt: 'Four friends walking arm in arm down a whitewashed Spanish street, seen from behind', pos: '50% 40%' },
+        { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Flamenco skirts and shoes mid-turn during a studio rehearsal', pos: '50% 40%' }
       ]
     },
 
@@ -56,65 +56,65 @@ window.DANCE_SPAIN_2027_CONFIG = {
        "Watch preview" button appears. No video = no button. */
     styles: {
       flamenco: { image: 'assets/photos/flamenco-courtyard.jpg', alt: 'Teen dancer in a red flamenco dress turning in a sunny courtyard', video: '', poster: '', pos: '50% 40%',
-                  second: { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Students rehearsing flamenco in a studio' } },
-      hiphop:   { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Teen dancers freezing a hip hop pose in a studio', video: '', poster: '', pos: '50% 40%',
-                  second: { image: 'assets/photos/studio-jump.jpg', alt: 'Dancers jumping together in a studio' } },
-      latin:    { image: 'assets/photos/latin-class.jpg', alt: 'Students learning a Latin partner dance', video: '', poster: '', pos: '45% 40%',
-                  second: { image: 'assets/photos/international-friends.jpg', alt: 'Students from different countries laughing together' } },
-      lyrical:  { image: 'assets/photos/lyrical-leap.jpg', alt: 'Teen dancer in a graceful leap in a bright studio', video: '', poster: '', pos: '50% 45%',
-                  second: { image: 'assets/photos/mirror-class.jpg', alt: 'Students following a teacher in front of a mirror' } }
+                  second: { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Flamenco skirts and shoes mid-turn during a studio rehearsal' } },
+      hiphop:   { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Silhouettes of teen dancers freezing in hip hop poses in a studio', video: '', poster: '', pos: '50% 40%',
+                  second: { image: 'assets/photos/studio-jump.jpg', alt: 'Silhouettes of dancers jumping in front of bright studio windows' } },
+      latin:    { image: 'assets/photos/latin-class.jpg', alt: 'Two students dancing a Latin partner dance, a skirt swirling', video: '', poster: '', pos: '45% 40%',
+                  second: { image: 'assets/photos/international-friends.jpg', alt: 'Many hands stacked together in a circle on a studio floor' } },
+      lyrical:  { image: 'assets/photos/lyrical-leap.jpg', alt: 'Dancer in a flowing dress leaping in front of studio windows, seen from behind', video: '', poster: '', pos: '50% 45%',
+                  second: { image: 'assets/photos/mirror-class.jpg', alt: 'Dancers with arms raised at a ballet barre in front of studio mirrors, seen from behind' } }
     },
 
     /* INTRO, two small photos next to the numbers. */
     exp: {
-      walk: { image: 'assets/photos/friends-walking.jpg', alt: 'Friends walking arm in arm through a sunny Spanish old town', pos: '50% 40%' },
-      jump: { image: 'assets/photos/studio-jump.jpg', alt: 'Dancers jumping together in a bright studio', pos: '50% 45%' }
+      walk: { image: 'assets/photos/friends-walking.jpg', alt: 'Four friends walking arm in arm down a whitewashed Spanish street, seen from behind', pos: '50% 40%' },
+      jump: { image: 'assets/photos/studio-jump.jpg', alt: 'Silhouettes of dancers jumping in front of bright studio windows', pos: '50% 45%' }
     },
 
     /* CULTURAL EXCHANGE, "Different cultures. Shared rhythm." (a big and a small photo). */
     exchange: {
-      main:   { image: 'assets/photos/international-friends.jpg', alt: 'Students from different countries laughing together in a dance rehearsal', pos: '50% 40%' },
-      second: { image: 'assets/photos/latin-class.jpg', alt: 'Students learning a partner dance together', pos: '45% 40%' }
+      main:   { image: 'assets/photos/international-friends.jpg', alt: 'Many hands stacked together in a circle on a studio floor', pos: '50% 40%' },
+      second: { image: 'assets/photos/latin-class.jpg', alt: 'Two students dancing a Latin partner dance, a skirt swirling', pos: '45% 40%' }
     },
 
     /* SPAIN MAP, one photo per city (also used for the Alhambra day below). */
     destinations: {
-      madrid:    { image: 'assets/photos/madrid-plaza.jpg', alt: 'Teenage travelers laughing in a grand Madrid plaza', pos: '50% 50%' },
-      granada:   { image: 'assets/photos/granada-view.jpg', alt: 'Teenage travelers above the rooftops of Granada', pos: '50% 40%' },
-      murcia:    { image: 'assets/photos/murcia-plaza.jpg', alt: 'Teenage students walking through a plaza in front of a baroque cathedral', pos: '50% 50%' },
-      cartagena: { image: 'assets/photos/cartagena-theatre.jpg', alt: 'Teenagers on the stone steps of a Roman theatre above the harbor', pos: '50% 50%' }
+      madrid:    { image: 'assets/photos/madrid-plaza.jpg', alt: 'A small group of travelers looking across a grand plaza in Madrid', pos: '50% 50%' },
+      granada:   { image: 'assets/photos/granada-view.jpg', alt: 'Three travelers with their arms around each other, looking over Granada and the hills beyond', pos: '50% 40%' },
+      murcia:    { image: 'assets/photos/murcia-plaza.jpg', alt: 'Three students running across a plaza toward a baroque cathedral', pos: '50% 50%' },
+      cartagena: { image: 'assets/photos/cartagena-theatre.jpg', alt: 'Two travelers sitting on Roman theatre steps, looking out over a harbor', pos: '50% 50%' }
     },
 
     /* ITINERARY, one photo per day (the same photo can be used more than once). */
     itinerary: {
-      d19: { image: 'assets/photos/friends-walking.jpg', alt: 'Friends walking together through a sunny Spanish old town', pos: '50% 40%' },
-      d20: { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Students rehearsing flamenco in a studio', pos: '50% 40%' },
-      d21: { image: 'assets/photos/cartagena-theatre.jpg', alt: 'Teenagers on the stone steps of a Roman theatre above the harbor', pos: '50% 50%' },
-      d22: { image: 'assets/photos/international-friends.jpg', alt: 'Students from different countries rehearsing together', pos: '50% 40%' },
-      d23: { image: 'assets/photos/lyrical-leap.jpg', alt: 'Teen dancer in a graceful leap in a bright studio', pos: '50% 45%' },
-      d24: { image: 'assets/photos/alhambra-courtyard.jpg', alt: 'Teenage travelers in a Moorish palace courtyard in Granada', pos: '50% 50%' },
-      d25: { image: 'assets/photos/granada-view.jpg', alt: 'Teenage travelers above the rooftops of Granada', pos: '50% 40%' },
-      d26: { image: 'assets/photos/showcase-stage.jpg', alt: 'Teenage dancers performing on a theatre stage', pos: '50% 45%' },
-      d27: { image: 'assets/photos/madrid-plaza.jpg', alt: 'Teenage travelers laughing in a grand Madrid plaza', pos: '50% 50%' }
+      d19: { image: 'assets/photos/friends-walking.jpg', alt: 'Four friends walking arm in arm down a whitewashed Spanish street, seen from behind', pos: '50% 40%' },
+      d20: { image: 'assets/photos/flamenco-rehearsal.jpg', alt: 'Flamenco skirts and shoes mid-turn during a studio rehearsal', pos: '50% 40%' },
+      d21: { image: 'assets/photos/cartagena-theatre.jpg', alt: 'Two travelers sitting on Roman theatre steps, looking out over a harbor', pos: '50% 50%' },
+      d22: { image: 'assets/photos/international-friends.jpg', alt: 'Many hands stacked together in a circle on a studio floor', pos: '50% 40%' },
+      d23: { image: 'assets/photos/lyrical-leap.jpg', alt: 'Dancer in a flowing dress leaping in front of studio windows, seen from behind', pos: '50% 45%' },
+      d24: { image: 'assets/photos/alhambra-courtyard.jpg', alt: 'A group of students walking beside a reflecting pool in a Moorish palace courtyard in Granada', pos: '50% 50%' },
+      d25: { image: 'assets/photos/granada-view.jpg', alt: 'Three travelers with their arms around each other, looking over Granada and the hills beyond', pos: '50% 40%' },
+      d26: { image: 'assets/photos/showcase-stage.jpg', alt: 'Dancers in red performing on a theatre stage in front of an audience', pos: '50% 45%' },
+      d27: { image: 'assets/photos/madrid-plaza.jpg', alt: 'A small group of travelers looking across a grand plaza in Madrid', pos: '50% 50%' }
     },
 
     /* FINAL SHOWCASE, wide stage photo. Add video for a silent, looping stage clip
        (computers and fast connections) and a "Watch the showcase" button. */
     showcase: {
-      stage: { image: 'assets/photos/showcase-stage.jpg', alt: 'Teenage dancers performing a group piece on a theatre stage', video: '', poster: '', pos: '50% 45%' },
+      stage: { image: 'assets/photos/showcase-stage.jpg', alt: 'Dancers in red performing on a theatre stage in front of an audience', video: '', poster: '', pos: '50% 45%' },
       video: { video: '', poster: '' }
     },
 
     /* BETTER WITH FRIENDS, the photo stack. Add 6 to 10 photos. */
     wall: [
-      { image: 'assets/photos/friends-walking.jpg', alt: 'Friends walking arm in arm through a sunny Spanish old town', pos: '50% 40%' },
-      { image: 'assets/photos/tapas-plaza.jpg', alt: 'Friends sharing tapas at an outdoor table in a Spanish plaza', pos: '50% 40%' },
-      { image: 'assets/photos/international-friends.jpg', alt: 'Students from different countries laughing together in a rehearsal', pos: '50% 40%' },
-      { image: 'assets/photos/studio-jump.jpg', alt: 'Dancers jumping together in a bright studio', pos: '50% 45%' },
-      { image: 'assets/photos/mirror-class.jpg', alt: 'Students following a teacher in front of a mirror', pos: '60% 40%' },
-      { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Teen dancers freezing a hip hop pose in a studio', pos: '52% 40%' },
-      { image: 'assets/photos/madrid-plaza.jpg', alt: 'Teenage travelers laughing in a grand Madrid plaza', pos: '50% 50%' },
-      { image: 'assets/photos/murcia-plaza.jpg', alt: 'Teenage students walking through a plaza in front of a baroque cathedral', pos: '50% 50%' }
+      { image: 'assets/photos/friends-walking.jpg', alt: 'Four friends walking arm in arm down a whitewashed Spanish street, seen from behind', pos: '50% 40%' },
+      { image: 'assets/photos/tapas-plaza.jpg', alt: 'Friends reaching for tapas at a table in a Spanish plaza', pos: '50% 40%' },
+      { image: 'assets/photos/international-friends.jpg', alt: 'Many hands stacked together in a circle on a studio floor', pos: '50% 40%' },
+      { image: 'assets/photos/studio-jump.jpg', alt: 'Silhouettes of dancers jumping in front of bright studio windows', pos: '50% 45%' },
+      { image: 'assets/photos/mirror-class.jpg', alt: 'Dancers with arms raised at a ballet barre in front of studio mirrors, seen from behind', pos: '60% 40%' },
+      { image: 'assets/photos/hiphop-freeze.jpg', alt: 'Silhouettes of teen dancers freezing in hip hop poses in a studio', pos: '52% 40%' },
+      { image: 'assets/photos/madrid-plaza.jpg', alt: 'A small group of travelers looking across a grand plaza in Madrid', pos: '50% 50%' },
+      { image: 'assets/photos/murcia-plaza.jpg', alt: 'Three students running across a plaza toward a baroque cathedral', pos: '50% 50%' }
     ],
 
     /* TOUR DESIGNER, approved photo of Dr. José Luis Rodríguez + optional intro video. */
