@@ -302,7 +302,11 @@ def wp_settings():
         raise SystemExit('formId must be a number, got: %r' % form_id)
     if base and not re.match(r'https?://[^\s\'"<>]+$', base):
         raise SystemExit('assetBase must be a web address starting with http:// or https://, got: %r' % base)
-    return form_id or 'YOUR_FORM_ID', base
+    photos = cfg.get('photoUrls') or {}
+    for name, url in photos.items():
+        if not re.fullmatch(r'[a-z0-9\-]+', name) or not re.match(r'https?://[^\s\'"<>]+$', str(url)):
+            raise SystemExit('photoUrls: bad entry %r -> %r' % (name, url))
+    return form_id or 'YOUR_FORM_ID', base, photos
 
 
 FLUENT_AUD = (
@@ -438,21 +442,21 @@ def main():
     css = prefix_css(read('styles.css'))
     js = read('app.js').strip()
     body = compact_lines(build_body())
-    form_id, asset_base = wp_settings()
+    form_id, asset_base, photo_urls = wp_settings()
     body_wp = compact_lines(build_body(fluent=True, form_id=form_id))
     logo_b64 = read('logo.b64').strip()
     logo_css = '%s{--ds-logo:url("data:image/jpeg;base64,%s")}' % (ROOT, logo_b64)
 
-    steps = ['Upload the 16 photos to Media > Add New (see WORDPRESS-SETUP.md).',
-             'Paste this WHOLE file into ONE "Custom HTML" block.']
-    if not asset_base:
+    steps = [] if photo_urls else ['Upload the 16 photos to Media > Add New (see WORDPRESS-SETUP.md).']
+    steps.append('Paste this WHOLE file into ONE "Custom HTML" block.')
+    if not asset_base and not photo_urls:
         steps.append('In the SETTINGS block just below, fill in layout.assetBase (the web address of the folder your photos are in).')
     if form_id == 'YOUR_FORM_ID':
         steps.append('Find YOUR_FORM_ID (in the Interest form part of the page) and replace it with your Fluent Forms number. Keep the quote marks and the square brackets.')
     else:
         steps.append('The Fluent Forms number (%s) is already filled in.' % form_id)
-    if asset_base:
-        steps.append('The photo folder address is already filled in.')
+    if asset_base or photo_urls:
+        steps.append('The photo web addresses are already filled in.')
     steps.append('Everything is scoped to #dance-spain-2027 and will not change your theme.')
     header = ('<!-- ============================================================\n'
               '  DANCE SPAIN 2027  |  Tour Architex  |  WordPress Custom HTML snippet\n'
@@ -497,6 +501,16 @@ def main():
     if asset_base:
         assert wp_cfg.count("assetBase: ''") == 1
         wp_cfg = wp_cfg.replace("assetBase: ''", "assetBase: '" + asset_base + "'")
+    if photo_urls:
+        # exact web address for each photo (WordPress may rename files, for example adding -scaled)
+        used = set()
+        def _swap(m):
+            if m.group(2) in photo_urls:
+                used.add(m.group(2))
+                return m.group(1) + photo_urls[m.group(2)] + "'"
+            return m.group(0)
+        wp_cfg = re.sub(r"(image:\s*')assets/photos/([a-z0-9\-]+)\.jpg'", _swap, wp_cfg)
+        assert used == set(photo_urls), 'photo not found in settings: %s' % sorted(set(photo_urls) - used)
     wp = snippet(wp_cfg, body_html=body_wp)
     mini = snippet(wp_cfg, minify=True, body_html=body_wp)
 

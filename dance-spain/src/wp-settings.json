@@ -1,4 +1,22 @@
 {
   "formId": "9",
-  "assetBase": ""
+  "assetBase": "https://tourarchitex.com/wp-content/uploads/2026/12",
+  "photoUrls": {
+    "alhambra-courtyard": "https://tourarchitex.com/wp-content/uploads/2026/12/alhambra-courtyard-scaled.jpg",
+    "cartagena-theatre": "https://tourarchitex.com/wp-content/uploads/2026/12/cartagena-theatre-scaled.jpg",
+    "flamenco-courtyard": "https://tourarchitex.com/wp-content/uploads/2026/12/flamenco-courtyard.jpg",
+    "flamenco-rehearsal": "https://tourarchitex.com/wp-content/uploads/2026/12/flamenco-rehearsal-scaled.jpg",
+    "friends-walking": "https://tourarchitex.com/wp-content/uploads/2026/12/friends-walking-scaled.jpg",
+    "granada-view": "https://tourarchitex.com/wp-content/uploads/2026/12/granada-view-scaled.jpg",
+    "hiphop-freeze": "https://tourarchitex.com/wp-content/uploads/2026/12/hiphop-freeze-scaled.jpg",
+    "international-friends": "https://tourarchitex.com/wp-content/uploads/2026/12/international-friends-scaled.jpg",
+    "latin-class": "https://tourarchitex.com/wp-content/uploads/2026/12/latin-class-scaled.jpg",
+    "lyrical-leap": "https://tourarchitex.com/wp-content/uploads/2026/12/lyrical-leap.jpg",
+    "madrid-plaza": "https://tourarchitex.com/wp-content/uploads/2026/12/madrid-plaza-scaled.jpg",
+    "mirror-class": "https://tourarchitex.com/wp-content/uploads/2026/12/mirror-class-scaled.jpg",
+    "murcia-plaza": "https://tourarchitex.com/wp-content/uploads/2026/12/murcia-plaza-scaled.jpg",
+    "showcase-stage": "https://tourarchitex.com/wp-content/uploads/2026/12/showcase-stage-scaled.jpg",
+    "studio-jump": "https://tourarchitex.com/wp-content/uploads/2026/12/studio-jump-scaled.jpg",
+    "tapas-plaza": "https://tourarchitex.com/wp-content/uploads/2026/12/tapas-plaza-scaled.jpg"
+  }
 }

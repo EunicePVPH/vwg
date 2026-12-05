@@ -39,6 +39,8 @@ I fill them in and send you **one HTML file** to paste into one Custom HTML bloc
    `https://yoursite.com/wp-content/uploads/2026/12`
    Keep it. You need it in Step 3.
 
+WordPress may also add `-scaled` to a file name (for example `tapas-plaza-scaled.jpg`). That is normal. The finished file I send uses the **exact web address** of each photo, so the name does not matter. If you send me all 16 File URLs, I use them as they are.
+
 If WordPress adds `-1` to a file name, a photo with that name was uploaded before. **If you already uploaded an earlier set of these photos, delete them first** (Media, then select and delete), then upload again. The photos changed on December 5, so old copies show the repeated faces.
 
 ---
