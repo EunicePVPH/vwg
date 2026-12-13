@@ -137,7 +137,7 @@ body.cursor-hide #stage,body.cursor-hide #stage *{cursor:none}
 .s9-pips{position:absolute;left:260px;top:800px;width:1400px;display:flex;gap:14px;justify-content:center}
 .pip{width:112px;height:112px;border-radius:50%;border:5px solid var(--cyan);display:flex;align-items:center;justify-content:center;font:900 48px var(--font);color:rgba(79,220,255,.55);transition:all .15s}
 .pip.f{background:linear-gradient(180deg,#ffe58a,#f1b52e);border-color:#fff2b8;color:#2a1a00;box-shadow:0 0 22px rgba(246,196,67,.8);transform:scale(1.04)}
-.s10-q{top:350px;font-size:230px;letter-spacing:.04em}
+.s10-q{top:350px;font-size:190px;letter-spacing:.04em}
 .s10-w{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:70px;font:900 74px var(--font)}
 .s10-w span{color:#fff;text-shadow:0 0 22px var(--cyan)}
 .s10-go{top:790px;font-size:70px;letter-spacing:.2em;color:var(--gold2);text-shadow:0 0 24px rgba(246,196,67,.8)}

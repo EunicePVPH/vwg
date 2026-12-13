@@ -69,13 +69,15 @@
     T.endAt = now() + T.remaining * 1000; T.status = 'running'; T.lastInt = Math.ceil(T.remaining);
     FP.sfx('start'); FP.audio.music('tension', 0.55); save(); render();
   }
-  function timerPause() { if (T.status !== 'running') return; T.remaining = Math.max(0, (T.endAt - now()) / 1000); T.status = 'paused'; FP.audio.music('off'); save(); render(); }
-  function timerReset() { T.status = 'idle'; T.remaining = SECS; T.lastInt = SECS; FP.audio.music('off'); save(); render(); }
-  function timerStop() { if (T.status === 'running') T.remaining = Math.max(0, (T.endAt - now()) / 1000); if (T.status === 'running' || T.status === 'paused' || T.status === 'idle') T.status = 'stopped'; FP.audio.music('off'); }
+  // quiet background music whenever nothing louder (intro, timer, winner) is playing
+  function idleMusic() { if (AUD || wonShown || (FP.intro && FP.intro.active)) return; FP.audio.music('bed'); }
+  function timerPause() { if (T.status !== 'running') return; T.remaining = Math.max(0, (T.endAt - now()) / 1000); T.status = 'paused'; idleMusic(); save(); render(); }
+  function timerReset() { T.status = 'idle'; T.remaining = SECS; T.lastInt = SECS; idleMusic(); save(); render(); }
+  function timerStop() { if (T.status === 'running') T.remaining = Math.max(0, (T.endAt - now()) / 1000); if (T.status === 'running' || T.status === 'paused' || T.status === 'idle') T.status = 'stopped'; idleMusic(); }
   function loop() {
     if (T.status === 'running') {
       const rem = (T.endAt - now()) / 1000;
-      if (rem <= 0) { T.remaining = 0; T.status = 'timeup'; FP.audio.music('off'); FP.sfx('timeup'); save(); render(); }
+      if (rem <= 0) { T.remaining = 0; T.status = 'timeup'; idleMusic(); FP.sfx('timeup'); save(); render(); }
       else { T.remaining = rem; const ci = Math.ceil(rem); if (ci !== T.lastInt) { T.lastInt = ci; FP.sfx(ci <= 5 ? 'tickUrgent' : 'tick'); } }
       renderTimer();
     }
@@ -86,7 +88,7 @@
   function go(i, quiet) {
     if (i < 0) return FP.toast('This is the first question.');
     if (i >= N) return FP.toast('That was the last prepared question. The host may run sudden-death questions manually — the winning target stays at 10.');
-    S.qi = i; T.status = 'idle'; T.remaining = SECS; T.lastInt = SECS; FP.audio.music('off'); if (!quiet) FP.audio.play('whoosh');
+    S.qi = i; T.status = 'idle'; T.remaining = SECS; T.lastInt = SECS; idleMusic(); if (!quiet) FP.audio.play('whoosh');
     save(); render();
   }
   function reveal() {
@@ -117,10 +119,10 @@
   }
   function resetGame() {
     const names = S.names.slice(), snd = S.snd, narr = S.narr; const f = fresh(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, f, { names, snd, narr, screen: 'home' });
-    T.status = 'idle'; T.remaining = SECS; ov = false; wonShown = false; FP.audio.music('off'); save(); render(); FP.toast('Game reset. Team names were kept.');
+    T.status = 'idle'; T.remaining = SECS; ov = false; wonShown = false; idleMusic(); save(); render(); FP.toast('Game reset. Team names were kept.');
   }
-  function begin() { FP.intro.stop(); S.screen = 'game'; document.body.dataset.screen = 'game'; wonShown = false; FP.audio.music('off'); FP.audio.play('whoosh'); save(); render(); }
-  function toTitle() { if (FP.intro.active) FP.intro.stop(); S.screen = 'home'; FP.audio.music('off'); save(); render(); }
+  function begin() { FP.intro.stop(); S.screen = 'game'; document.body.dataset.screen = 'game'; wonShown = false; idleMusic(); FP.audio.play('whoosh'); save(); render(); }
+  function toTitle() { if (FP.intro.active) FP.intro.stop(); S.screen = 'home'; idleMusic(); save(); render(); }
   function confirmBox(title, text, yes) {
     $('#m-title').textContent = title; $('#m-text').textContent = text; $('#modal').classList.remove('hide');
     const close = () => { $('#modal').classList.add('hide'); $('#m-yes').onclick = $('#m-no').onclick = null; };
@@ -208,7 +210,7 @@
     if (eff === 'winner') {
       if (!wonShown) { wonShown = true; setTimeout(() => { FP.audio.music('win'); FP.sfx('win'); }, 150); }
       const c = $('#confetti'); if (!c.children.length) { const cols = ['#f6c443', '#fff2b8', '#4fdcff', '#fff']; for (let i = 0; i < 46; i++) { const d = document.createElement('i'); d.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % 4]};animation-duration:${5 + Math.random() * 5}s;animation-delay:${-Math.random() * 8}s;opacity:.85`; c.appendChild(d); } }
-    } else { wonShown = false; if (FP.audio.musicMode === 'win') FP.audio.music('off'); }
+    } else { wonShown = false; if (FP.audio.musicMode === 'win') idleMusic(); }
     if (eff === 'game' && loadedQ !== S.qi) loadImages();
   }
   function renderHome() {
@@ -270,7 +272,7 @@
     let idle; const wake = () => { document.body.classList.remove('cursor-hide'); $('#gear').classList.add('show'); $('#ixctl').classList.add('show'); clearTimeout(idle); idle = setTimeout(() => { $('#gear').classList.remove('show'); $('#ixctl').classList.remove('show'); document.body.classList.add('cursor-hide'); }, 3200); };
     ['mousemove', 'touchstart', 'pointerdown'].forEach(ev => document.addEventListener(ev, wake, { passive: true })); wake();
     // first interaction unlocks sound
-    const unlock = () => { FP.audio.unlock(); $('#gate').classList.add('hide'); }; document.addEventListener('pointerdown', unlock); document.addEventListener('keydown', unlock);
+    const unlock = () => { FP.audio.unlock(); $('#gate').classList.add('hide'); if (!AUD && !FP.intro.active && FP.audio.musicMode === 'off' && !wonShown) idleMusic(); }; document.addEventListener('pointerdown', unlock); document.addEventListener('keydown', unlock);
     window.addEventListener('resize', fit); document.addEventListener('fullscreenchange', fit);
   }
   function toggleHost(v) { if (AUD) return; const h = $('#host'); const open = v == null ? h.classList.contains('hide') : v; h.classList.toggle('hide', !open); render(); }

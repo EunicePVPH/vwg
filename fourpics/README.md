@@ -2,7 +2,7 @@
 
 Theme: **The Sound of Salvation** · Christmas Thanksgiving Party · Saturday, December 19, 2026
 
-This is a game-show presentation for a big screen. It has 55 puzzles, 4 pictures each, a 20-second timer, 4 team scoreboards, a short animated "how to play" video with Tagalog voice-over, and a winner screen. It works **offline**. No internet and no installing.
+This is a game-show presentation for a big screen. It has 55 puzzles, 4 pictures each, a 20-second timer, 4 team scoreboards, a short animated "how to play" video with English voice-over, and a winner screen. It works **offline**. No internet and no installing.
 
 > **Keep this file private.** The answer key at the bottom must not be shown on the projector.
 
@@ -15,7 +15,7 @@ This is a game-show presentation for a big screen. It has 55 puzzles, 4 pictures
 | `index.html` | The game. Double-click it to open it in Chrome, Edge or Firefox. It needs the `src` and `assets` folders next to it. |
 | `src/` | The game code and styles. |
 | `assets/img/` | The 220 pictures (55 puzzles × 4). |
-| `assets/audio/` | The Tagalog voice-over clips. |
+| `assets/audio/` | The English voice-over clips. |
 | `4Pics1Word_SingleFile.html` | The same game in **one file** (about 3 MB). Easiest to move around, for example by email or USB. Everything is inside it. |
 | `README.md` / `CREDITS.md` | This guide and the list of where every asset came from. |
 
@@ -36,7 +36,7 @@ Do the whole setup and a short test once before the party.
 ## 3. Screens
 
 - **Title screen** — Play intro, Start game, team names, narration choice.
-- **Intro (how to play)** — about 70 seconds of animation with the Tagalog voice-over. It ends on "Handa na ba?" and **waits for you**. When you are ready, press **Enter / Space** (or the gold START COUNTDOWN button) for the 3-2-1-GO. After GO the game starts.
+- **Intro (how to play)** — about 65 seconds of animation with the English voice-over. It ends on "Are you ready?" and **waits for you**. When you are ready, press **Enter / Space** (or the gold START COUNTDOWN button) for the 3-2-1-GO. After GO the game starts.
 - **Game screen** — four pictures, empty letter boxes, the 20-second timer and the 4 scores.
 - **Winner screen** — appears by itself when a team reaches **10 points**.
 
@@ -106,29 +106,29 @@ The first team to reach **10 points** gets the **PANALO!** screen with the troph
 - **A picture does not load:** the timer will not start until all 4 pictures are ready. If you copied only `index.html`, copy the `src` and `assets` folders too — or use the single file.
 - **Need a different question order or to jump:** type the number in "Go to question" in the host panel.
 
-## 8. Tagalog voice-over
+## 8. English voice-over
 
-The intro uses a built-in Tagalog voice-over (12 short clips, one per line of the approved script). It was made with a computer voice, so **please listen to the whole intro once before the party** to check that you are happy with how it sounds.
+The intro uses a built-in English voice-over (12 short clips, one per line of the script). It was made with a computer voice, so **please listen to the whole intro once before the party** to check that you are happy with how it sounds.
 
 You have three choices (title screen or host panel → Narration):
 
-1. **Built-in Tagalog voice-over** (default).
+1. **Built-in English voice-over** (default).
 2. **Import MP3 / WAV…** Record your own narration (or a person you trust) reading the script from start to finish as one file. Import it. The animation is stretched to match your file's length, so the scenes follow your voice. Your file should be one continuous reading of the same 12 lines, in order.
 3. **Manual (no voice)** — the animation plays with captions and music but no voice. Read the script yourself.
 
-The approved script (shown in the host panel too):
+The script (shown in the host panel too):
 
 1. Four Pics, One Word: Christian Edition!
-2. Apat na grupo. Sampung manlalaro sa bawat grupo.
-3. Sa bawat round, apat na larawan ang ipapakita sa screen. Ang inyong misyon ay hulaan ang iisang salita na nag-uugnay sa mga larawang ito.
-4. Maaaring ito ay isang salita, pangalan ng tauhan sa Bibliya, o kombinasyon ng mga salitang mabubuo mula sa mga larawan.
-5. Mayroon lamang kayong dalawampung segundo upang makapagbigay ng sagot.
-6. Magtulungan, isulat ang inyong sagot sa whiteboard, at agad itong itaas.
-7. Ang unang grupong makapagbigay ng tamang sagot ay makakakuha ng isang punto.
-8. Tandaan, isang sagot lamang ang maaaring ibigay ng bawat grupo sa bawat round.
-9. Ang unang grupong makaipon ng sampung puntos ang mananalo sa larong ito!
-10. Handa na ba ang lahat?
-11. Maging mabilis. Maging mapanuri. Magtulungan.
+2. Four groups. Ten players in each group.
+3. In every round, four pictures will be shown on the screen. Your mission is to guess the one word that connects these pictures.
+4. It may be a single word, the name of a Bible character, or a combination of words formed from the pictures.
+5. You have only twenty seconds to give your answer.
+6. Work together, write your answer on the whiteboard, and raise it right away.
+7. The first group to give the correct answer earns one point.
+8. Remember, each group may give only one answer in every round.
+9. The first group to collect ten points wins this game!
+10. Is everyone ready?
+11. Be quick. Be sharp. Work together.
 12. Let the challenge begin!
 
 The intro can be **paused** (Space), moved with **← →**, **replayed** (R) or **skipped** (S). The first skip goes to the "ready" scene. The second skip goes to the game.
@@ -139,7 +139,14 @@ In the host panel, **Open audience window** opens a second window that shows onl
 
 ## 10. Sound
 
-All music and sound effects (timer ticks, buzzer, reveal, chimes, winner fanfare, background music) are **made by the game itself** in the browser. They are original, so there are no copyright problems. Use the Sound switches in the host panel (Music / Effects / Voice-over) or **M** to mute everything.
+**Background music** plays by itself after your first tap or click:
+
+- **Title screen and between rounds:** calm, cheerful background music (`assets/audio/m_bed.mp3`).
+- **Intro:** upbeat game-show music (`m_intro.mp3`). It gets quieter while the voice speaks.
+- **While the 20-second timer runs:** faster, exciting timer music (`m_tense.mp3`). It stops when you pause or when time is up.
+- **Winner screen:** a winner fanfare made by the game itself.
+
+The timer ticks, buzzer, reveal, chimes and winner fanfare are made by the game itself in the browser. Use the Sound switches in the host panel (Music / Effects / Voice-over) or **M** to mute everything. The three music files were made with an AI music tool (see CREDITS.md). I could not listen to them, so **please play the game once with the volume up before the party**. If you do not like a track, you can replace the MP3 file with your own music using the same file name. If a file is missing, the game uses simple built-in music instead.
 
 ## 11. Notes on the pictures
 

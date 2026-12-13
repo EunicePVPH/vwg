@@ -91,19 +91,47 @@
   }
   function musicLoop() {
     if (!ctx) return;
-    while (nextStepTime < ctx.currentTime + 0.4) { if (musicMode !== 'off') schedStep(Math.max(nextStepTime, ctx.currentTime + 0.01), step); nextStepTime += STEP; step++; }
+    while (nextStepTime < ctx.currentTime + 0.4) { if (musicMode !== 'off' && !curTrack) schedStep(Math.max(nextStepTime, ctx.currentTime + 0.01), step); nextStepTime += STEP; step++; }
+  }
+  // ---- recorded music (MP3 loops, played with plain <audio>, so it also works from a file) ----
+  const TRACKS = { intro: 'm_intro', bed: 'm_bed', tension: 'm_tense' };
+  const TVOL = { intro: 0.5, bed: 0.4, tension: 0.5 };
+  const tEls = {}; let curTrack = null, fileFail = {};
+  function trackEl(mode) {
+    const id = TRACKS[mode]; if (!id || fileFail[mode]) return null;
+    if (!tEls[mode]) { const a = new Audio(FP.A ? FP.A('assets/audio/' + id + '.mp3') : 'assets/audio/' + id + '.mp3'); a.loop = true; a.preload = 'auto'; a.volume = 0; a.addEventListener('error', () => { fileFail[mode] = 1; if (curTrack === mode) { curTrack = null; setMusicGain(); } }); tEls[mode] = a; }
+    return tEls[mode];
+  }
+  function fileWanted() { return flags.music && flags.here; }
+  function fileTargetVol(mode) { return (fileWanted() ? (TVOL[mode] || 0) : 0) * (duckAmt < 1 ? 0.45 : 1); }
+  function fadeEl(a, to, ms, stopAfter) {
+    if (a._fade) clearInterval(a._fade);
+    const from = a.volume, n = Math.max(1, Math.round(ms / 50)); let k = 0;
+    a._fade = setInterval(() => { k++; a.volume = Math.max(0, Math.min(1, from + (to - from) * k / n)); if (k >= n) { clearInterval(a._fade); a._fade = 0; if (stopAfter) { try { a.pause(); } catch (e) { } } } }, 50);
+  }
+  function applyFileMusic() {
+    Object.keys(tEls).forEach(m => { if (m !== curTrack && !tEls[m].paused && !tEls[m]._leaving) { tEls[m]._leaving = 1; fadeEl(tEls[m], 0, 600, true); setTimeout(() => { tEls[m]._leaving = 0; }, 700); } });
+    if (!curTrack) return;
+    const a = tEls[curTrack]; if (!a) return;
+    a._leaving = 0;
+    const v = fileTargetVol(curTrack);
+    if (a.paused && v > 0) { try { const pr = a.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { } }
+    fadeEl(a, v, 500, v === 0);
   }
   function setMusicGain() {
     if (!ctx) return;
-    const base = { off: 0, intro: 0.55, tension: 0.33, bed: 0.2, win: 0.5 }[musicMode] || 0;
+    const synthMode = curTrack ? 'off' : musicMode;
+    const base = { off: 0, intro: 0.55, tension: 0.33, bed: 0.2, win: 0.5 }[synthMode] || 0;
     const v = (flags.music && flags.here ? base : 0) * duckAmt;
     musicBus.gain.cancelScheduledValues(ctx.currentTime); musicBus.gain.setTargetAtTime(v, ctx.currentTime, 0.25);
+    applyFileMusic();
   }
   function music(mode, inten) {
     if (!flags.here) { musicMode = mode; return; }
     if (!unlock()) return;
     if (inten != null) intensity = inten;
     musicMode = mode;
+    curTrack = (mode !== 'off' && trackEl(mode)) ? mode : null;
     if (mode !== 'off' && !musicTimer) { nextStepTime = ctx.currentTime + 0.05; step = 0; musicTimer = setInterval(musicLoop, 100); }
     if (mode === 'off') setTimeout(() => { if (musicMode === 'off' && musicTimer) { clearInterval(musicTimer); musicTimer = null; } }, 1500);
     setMusicGain();
@@ -111,5 +139,5 @@
   function duck(on) { duckAmt = on ? 0.32 : 1; setMusicGain(); }
   function setFlag(k, v) { flags[k] = v; if (k === 'music' || k === 'here') setMusicGain(); if (k === 'here' && !v) { try { FP.narr && FP.narr.stop(); } catch (e) { } } }
   function level() { if (!analyser) return 0; const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x - 128)); return m / 128; }
-  FP.audio = { flags, unlock, play, music, duck, setFlag, level, ensure, get ctx() { return ctx; }, get musicMode() { return musicMode; } };
+  FP.audio = { get fileTrack() { return curTrack; }, get fileVolume() { return curTrack && tEls[curTrack] ? tEls[curTrack].volume : 0; }, get filePlaying() { return !!(curTrack && tEls[curTrack] && !tEls[curTrack].paused); }, flags, unlock, play, music, duck, setFlag, level, ensure, get ctx() { return ctx; }, get musicMode() { return musicMode; } };
 })();

@@ -5,25 +5,26 @@
   const TC = ['#3d8bff', '#36c46b', '#ffb300', '#a56bff'];
   const DUR = FP.DUR || {};
 
-  // ---------- script (exact approved Tagalog narration) ----------
+  // ---------- script (approved English narration) ----------
   const CUES = [
     { id: 'c01', scene: 0, text: 'Four Pics, One Word: Christian Edition!' },
-    { id: 'c02', scene: 1, text: 'Apat na grupo. Sampung manlalaro sa bawat grupo.' },
-    { id: 'c03', scene: 2, text: 'Sa bawat round, apat na larawan ang ipapakita sa screen. Ang inyong misyon ay hulaan ang iisang salita na nag-uugnay sa mga larawang ito.' },
-    { id: 'c04', scene: 3, text: 'Maaaring ito ay isang salita, pangalan ng tauhan sa Bibliya, o kombinasyon ng mga salitang mabubuo mula sa mga larawan.' },
-    { id: 'c05', scene: 4, text: 'Mayroon lamang kayong dalawampung segundo upang makapagbigay ng sagot.' },
-    { id: 'c06', scene: 5, text: 'Magtulungan, isulat ang inyong sagot sa whiteboard, at agad itong itaas.' },
-    { id: 'c07', scene: 6, text: 'Ang unang grupong makapagbigay ng tamang sagot ay makakakuha ng isang punto.' },
-    { id: 'c08', scene: 7, text: 'Tandaan, isang sagot lamang ang maaaring ibigay ng bawat grupo sa bawat round.' },
-    { id: 'c09', scene: 8, text: 'Ang unang grupong makaipon ng sampung puntos ang mananalo sa larong ito!' },
-    { id: 'c10', scene: 9, text: 'Handa na ba ang lahat?' },
-    { id: 'c11', scene: 9, text: 'Maging mabilis. Maging mapanuri. Magtulungan.' },
+    { id: 'c02', scene: 1, text: 'Four groups. Ten players in each group.' },
+    { id: 'c03', scene: 2, text: 'In every round, four pictures will be shown on the screen. Your mission is to guess the one word that connects these pictures.' },
+    { id: 'c04', scene: 3, text: 'It may be a single word, the name of a Bible character, or a combination of words formed from the pictures.' },
+    { id: 'c05', scene: 4, text: 'You have only twenty seconds to give your answer.' },
+    { id: 'c06', scene: 5, text: 'Work together, write your answer on the whiteboard, and raise it right away.' },
+    { id: 'c07', scene: 6, text: 'The first group to give the correct answer earns one point.' },
+    { id: 'c08', scene: 7, text: 'Remember, each group may give only one answer in every round.' },
+    { id: 'c09', scene: 8, text: 'The first group to collect ten points wins this game!' },
+    { id: 'c10', scene: 9, text: 'Is everyone ready?' },
+    { id: 'c11', scene: 9, text: 'Be quick. Be sharp. Work together.' },
     { id: 'c12', scene: 9, text: 'Let the challenge begin!' }
   ];
   FP.NARRATION_SCRIPT = CUES.map(c => c.text);
+  // min = shortest scene length (seconds) so each animation can finish even when a narration line is short
   const SCENE_DEF = [
-    { lead: 1.0, tail: 0.9 }, { lead: 0.5, tail: 0.5 }, { lead: 0.5, tail: 0.5 }, { lead: 0.5, tail: 0.6 }, { lead: 0.4, tail: 0.4 },
-    { lead: 0.4, tail: 0.4 }, { lead: 0.4, tail: 0.4 }, { lead: 0.4, tail: 0.4 }, { lead: 0.4, tail: 0.6 }, { lead: 0.5, tail: 0.9, gaps: [0, 0.9, 0.5] }
+    { lead: 1.0, tail: 0.9, min: 4.8 }, { lead: 0.5, tail: 0.5, min: 4.6 }, { lead: 0.5, tail: 0.5, min: 10.0 }, { lead: 0.5, tail: 0.6, min: 9.0 }, { lead: 0.4, tail: 0.4, min: 4.9 },
+    { lead: 0.4, tail: 0.4, min: 6.2 }, { lead: 0.4, tail: 0.4, min: 4.8 }, { lead: 0.4, tail: 0.4, min: 6.0 }, { lead: 0.4, tail: 0.6, min: 5.2 }, { lead: 0.5, tail: 0.9, gaps: [0, 0.9, 0.5] }
   ];
   // timeline in "default seconds"
   const TL = (function () {
@@ -31,7 +32,7 @@
     SCENE_DEF.forEach((d, i) => {
       const cues = CUES.filter(c => c.scene === i); const start = t; let c = start + d.lead; const cs = [];
       cues.forEach((q, j) => { c += (d.gaps ? d.gaps[j] : 0); const dur = DUR[q.id] || 3; cs.push({ cue: q, start: c, end: c + dur }); c += dur; });
-      const end = c + d.tail; scenes.push({ i, start, end, cues: cs }); t = end;
+      const end = Math.max(c + d.tail, start + (d.min || 0)); scenes.push({ i, start, end, cues: cs }); t = end;
     });
     return { scenes, total: t, narrEnd: scenes[9].cues[2].end };
   })();
@@ -95,24 +96,24 @@
           let f = ''; for (let i = 0; i < 10; i++) f += `<g class="pop" style="--d:${(1.6 + g * 0.1 + i * 0.07).toFixed(2)}s;transform-box:fill-box;transform-origin:center;--tc:${TC[g]}">${fig(50 + (i % 5) * 75, 120 + Math.floor(i / 5) * 140)}</g>`;
           cards += `<div class="team4" style="left:${70 + g * 460}px;--tc:${TC[g]}"><div class="bd pop" style="--d:${0.5 + g * 0.3}s"></div><div class="tn fx" style="--d:${0.6 + g * 0.3}s">${nm[g].replace(/</g, '&lt;')}</div><svg width="400" height="430" viewBox="0 0 400 430" style="--tc:${TC[g]}">${f}</svg><div class="x10 slam" style="--d:${3.0 + g * 0.18}s">×10</div></div>`;
         }
-        return `<div class="sc">${defs}${corners}<div class="ix-cap g ix-big up" style="top:70px;--d:.5s;font-size:120px">4 GRUPO</div>${cards}<div class="ix-cap up" style="top:900px;font-size:76px;letter-spacing:.2em;--d:1.9s">TIG-10 MANLALARO</div></div>`;
+        return `<div class="sc">${defs}${corners}<div class="ix-cap g ix-big up" style="top:70px;--d:.5s;font-size:120px">4 GROUPS</div>${cards}<div class="ix-cap up" style="top:900px;font-size:76px;letter-spacing:.2em;--d:1.9s">10 PLAYERS EACH</div></div>`;
       },
       sfx: [[0.5, 'pop'], [0.8, 'pop'], [1.1, 'pop'], [1.4, 'pop'], [1.7, 'whoosh'], [3.0, 'hit'], [3.2, 'pop'], [3.4, 'pop']]
     },
     // 3 — 4 pictures, 1 word
     {
       html: () => `<div class="sc">${defs}${corners}
-        <div class="ix-cap g up" style="top:34px;font-size:104px;--d:1.4s">4 NA LARAWAN</div>
+        <div class="ix-cap g up" style="top:34px;font-size:104px;--d:1.4s">4 PICTURES</div>
         ${grid4(ICONS3, 618, 190, 1.5, 0.3)}
         ${boxRow(7, 700).replace(/--d:0s/g, '--d:4.4s')}
-        <div class="ix-cap slam" style="top:850px;font-size:130px;--d:5.9s">1 SALITA</div>
+        <div class="ix-cap slam" style="top:850px;font-size:130px;--d:5.9s">1 WORD</div>
         <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">${[0, 1, 2, 3].map(i => `<path class="bp dr" pathLength="1" style="--d:${7.6 + i * 0.12}s;stroke-width:3;opacity:.6" d="M${i % 2 ? 1290 : 640} ${i < 2 ? 290 : 520} Q ${960} 640 ${[760, 900, 1020, 1160][i]} 700"/>`).join('')}</svg></div>`,
       sfx: [[1.5, 'pop'], [1.8, 'pop'], [2.1, 'pop'], [2.4, 'pop'], [4.4, 'whoosh'], [5.9, 'hit'], [7.6, 'whoosh']]
     },
     // 4 — picture association + sound-alike  (KEY + BOARD)
     {
       html: () => `<div class="sc">${defs}${corners}
-        <div class="ix-cap g up" style="top:34px;font-size:104px;--d:.5s">HULAAN ANG SALITA</div>
+        <div class="ix-cap g up" style="top:34px;font-size:104px;--d:.5s">GUESS THE WORD</div>
         ${grid4(ICONS4, 618, 190, 0.7, 0.35)}
         ${boxRow(8, 700)}
         <div class="ix-note fx" style="left:0;right:0;text-align:center;top:850px;font-size:26px;--d:2s">SAMPLE ONLY — NOT PART OF THE GAME</div></div>`,
@@ -131,7 +132,7 @@
         return `<div class="sc">${defs}${corners}
         <svg class="s5-ring fx" style="--d:.2s" viewBox="0 0 600 600"><circle class="bp" cx="300" cy="300" r="240" style="stroke-width:3;opacity:.5"/><circle cx="300" cy="300" r="240" fill="rgba(5,20,55,.75)"/>${ticks}<circle id="s5-arc" cx="300" cy="300" r="240" fill="none" stroke="#f6c443" stroke-width="16" stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1508" stroke-dashoffset="0" style="filter:drop-shadow(0 0 12px #f6c443)"/></svg>
         <div class="s5-num" id="s5-num" style="top:410px;font-size:150px">00:20</div>
-        <div class="ix-cap g slam" style="top:860px;font-size:130px;--d:1.4s">20 SEGUNDO</div></div>`;
+        <div class="ix-cap g slam" style="top:860px;font-size:130px;--d:1.4s">20 SECONDS</div></div>`;
       },
       sfx: [[1.4, 'hit'], [4.0, 'timeup']],
       update(t, root) {
@@ -146,9 +147,9 @@
       html: () => {
         const figs = [0, 1, 2, 3].map(i => `<g class="pop" style="--d:${0.5 + i * 0.15}s;--tc:${TC[i]};transform-box:fill-box;transform-origin:center">${fig(1020 + i * 150, 860, 2.2)}</g>`).join('');
         return `<div class="sc">${defs}${corners}
-        <div class="ix-cap g up" style="left:-780px;top:240px;font-size:76px;--d:.4s">1 · MAGTULUNGAN</div>
-        <div class="ix-cap g up" style="left:-780px;top:390px;font-size:76px;--d:1.8s">2 · ISULAT</div>
-        <div class="ix-cap g up" style="left:-780px;top:540px;font-size:76px;--d:4.3s">3 · ITAAS</div>
+        <div class="ix-cap g up" style="left:-780px;top:240px;font-size:62px;--d:.4s">1 · WORK TOGETHER</div>
+        <div class="ix-cap g up" style="left:-780px;top:390px;font-size:62px;--d:1.8s">2 · WRITE</div>
+        <div class="ix-cap g up" style="left:-780px;top:540px;font-size:62px;--d:4.3s">3 · RAISE</div>
         <svg style="position:absolute;inset:0;width:1920px;height:1080px"><g class="fx" style="--d:.6s"><path class="bp" style="stroke-width:3;stroke-dasharray:10 12;opacity:.6" d="M1100 820 Q1260 700 1400 820 M1400 820 Q1550 700 1700 820"/></g>${figs}</svg>
         <div id="s6-board" style="position:absolute;left:980px;top:300px;width:780px;height:420px;transition:transform 1s cubic-bezier(.2,.9,.3,1)">${board(0, 0, 780, 420, '', 1.8, false).replace('class="board up', 'class="board pop').replace('<svg viewBox="0 0 780 420"></svg>', `<svg viewBox="0 0 780 420"><path class="dr slow" pathLength="1" style="--d:2.2s;fill:none;stroke:#2a4fa0;stroke-width:12;stroke-linecap:round;stroke-linejoin:round" d="M110 140 q50 -70 100 0 t100 0 t100 0 t100 0 M110 270 h380 M110 270 q40 40 80 0 t80 0"/></svg>`)}</div></div>`;
       },
@@ -164,8 +165,8 @@
         <div id="s7-ok" class="board ok fx" style="left:140px;top:360px;width:380px;height:250px;--d:2s;background:transparent"></div>
         ${check(260, 425, 2.1)}
         <div class="pts pop" style="left:150px;top:80px;font-size:150px;--d:3.1s;color:#7dffb4;text-shadow:0 0 30px #34d27a">+1</div>
-        <div class="ix-cap g up" style="top:80px;left:520px;font-size:96px;text-align:left;padding-left:0;--d:1.9s">TAMANG SAGOT</div>
-        <div class="ix-cap up" style="top:200px;left:520px;font-size:96px;text-align:left;--d:3.1s">= +1 PUNTO</div></div>`;
+        <div class="ix-cap g up" style="top:80px;left:520px;font-size:96px;text-align:left;padding-left:0;--d:1.9s">CORRECT ANSWER</div>
+        <div class="ix-cap up" style="top:200px;left:520px;font-size:96px;text-align:left;--d:3.1s">= +1 POINT</div></div>`;
       },
       sfx: [[0.5, 'pop'], [2.0, 'chime'], [3.1, 'ding']]
     },
@@ -175,7 +176,7 @@
         const nm = names(); let b = '';
         for (let i = 0; i < 4; i++) { const x = 140 + i * 440; const cls = i === 1 ? 'bad' : ''; b += `<div style="--tc:${TC[i]}${i === 1 ? ';transition:opacity .8s' : ''}" ${i === 1 ? 'class="b8x"' : ''}>${board(x, 380, 380, 250, cls, 0.4 + i * 0.12)}${teamTag(i, x + 40, 660, 0.7 + i * 0.1, nm[i].replace(/</g, '&lt;'))}<div class="pop" style="position:absolute;left:${x + 300}px;top:340px;width:84px;height:84px;border-radius:50%;background:#fff;color:#06122b;font:900 56px/84px var(--font);text-align:center;--d:${1.0 + i * 0.15}s;box-shadow:0 0 20px #fff">1</div></div>`; }
         return `<div class="sc">${defs}${corners}${b}
-        <div class="ix-cap g up" style="top:90px;font-size:100px;--d:.8s">ISANG SAGOT</div><div class="ix-cap up" style="top:215px;font-size:100px;--d:2.4s">BAWAT GRUPO</div>
+        <div class="ix-cap g up" style="top:90px;font-size:100px;--d:.8s">ONE ANSWER</div><div class="ix-cap up" style="top:215px;font-size:100px;--d:2.4s">PER GROUP</div>
         ${xmark(540 + 0, 300 + 0, 2.9)}
         <div id="s8-ok">${check(1420, 425, 4.1)}</div></div>`;
       },
@@ -186,7 +187,7 @@
     {
       html: () => {
         let p = ''; for (let i = 0; i < 10; i++) p += `<div class="pip" data-i="${i}">${i + 1}</div>`;
-        return `<div class="sc">${defs}${corners}<div class="ix-cap g up" style="top:48px;font-size:100px;--d:.3s">UNANG MAKA-10,</div><div class="ix-cap up" style="top:166px;font-size:100px;--d:2.6s;color:#fff">PANALO!</div>
+        return `<div class="sc">${defs}${corners}<div class="ix-cap g up" style="top:48px;font-size:100px;--d:.3s">FIRST TO 10</div><div class="ix-cap up" style="top:166px;font-size:100px;--d:2.6s;color:#fff">WINS!</div>
         <div class="s9-pips fx" style="--d:.3s">${p}</div>
         <div class="pts" id="s9-n" style="left:0;right:0;top:330px;text-align:center;font-size:280px">0</div>
         <div id="s9-t" style="position:absolute;left:760px;top:300px;opacity:0;transform:translateY(200px) scale(.4);transition:all .9s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 0 60px rgba(246,196,67,.9))">${trophySvg(400, 453)}</div></div>`;
@@ -203,11 +204,11 @@
     // 10 — ready
     {
       html: () => `<div class="sc">${defs}${corners}
-        <div class="ix-cap g s10-q slam" style="--d:.6s">HANDA NA BA?</div>
-        <div class="s10-w"><span class="slam" style="--d:2.6s">MABILIS</span><span class="slam" style="--d:3.8s">MAPANURI</span><span class="slam" style="--d:5.1s">MAGTULUNGAN</span></div>
-        <div class="ix-cap s10-go up" style="--d:7.6s">LET THE CHALLENGE BEGIN!</div>
+        <div class="ix-cap g s10-q slam" style="--d:.6s">ARE YOU READY?</div>
+        <div class="s10-w"><span class="slam" style="--d:2.7s">QUICK</span><span class="slam" style="--d:3.4s">SHARP</span><span class="slam" style="--d:4.9s">TOGETHER</span></div>
+        <div class="ix-cap s10-go up" style="--d:6.2s">LET THE CHALLENGE BEGIN!</div>
         <svg style="position:absolute;left:760px;top:60px;width:400px;height:250px" class="fx" viewBox="0 0 400 250"><path class="bp blink" style="stroke-width:3;opacity:.4" d="M30 125 H370 M200 20 V230"/><circle class="bp blink" cx="200" cy="125" r="90" style="stroke-width:3;opacity:.5"/></svg></div>`,
-      sfx: [[0.6, 'hit'], [2.6, 'pop'], [3.8, 'pop'], [5.1, 'pop'], [7.6, 'whoosh']]
+      sfx: [[0.6, 'hit'], [2.7, 'pop'], [3.4, 'pop'], [4.9, 'pop'], [6.2, 'whoosh']]
     }
   ];
   S.playing = () => S.active && !S.paused && !S.cd;
@@ -251,7 +252,7 @@
   }
   function prepareMode() {
     let m = FP.state ? FP.state.narr : 'bundled';
-    if (m === 'imported' && !S.imp) { FP.toast && FP.toast('No narration file imported yet — using the built-in Tagalog voice.'); m = 'bundled'; }
+    if (m === 'imported' && !S.imp) { FP.toast && FP.toast('No narration file imported yet — using the built-in English voice.'); m = 'bundled'; }
     S.mode = m;
     if (m === 'imported') { S.scale = (S.imp.duration || TL.narrEnd) / TL.narrEnd; }
     else S.scale = 1;
