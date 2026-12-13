@@ -15,8 +15,8 @@ const Aud=(function(){
     const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
     return true;
   };
-  A.setVolume=v=>{vol=v; if(master) master.gain.value=muted?0:vol; Narr.applyVolume();};
-  A.setMuted=m=>{muted=m; if(master) master.gain.value=muted?0:vol; Narr.applyVolume();};
+  A.setVolume=v=>{vol=v; if(master) master.gain.value=muted?0:vol; Narr.applyVolume(); A.bedVolume();};
+  A.setMuted=m=>{muted=m; if(master) master.gain.value=muted?0:vol; Narr.applyVolume(); A.bedVolume();};
   A.getVolume=()=>vol; A.isMuted=()=>muted;
   A.effVol=()=>muted?0:vol;
 
@@ -83,8 +83,47 @@ const Aud=(function(){
   A.musicPause=function(){ if(!ctx||!mus.on) return; musicBus.gain.setTargetAtTime(0,ctx.currentTime,.08); };
   A.musicResume=function(){ if(!ctx||!mus.on) return; musicBus.gain.setTargetAtTime(mlvl,ctx.currentTime,.2); };
   A.musicLevel=v=>{mlvl=v; if(ctx&&mus.on) musicBus.gain.setTargetAtTime(v,ctx.currentTime,.3);};
+  /* ---- background music bed for the intro: a real recorded track, with the built-in synth as a backup ---- */
+  const bed={el:null,err:false,want:false,paused:false,raf:0,k:0,lvl:.25};
+  A.bedLoad=function(){
+    if(bed.el) return;
+    const emb=(typeof window!=='undefined'&&window.EMBED_AUDIO)||null;
+    const a=new Audio(); a.preload='auto'; a.loop=true; a.src=(emb&&emb.music)||'audio/intro-music.mp3';
+    a.addEventListener('error',()=>{bed.err=true; if(bed.want&&ctx&&!mus.on){mlvl=.2;A.musicStart(.3);}});
+    bed.el=a; try{a.load();}catch(e){}
+  };
+  A.bedOK=()=>!!bed.el&&!bed.err;
+  A.bedInfo=()=>bed.el?{t:+bed.el.currentTime.toFixed(1),v:+bed.el.volume.toFixed(3),paused:bed.el.paused,err:bed.err,want:bed.want}:null;
+  const bedTarget=()=>bed.lvl*(muted?0:vol);
+  function bedFade(to,sec,done){
+    cancelAnimationFrame(bed.raf); const a=bed.el; if(!a){if(done)done();return;}
+    const from=a.volume,t0=performance.now();
+    (function step(now){
+      const k=Math.min(1,(now-t0)/(sec*1000)); a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+      if(k<1) bed.raf=requestAnimationFrame(step); else if(done) done();
+    })(t0);
+  }
+  A.bedStart=function(){
+    A.bedLoad(); bed.want=true; bed.paused=false; const a=bed.el;
+    if(bed.err){ if(ctx&&!mus.on){mlvl=.2;A.musicStart(.3);} return; }
+    try{a.currentTime=0;}catch(e){}
+    a.volume=0; const p=a.play(); if(p&&p.catch) p.catch(()=>{bed.err=true; if(ctx&&!mus.on){mlvl=.2;A.musicStart(.3);}});
+    bedFade(bedTarget(),1.8);
+  };
+  A.bedStop=function(sec){
+    bed.want=false; A.musicStop(sec||1);
+    if(!bed.el) return; const a=bed.el;
+    bedFade(0,sec||1,()=>{ if(!bed.want){try{a.pause();}catch(e){}} });
+  };
+  A.bedPause=function(){ if(!bed.want) return; bed.paused=true; A.musicPause(); if(bed.el){cancelAnimationFrame(bed.raf); try{bed.el.pause();}catch(e){}} };
+  A.bedResume=function(){
+    if(!bed.want) return; bed.paused=false; A.musicResume();
+    if(bed.el&&!bed.err){ bed.el.volume=0; const p=bed.el.play(); if(p&&p.catch)p.catch(()=>{}); bedFade(bedTarget(),.6); }
+  };
+  A.bedVolume=function(){ if(bed.el&&bed.want&&!bed.paused){cancelAnimationFrame(bed.raf); bed.el.volume=bedTarget();} };
   return A;
 })();
+
 
 /* ---- narration: recorded local clips, or an imported MP3/WAV ---- */
 const Narr=(function(){
@@ -121,14 +160,5 @@ const Narr=(function(){
   };
   N.playing=()=>N.cur>=0&&N.clips[N.cur]&&!N.clips[N.cur].paused&&!N.clips[N.cur].ended;
   N.time=()=>N.cur>=0?N.clips[N.cur].currentTime:0;
-  N.importFile=function(file){
-    return new Promise((res,rej)=>{
-      if(N.imp){try{N.imp.pause();URL.revokeObjectURL(N.imp.src);}catch(e){}}
-      const a=new Audio(); a.preload='auto'; a.src=URL.createObjectURL(file);
-      a.addEventListener('loadedmetadata',()=>{N.imp=a;N.impName=file.name;a.volume=Aud.effVol();res(a.duration);},{once:true});
-      a.addEventListener('error',()=>rej(new Error('This file could not be read as audio.')),{once:true});
-    });
-  };
-  N.clearImport=function(){ if(N.imp){try{N.imp.pause();URL.revokeObjectURL(N.imp.src);}catch(e){}} N.imp=null; N.impName=''; };
   return N;
 })();
