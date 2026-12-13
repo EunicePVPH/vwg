@@ -14,7 +14,7 @@ module.exports = (L) => {
   const p1 = () => {
     let s = defs + room();
     // arched window
-    s += `<path d="M350 330 V170 Q350 90 450 90 Q550 90 550 170 V330Z" fill="#a9d6f5"/><path d="M350 330 V170 Q350 90 450 90 Q550 90 550 170 V330Z" fill="none" stroke="#8a5a30" stroke-width="14"/><path d="M450 90 V330 M350 210 H550" stroke="#8a5a30" stroke-width="8"/>`;
+    s += `<path d="M350 330 V170 Q350 90 450 90 Q550 90 550 170 V330Z" fill="#a9d6f5"/><path d="M350 330 V170 Q350 90 450 90 Q550 90 550 170 V330Z" fill="none" stroke="#8a5a30" stroke-width="14"/><path d="M417 100 V330 M483 100 V330" stroke="#8a5a30" stroke-width="8"/>`;
     s += `<rect x="330" y="326" width="240" height="16" rx="5" fill="#8a5a30"/>`;
     // lamps on walls
     s += `<circle cx="150" cy="200" r="14" fill="#ffd95a"/><circle cx="150" cy="200" r="50" fill="url(#gGlow)" opacity=".6"/><circle cx="750" cy="200" r="14" fill="#ffd95a"/><circle cx="750" cy="200" r="50" fill="url(#gGlow)" opacity=".6"/>`;
@@ -44,7 +44,7 @@ module.exports = (L) => {
     s += `<rect x="190" y="60" width="520" height="440" rx="6" fill="#8a5a30"/>`;
     s += `<rect x="206" y="76" width="488" height="408" fill="url(#gSky)"/>`;
     s += L.cloud(330, 230, 1.1) + L.cloud(580, 170, .8);
-    s += `<path d="M450 76 V484 M206 280 H694" stroke="#8a5a30" stroke-width="10"/>`;
+    s += `<path d="M368 76 V484 M532 76 V484" stroke="#8a5a30" stroke-width="10"/>`;
     // wind swooshes
     s += `<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"><path d="M230 320 Q 330 290 420 320 T 600 310 Q 640 300 650 330"/><path d="M250 400 Q 350 370 430 400 T 610 395"/><path d="M270 150 Q 340 130 410 160 T 540 150"/></g>`;
     // rod

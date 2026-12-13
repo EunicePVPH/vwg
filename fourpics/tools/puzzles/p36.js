@@ -1,25 +1,20 @@
 module.exports = (L) => {
   const { C, wrap, person, sheep, cloud, hills, sun, rays, rect } = L;
 
-  // 1. Wooden cross on a hill
+  // 1. Lighthouse guiding ships to safety
   const p1 = (() => {
     let s = '';
-    s += rays(450, 250, 16, 800, '#fff3c0', .28);
-    s += `<circle cx="450" cy="250" r="230" fill="url(#gGlow)"/>`;
-    s += cloud(150, 130, 1.1, '#fff', .85) + cloud(760, 170, 0.9, '#fff', .8);
-    s += `<path d="M-150 640 Q 450 215 1050 640Z" fill="#5aa95a"/>`;
-    s += `<path d="M-150 660 Q 450 235 1050 660Z" fill="url(#gGrass)"/>`;
-    s += `<path d="M-100 600 Q 200 480 400 600Z M600 600 Q 760 500 1000 600Z" fill="#3f9250" opacity=".5"/>`;
-    // cross
-    s += `<ellipse cx="450" cy="432" rx="120" ry="14" fill="#000" opacity=".22"/>`;
-    s += `<g filter="url(#shadow)"><g transform="translate(450 255) scale(1.38)">
-      <rect x="-18" y="-130" width="36" height="260" rx="4" fill="url(#gWood)"/>
-      <rect x="-80" y="-80" width="160" height="34" rx="4" fill="url(#gWood)"/>
-      <rect x="-18" y="-130" width="9" height="260" rx="3" fill="#fff" opacity=".18"/>
-      <rect x="-80" y="-80" width="160" height="8" rx="3" fill="#fff" opacity=".18"/>
-      <path d="M-18 -46 H18 M-4 -130 V-80 M-4 -46 V130" stroke="#7a4b2a" stroke-width="2" opacity=".35"/>
-    </g></g>`;
-    return wrap(s, { bg: L.bgDawn() });
+    s += `<circle cx="450" cy="190" r="300" fill="url(#gGlow)" opacity=".55"/>`;
+    s += `<path d="M450 150 L1000 40 V330 Z" fill="#fff7c8" opacity=".38"/><path d="M450 150 L-100 40 V330 Z" fill="#fff7c8" opacity=".38"/>`;
+    s += `<rect x="0" y="440" width="900" height="160" fill="url(#gWater)"/>`;
+    for (let i = 0; i < 10; i++) { const x = (i * 97) % 900, y = 470 + (i * 41) % 110; s += `<path d="M${x} ${y} q 25 -16 50 0 t 50 0" stroke="#fff" stroke-width="6" fill="none" opacity=".4" stroke-linecap="round"/>`; }
+    s += `<path d="M300 520 Q 330 420 450 410 Q 570 420 610 520Z" fill="#6e665b"/><path d="M330 520 Q 360 440 450 432 Q 540 440 580 520Z" fill="#8d867a"/>`;
+    s += `<g filter="url(#shadow)"><path d="M405 430 L425 190 H475 L495 430Z" fill="#fff"/>`;
+    s += `<path d="M416 340 H484 L489 385 H411Z M423 250 H477 L474 285 H426Z" fill="#d6453d"/>`;
+    s += `<rect x="410" y="150" width="80" height="44" rx="6" fill="#ffd95a"/><rect x="418" y="158" width="64" height="28" rx="4" fill="#fff3a8"/>`;
+    s += `<path d="M400 150 H500 L450 104Z" fill="#a82f2a"/><rect x="398" y="188" width="104" height="10" rx="4" fill="#4b5560"/></g>`;
+    s += `<g transform="translate(720 500)"><path d="M-70 0 H70 L50 36 H-50Z" fill="#c58b52"/><rect x="-4" y="-80" width="8" height="80" fill="#6e4328"/><path d="M4 -76 L54 -10 H4Z" fill="#fff"/></g>`;
+    return wrap(s, { bg: L.bgNight(30) });
   })();
 
   // 2. Life preserver ring

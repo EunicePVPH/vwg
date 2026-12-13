@@ -3,9 +3,9 @@ module.exports = (L) => {
   // ---- 1: church members around a table (front view) ----
   const p1 = () => {
     let s = L.bgRoom('url(#gRoom)', '#b97f4a');
-    // arched window with cross
+    // arched window with sunlight
     s += `<path d="M330 330 V130 Q330 40 450 40 Q570 40 570 130 V330Z" fill="#8fc5ee"/><path d="M330 330 V130 Q330 40 450 40 Q570 40 570 130 V330Z" fill="none" stroke="#e6c48e" stroke-width="14"/>`;
-    s += `<rect x="440" y="75" width="20" height="150" rx="4" fill="#fff" opacity=".85"/><rect x="400" y="120" width="100" height="20" rx="4" fill="#fff" opacity=".85"/>`;
+    s += `<circle cx="450" cy="170" r="90" fill="url(#gGlow)"/><circle cx="450" cy="170" r="34" fill="url(#gSun)"/>`;
     s += `<rect x="318" y="326" width="264" height="14" rx="5" fill="#e6c48e"/>`;
     const ppl = [
       [135, {shirt:C.red, style:'long', hair:'#5a3a22', skin:C.skin[1]}],

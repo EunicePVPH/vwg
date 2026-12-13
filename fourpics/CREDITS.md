@@ -14,3 +14,5 @@ Everything in this game was made specifically for it. Nothing was copied from TV
 ## Pictures that are simplified on purpose
 
 Some pictures are simple drawings. If any of them is not clear to your audience, tell us and we will redraw it. Known simple ones: Q10 (stone tablets without numbers), Q09 (empty speech bubbles), Q36 (the lamb and the shepherd), Q40 (handshake), Q42 (altar), Q48 (folded cloth), Q54 (two silhouettes), Q55 (one curtain). Angels have blank faces on purpose.
+
+No cross, crucifix or rosary appears anywhere in the game. Pictures that first had one were redrawn: Q20 (baptism pool), Q36 (lighthouse), Q43 (sunny window), Q50 (basket of bread and fish) and Q55 (plain window).

@@ -74,20 +74,23 @@ module.exports = (L) => {
     return L.wrap(s, { bg: '' });
   };
 
-  // 3: wooden cross
+  // 3: basket of bread and fish
   const p3 = () => {
     let s = '';
     s += L.bgDawn();
-    s += L.sun(450, 330, 80);
-    s += L.cloud(150, 130, 1.1, '#fff', .8) + L.cloud(760, 190, .9, '#fff', .75);
-    s += `<path d="M0 470 Q 200 400 450 450 Q 700 400 900 460 V600 H0Z" fill="#6aa856"/>`;
-    s += `<path d="M0 520 Q 300 470 560 510 T 900 500 V600 H0Z" fill="#4a8f4a"/>`;
-    s += `<ellipse cx="450" cy="505" rx="130" ry="14" fill="#000" opacity=".2"/>`;
+    s += L.rays(450, 300, 16, 800, '#fff3c0', .25);
+    s += `<circle cx="450" cy="300" r="300" fill="url(#gGlow)" opacity=".7"/>`;
+    s += `<path d="M0 470 Q 200 420 450 460 Q 700 420 900 470 V600 H0Z" fill="#6aa856"/>`;
+    s += L.shadowEllipse(450, 535, 260, 22, .22);
+    const loaf = (x, y, r) => `<g><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .78}" fill="#d9954a"/><ellipse cx="${x}" cy="${y - r * .1}" rx="${r * .9}" ry="${r * .62}" fill="#e8b068"/><path d="M${x - r * .5} ${y - r * .2} l${r * .3} ${r * .35} M${x} ${y - r * .3} l${r * .3} ${r * .4} M${x + r * .35} ${y - r * .2} l${r * .25} ${r * .3}" stroke="#b9772f" stroke-width="5" stroke-linecap="round"/></g>`;
+    const fish = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-80 0 Q -30 -48 40 -6 L88 -40 V40 L40 6 Q -30 48 -80 0Z" fill="url(#gMetal)"/><path d="M-60 0 Q -20 -30 30 -4" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/><circle cx="-52" cy="-6" r="6" fill="#1d1d22"/></g>`;
     s += `<g filter="url(#shadow)">`;
-    s += `<rect x="415" y="95" width="70" height="415" rx="6" fill="url(#gWood)"/>`;
-    s += `<rect x="290" y="185" width="320" height="66" rx="6" fill="url(#gWood)"/>`;
-    s += `<path d="M430 110 V500 M455 120 V490 M300 205 H600 M300 228 H600" stroke="#8a5a30" stroke-width="3" opacity=".45"/>`;
-    s += `<ellipse cx="450" cy="218" rx="20" ry="12" fill="#c58b52"/>`;
+    s += loaf(340, 330, 78) + loaf(450, 300, 86) + loaf(565, 330, 78) + loaf(395, 385, 70) + loaf(505, 385, 70);
+    s += fish(310, 250, -28) + fish(590, 250, 28);
+    s += `<path d="M215 400 H685 L640 540 Q 450 572 260 540Z" fill="#c58b52"/>`;
+    for (let i = 0; i < 6; i++) s += `<path d="M${236 + i * 8} ${420 + i * 22} H${664 - i * 8}" stroke="#8a5a30" stroke-width="5" opacity=".55"/>`;
+    for (let i = 0; i < 9; i++) s += `<path d="M${250 + i * 50} 405 L${262 + i * 46} 545" stroke="#e0aa6f" stroke-width="6" opacity=".65"/>`;
+    s += `<path d="M205 396 H695" stroke="#a8703d" stroke-width="22" stroke-linecap="round"/>`;
     s += `</g>`;
     return L.wrap(s, { bg: '' });
   };

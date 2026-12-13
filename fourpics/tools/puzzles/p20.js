@@ -30,9 +30,9 @@ module.exports = (L) => {
     let s = L.rect(0,0,900,380,'#f6e8cc')+L.rect(0,380,900,220,'#c9b48c');
     for(let x=0;x<900;x+=60) s+=L.rect(x,0,3,380,'#00000010');
     s += L.rays(450,230,16,600,'#fff7c2',.22);
-    // niche + cross
+    // niche with soft light
     s += `<path d="M300 380 V170 Q300 40 450 40 Q600 40 600 170 V380Z" fill="#fff8e6"/><path d="M300 380 V170 Q300 40 450 40 Q600 40 600 170 V380" fill="none" stroke="#b9a37a" stroke-width="12"/>`;
-    s += `<g filter="url(#soft)"><rect x="436" y="86" width="28" height="210" rx="4" fill="url(#gWood)"/><rect x="386" y="130" width="128" height="28" rx="4" fill="url(#gWood)"/></g>`;
+    s += `<circle cx="450" cy="200" r="120" fill="url(#gGlow)" opacity=".9"/>`;
     s += `<path d="M0 380 H900" stroke="#00000018" stroke-width="6"/>`;
     // pool: back wall of basin, water, front wall
     s += `<path d="M190 388 H710 L780 480 H120Z" fill="#6f94b8"/>`;
