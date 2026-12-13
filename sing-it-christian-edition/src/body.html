@@ -1,0 +1,70 @@
+<div id="wrap">
+ <div id="stage">
+  <svg id="scene" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  <div id="ui">
+   <section class="scr" id="s-round" aria-live="polite">
+    <div class="chip" id="rn">ROUND 1</div>
+    <div class="chip lang" id="rl">ENGLISH</div>
+    <div id="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="tf" id="tfill" transform="rotate(-90 60 60)"/></svg><b id="tnum">20</b></div>
+    <div class="prompt">THINK OF A CHRISTIAN SONG THAT CONTAINS THIS WORD</div>
+    <div class="wordcard" id="wcard"><div id="word">WORD</div></div>
+    <div id="status"></div>
+    <div id="fronts"></div>
+   </section>
+   <section class="scr" id="s-rotate">
+    <div id="rtT">ROTATE PLAYERS!</div>
+    <div id="rtS">All four front players go to the back.<br>The next four step forward.</div>
+    <div id="rtN"></div>
+   </section>
+   <section class="scr" id="s-win">
+    <div id="winT">WINNER!</div>
+    <div id="winC">CONGRATULATIONS,</div>
+    <div id="winN">GROUP</div>
+    <div id="winP">10 POINTS</div>
+   </section>
+   <section class="scr" id="s-ready">
+    <div id="readyT">GET READY</div>
+    <div id="readyS">Waiting for the game master</div>
+   </section>
+   <section class="scr" id="s-welcome">
+    <div id="wlNames"></div>
+   </section>
+   <div id="sb" class="sbFull"></div>
+   <div id="sbMini" class="sbMini"></div>
+   <div id="resultCard"><div id="resT"></div><div id="resS"></div></div>
+   <div id="cap"></div>
+   <div id="count"><b id="cnum">3</b></div>
+   <div id="flashMsg"></div>
+  </div>
+ </div>
+ <canvas id="conf"></canvas>
+</div>
+
+<div id="dock" role="toolbar" aria-label="Game master controls"></div>
+
+<button id="hostBtn" data-act="host" aria-label="Open game master panel (H)" title="Game master panel (H)">
+ <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+</button>
+
+<aside id="host" aria-label="Game master panel" aria-hidden="true">
+ <div class="hhead"><b>GAME MASTER</b><span id="hStatus"></span><button class="x" data-act="host" aria-label="Close panel">&times;</button></div>
+ <div class="hbody">
+  <div class="card" id="hNow"></div>
+  <div class="card"><h4>Actions</h4><div id="hActions" class="acts"></div></div>
+  <div class="card" id="hSongCard"><h4>Song log <small>(private)</small></h4><div id="hSong"></div></div>
+  <details class="card"><summary>Rounds &amp; corrections</summary><div id="hRounds"></div></details>
+  <details class="card"><summary>Words</summary><div id="hWords"></div></details>
+  <details class="card"><summary>Timer</summary><div id="hTimer"></div></details>
+  <details class="card"><summary>Intro &amp; narration</summary><div id="hNarr"></div></details>
+  <details class="card"><summary>Display &amp; sound</summary><div id="hDisp"></div></details>
+  <details class="card"><summary>Group names</summary><div id="hNames"></div></details>
+  <details class="card"><summary>Save, load &amp; reset</summary><div id="hSess"></div></details>
+  <details class="card"><summary>Keyboard shortcuts</summary>
+   <table class="keys"><tr><td>H</td><td>Show / hide this panel</td></tr><tr><td>1 – 4</td><td>Recognize the group that arrived first (never scores)</td></tr><tr><td>C</td><td>Correct (+1 point)</td></tr><tr><td>X</td><td>Incorrect</td></tr><tr><td>Space</td><td>Pause / resume timer (or press the focused button)</td></tr><tr><td>N</td><td>Next: start countdown / all teams ready</td></tr><tr><td>U</td><td>Undo last action (asks first)</td></tr><tr><td>F</td><td>Fullscreen</td></tr><tr><td>M</td><td>Mute / unmute</td></tr><tr><td>Esc</td><td>Close a pop-up</td></tr></table>
+   <p class="note">Shortcuts are off while you type in a box.</p></details>
+  <details class="card"><summary>About &amp; credits</summary><div id="hAbout"></div></details>
+ </div>
+</aside>
+
+<div id="modalBack" hidden><div id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
