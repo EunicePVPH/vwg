@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ee"/><stop offset="1" stop-color="#d8efff"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a6b"/><stop offset=".55" stop-color="#9a4f8f"/><stop offset="1" stop-color="#f6a35c"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1233"/><stop offset="1" stop-color="#2b3a7a"/></linearGradient>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7e0"/><stop offset=".6" stop-color="#f7c486"/><stop offset="1" stop-color="#ffe7b8"/></linearGradient>
+<linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#4fa456"/></linearGradient>
+<linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfae"/><stop offset="1" stop-color="#d9b877"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0e8"/><stop offset="1" stop-color="#1f6fb5"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#a8703d"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#c98a14"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".5" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8a95a1"/></linearGradient>
+<linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8ba"/><stop offset="1" stop-color="#9c9486"/></linearGradient>
+<linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d6"/><stop offset="1" stop-color="#f1d6a8"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8" stop-opacity="1"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb21e"/></radialGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".28"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter>
+</defs>
+
+<rect x="0" y="0" width="900" height="600" fill="url(#gDawn)" /><g transform="translate(140 110) scale(1.3)" fill="#fff" opacity="0.9"><ellipse cx="0" cy="0" rx="70" ry="28"/><circle cx="-30" cy="-18" r="30"/><circle cx="18" cy="-28" r="38"/><circle cx="52" cy="-6" r="24"/></g><g transform="translate(760 90) scale(1.1)" fill="#fff" opacity="0.9"><ellipse cx="0" cy="0" rx="70" ry="28"/><circle cx="-30" cy="-18" r="30"/><circle cx="18" cy="-28" r="38"/><circle cx="52" cy="-6" r="24"/></g><ellipse cx="450" cy="440" rx="480" ry="30" fill="#cfe9fb" opacity=".0"/><path d="M0 440 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 V600 H0Z" fill="#4fb0e8"/><path d="M0 480 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 V600 H0Z" fill="#2a85c8"/><g transform="translate(430 405) scale(1.1)" filter="url(#shadow)">
+    <path d="M-300 -20 L300 -20 Q290 60 220 90 L-220 90 Q-290 60 -300 -20Z" fill="url(#gWood)"/>
+    <path d="M-296 8 H296 M-286 36 H286 M-262 64 H262" stroke="#8a5a3b" stroke-width="5" opacity=".55"/>
+    <path d="M-300 -20 L300 -20 L296 -2 H-296Z" fill="#7a4b2a"/>
+    <rect x="-210" y="-120" width="420" height="104" fill="#d9a066"/>
+    <path d="M-210 -92 H210 M-210 -64 H210 M-210 -36 H210" stroke="#a8703d" stroke-width="4" opacity=".6"/>
+    <path d="M-235 -118 L0 -230 L235 -118Z" fill="#a8453a"/>
+    <path d="M-235 -118 L0 -230 L0 -118Z" fill="#c4574a"/>
+    <path d="M-248 -116 H248" stroke="#7a2f2a" stroke-width="12" stroke-linecap="round"/>
+    <rect x="-40" y="-100" width="80" height="84" rx="38" fill="#5e3b24"/>
+    <rect x="-150" y="-92" width="50" height="46" rx="8" fill="#ffe9a8"/><rect x="100" y="-92" width="50" height="46" rx="8" fill="#ffe9a8"/>
+    <path d="M-125 -92 V-46 M-150 -69 H-100 M125 -92 V-46 M100 -69 H150" stroke="#8a5a3b" stroke-width="4"/>
+    <path d="M300 -20 L360 -62" stroke="#8a5a3b" stroke-width="14" stroke-linecap="round"/>
+  </g><g transform="translate(0 20)"><path d="M0 500 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 q 25 -14 50 0 t 50 0 V600 H0Z" fill="#3a9ad8"/><path d="M0 540 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 q 25 14 50 0 t 50 0 V600 H0Z" fill="#1f6fb5"/></g>
+</svg>

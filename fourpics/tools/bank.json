@@ -1,0 +1,717 @@
+[
+ {
+  "id": 1,
+  "answer": "HEBREW",
+  "letters": 6,
+  "type": "Rebus",
+  "clues": [
+   "Portrait of an adult man",
+   "Portrait of a young boy",
+   "Coffee visibly brewing in a glass pour-over brewer",
+   "Tea visibly brewing in a transparent teapot"
+  ],
+  "logic": "HE + BREW"
+ },
+ {
+  "id": 2,
+  "answer": "NOAH",
+  "letters": 4,
+  "type": "Character",
+  "clues": [
+   "Large wooden ark on floodwater",
+   "Rainbow over a landscape",
+   "Pairs of animals walking together",
+   "Heavy rain and flooded land"
+  ],
+  "logic": "The ark, the flood and the rainbow"
+ },
+ {
+  "id": 3,
+  "answer": "FORGIVE",
+  "letters": 7,
+  "type": "Rebus",
+  "clues": [
+   "Exactly four red apples",
+   "A hand showing exactly four fingers",
+   "A person handing a wrapped gift to another",
+   "A hand giving money to someone"
+  ],
+  "logic": "FOUR + GIVE"
+ },
+ {
+  "id": 4,
+  "answer": "PRAYER",
+  "letters": 6,
+  "type": "Association",
+  "clues": [
+   "Hands clasped in prayer",
+   "Person kneeling in prayer beside a bed",
+   "Person with eyes closed and hands clasped",
+   "Family bowing their heads before a meal"
+  ],
+  "logic": "Four ways people pray"
+ },
+ {
+  "id": 5,
+  "answer": "ADAM",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "A large capital A on an alphabet block",
+   "Capital A on a simple flashcard",
+   "Large concrete water dam",
+   "Beaver dam across a stream"
+  ],
+  "logic": "A + DAM"
+ },
+ {
+  "id": 6,
+  "answer": "DAVID",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Ancient leather sling holding a stone",
+   "Small ancient harp",
+   "Sheep in a pasture",
+   "Royal golden crown"
+  ],
+  "logic": "Shepherd, musician, giant-slayer and king"
+ },
+ {
+  "id": 7,
+  "answer": "KINGDOM",
+  "letters": 7,
+  "type": "Rebus",
+  "clues": [
+   "King seated on a throne",
+   "King playing card with a visible K",
+   "Large domed building roof",
+   "Clear glass dome covering an object"
+  ],
+  "logic": "KING + DOME (sound-alike)"
+ },
+ {
+  "id": 8,
+  "answer": "BETHLEHEM",
+  "letters": 9,
+  "type": "Association",
+  "clues": [
+   "Humble stable with a manger",
+   "Bright star above a nighttime landscape",
+   "Shepherds with sheep at night",
+   "Ancient Judean hill town at dusk"
+  ],
+  "logic": "The birthplace of Jesus"
+ },
+ {
+  "id": 9,
+  "answer": "AMEN",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "A wooden capital A",
+   "A large capital A on a card",
+   "Group of adult men standing together",
+   "Two men in conversation"
+  ],
+  "logic": "A + MEN"
+ },
+ {
+  "id": 10,
+  "answer": "MOSES",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Baby in a woven basket among river reeds",
+   "Bush burning without being consumed",
+   "Two stone tablets",
+   "Sea divided with a dry path"
+  ],
+  "logic": "The story of Moses"
+ },
+ {
+  "id": 11,
+  "answer": "BELIEVE",
+  "letters": 7,
+  "type": "Rebus",
+  "clues": [
+   "Honeybee on a flower",
+   "Bumblebee in flight",
+   "Person leaving a house through the doorway",
+   "Person walking away from an office exit"
+  ],
+  "logic": "BEE + LEAVE (sound-alike)"
+ },
+ {
+  "id": 12,
+  "answer": "PRAISE",
+  "letters": 6,
+  "type": "Association",
+  "clues": [
+   "Hands playing a tambourine",
+   "Choir singing together",
+   "Congregation raising hands",
+   "Pair of musical cymbals being played"
+  ],
+  "logic": "Expressing praise to God"
+ },
+ {
+  "id": 13,
+  "answer": "RAINBOW",
+  "letters": 7,
+  "type": "Rebus",
+  "clues": [
+   "Heavy rain falling outdoors",
+   "Raindrops on a window",
+   "Decorative ribbon bow",
+   "Archery bow without an arrow in flight"
+  ],
+  "logic": "RAIN + BOW"
+ },
+ {
+  "id": 14,
+  "answer": "DANIEL",
+  "letters": 6,
+  "type": "Character",
+  "clues": [
+   "Lion with a full mane",
+   "Rocky den with lions inside",
+   "Man kneeling in prayer beside an open window",
+   "Ancient royal decree scroll with a seal"
+  ],
+  "logic": "Daniel in the lions' den"
+ },
+ {
+  "id": 15,
+  "answer": "ABEL",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "A capital A on an alphabet block",
+   "Capital A on a classroom card",
+   "Small metal handbell",
+   "Large bell hanging in a tower"
+  ],
+  "logic": "A + BELL (approximate sound)"
+ },
+ {
+  "id": 16,
+  "answer": "JERICHO",
+  "letters": 7,
+  "type": "Association",
+  "clues": [
+   "Ram's horn trumpet",
+   "Ancient fortified city walls",
+   "People marching in a line around a city",
+   "Collapsed stone walls"
+  ],
+  "logic": "The fall of Jericho"
+ },
+ {
+  "id": 17,
+  "answer": "THANKSGIVING",
+  "letters": 12,
+  "type": "Rebus",
+  "clues": [
+   "A simple card saying THANK YOU",
+   "Person expressing gratitude with a hand over the heart",
+   "Person giving a wrapped present",
+   "Hands giving a food donation"
+  ],
+  "logic": "THANKS + GIVING"
+ },
+ {
+  "id": 18,
+  "answer": "JONAH",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Wooden sailing ship",
+   "Very large fish in the sea",
+   "Stormy ocean with dark clouds",
+   "Ancient walled Near Eastern city"
+  ],
+  "logic": "Jonah and the great fish; Nineveh"
+ },
+ {
+  "id": 19,
+  "answer": "EDEN",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "Capital E on a wooden alphabet block",
+   "Capital E on a simple flashcard",
+   "Lion resting in a rocky den",
+   "Bear inside its den"
+  ],
+  "logic": "E + DEN"
+ },
+ {
+  "id": 20,
+  "answer": "BAPTISM",
+  "letters": 7,
+  "type": "Association",
+  "clues": [
+   "River with calm shallow water",
+   "Church baptismal pool",
+   "Person being immersed in water with assistance",
+   "Person emerging from the water in a baptism ceremony"
+  ],
+  "logic": "Water baptism"
+ },
+ {
+  "id": 21,
+  "answer": "BIBLE",
+  "letters": 5,
+  "type": "Rebus",
+  "clues": [
+   "Person waving goodbye at a doorway",
+   "Person waving goodbye from a departing vehicle",
+   "Bull standing in a field",
+   "Close-up of a bull with horns"
+  ],
+  "logic": "BYE + BULL (sound-alike)"
+ },
+ {
+  "id": 22,
+  "answer": "SAMSON",
+  "letters": 6,
+  "type": "Character",
+  "clues": [
+   "Man with very long hair",
+   "Broken ropes on the ground",
+   "Two ancient stone pillars",
+   "Donkey jawbone on the ground"
+  ],
+  "logic": "Samson's strength and story"
+ },
+ {
+  "id": 23,
+  "answer": "PASSOVER",
+  "letters": 8,
+  "type": "Rebus",
+  "clues": [
+   "Runner passing a relay baton",
+   "Person passing a ball to another player",
+   "Athlete jumping over a hurdle",
+   "Bridge passing over a river"
+  ],
+  "logic": "PASS + OVER"
+ },
+ {
+  "id": 24,
+  "answer": "FAITH",
+  "letters": 5,
+  "type": "Association",
+  "clues": [
+   "Tiny mustard seeds held in a hand",
+   "Ancient shield",
+   "Person walking on water",
+   "Elderly man looking up at a sky full of stars"
+  ],
+  "logic": "Mustard seed, shield of faith and acts of faith"
+ },
+ {
+  "id": 25,
+  "answer": "HOLY",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "Round hole in a piece of wood",
+   "Hole in the ground",
+   "Capital E on a card",
+   "Capital E on an alphabet block"
+  ],
+  "logic": "HOLE + E (sound-alike)"
+ },
+ {
+  "id": 26,
+  "answer": "JOSEPH",
+  "letters": 6,
+  "type": "Character",
+  "clues": [
+   "Colorful long coat",
+   "Sun, moon and stars together",
+   "Sacks of grain",
+   "Ancient Egyptian palace interior"
+  ],
+  "logic": "Joseph, son of Jacob"
+ },
+ {
+  "id": 27,
+  "answer": "FIRSTBORN",
+  "letters": 9,
+  "type": "Rebus",
+  "clues": [
+   "Gold first-place medal with number 1",
+   "Winner standing on podium marked 1",
+   "Newborn infant wrapped in a blanket",
+   "Newly hatched chick beside its eggshell"
+  ],
+  "logic": "FIRST + BORN"
+ },
+ {
+  "id": 28,
+  "answer": "MIRACLE",
+  "letters": 7,
+  "type": "Association",
+  "clues": [
+   "Sea parted to reveal dry ground",
+   "Five loaves and two fish beside baskets",
+   "Person receiving sight with joyful expression",
+   "Water being poured beside jars of wine"
+  ],
+  "logic": "Examples of biblical miracles"
+ },
+ {
+  "id": 29,
+  "answer": "ELI",
+  "letters": 3,
+  "type": "Rebus",
+  "clues": [
+   "Capital E on an alphabet block",
+   "Capital E on a flashcard",
+   "Pinocchio with a long wooden nose",
+   "Person hiding the truth, fingers crossed behind their back"
+  ],
+  "logic": "E + LIE"
+ },
+ {
+  "id": 30,
+  "answer": "PETER",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Fishing net with fish",
+   "Rooster crowing",
+   "Pair of large antique keys",
+   "Small fishing boat by the shore"
+  ],
+  "logic": "Peter the apostle"
+ },
+ {
+  "id": 31,
+  "answer": "FISHERMAN",
+  "letters": 9,
+  "type": "Rebus",
+  "clues": [
+   "Person fishing with a rod at a lake",
+   "Person casting a fishing net",
+   "Portrait of an adult man",
+   "Group of men standing together"
+  ],
+  "logic": "FISHER + MAN"
+ },
+ {
+  "id": 32,
+  "answer": "MANNA",
+  "letters": 5,
+  "type": "Association",
+  "clues": [
+   "Desert campsite at dawn",
+   "Small white flakes scattered on dry ground",
+   "Basket containing small pale bread-like flakes",
+   "Israelites gathering small pale flakes from the ground"
+  ],
+  "logic": "Food provided in the wilderness"
+ },
+ {
+  "id": 33,
+  "answer": "BEHOLD",
+  "letters": 6,
+  "type": "Rebus",
+  "clues": [
+   "Honeybee on a flower",
+   "Bumblebee in flight",
+   "Person holding a baby",
+   "Person holding a book in both hands"
+  ],
+  "logic": "BEE + HOLD"
+ },
+ {
+  "id": 34,
+  "answer": "ESTHER",
+  "letters": 6,
+  "type": "Character",
+  "clues": [
+   "Queen's royal crown",
+   "Golden royal scepter extended",
+   "Lavish royal banquet table",
+   "Ancient Persian palace"
+  ],
+  "logic": "Queen Esther"
+ },
+ {
+  "id": 35,
+  "answer": "BIRTHRIGHT",
+  "letters": 10,
+  "type": "Rebus",
+  "clues": [
+   "Newborn baby in a hospital blanket",
+   "Mother holding her just-born baby",
+   "Arrow pointing clearly to the right",
+   "Road sign showing a right turn"
+  ],
+  "logic": "BIRTH + RIGHT"
+ },
+ {
+  "id": 36,
+  "answer": "SALVATION",
+  "letters": 9,
+  "type": "Association",
+  "clues": [
+   "Wooden cross on a hill",
+   "Life preserver ring",
+   "Broken chains",
+   "Shepherd rescuing a lost sheep"
+  ],
+  "logic": "Being saved and delivered"
+ },
+ {
+  "id": 37,
+  "answer": "CAIN",
+  "letters": 4,
+  "type": "Rebus",
+  "clues": [
+   "Walking cane",
+   "Sugarcane stalks",
+   "Ancient farmer offering harvested crops",
+   "Two ancient brothers arguing, without violence"
+  ],
+  "logic": "CANE (sound-alike) plus clues from Cain's story"
+ },
+ {
+  "id": 38,
+  "answer": "GOLIATH",
+  "letters": 7,
+  "type": "Character",
+  "clues": [
+   "Towering armored warrior beside a much smaller figure",
+   "Ancient heavy helmet and armor",
+   "Large ancient spear",
+   "Small smooth stone in a hand"
+  ],
+  "logic": "The giant faced by David"
+ },
+ {
+  "id": 39,
+  "answer": "SUNDAY",
+  "letters": 6,
+  "type": "Rebus",
+  "clues": [
+   "Bright sun in a clear sky",
+   "Sunrise above mountains",
+   "Calendar with one date circled and no weekday label",
+   "Sunny daytime scene with a clock showing noon"
+  ],
+  "logic": "SUN + DAY"
+ },
+ {
+  "id": 40,
+  "answer": "PEACE",
+  "letters": 5,
+  "type": "Association",
+  "clues": [
+   "White dove",
+   "Olive branch",
+   "Two people shaking hands after a disagreement",
+   "Calm lake at sunrise"
+  ],
+  "logic": "Peace and reconciliation"
+ },
+ {
+  "id": 41,
+  "answer": "ISAAC",
+  "letters": 5,
+  "type": "Rebus",
+  "clues": [
+   "Close-up of one human eye",
+   "Person pointing at their own eye",
+   "Burlap sack of grain",
+   "Large tied cloth sack"
+  ],
+  "logic": "EYE + SACK (approximate sound)"
+ },
+ {
+  "id": 42,
+  "answer": "ABRAHAM",
+  "letters": 7,
+  "type": "Character",
+  "clues": [
+   "Elderly man looking up at countless stars",
+   "Ancient nomad tent",
+   "Elderly father holding a baby",
+   "Ram caught by its horns in a bush near an altar"
+  ],
+  "logic": "Abraham, father of Isaac"
+ },
+ {
+  "id": 43,
+  "answer": "FELLOWSHIP",
+  "letters": 10,
+  "type": "Rebus",
+  "clues": [
+   "Church members gathered together around a table",
+   "Group of brethren sharing a meal",
+   "Large passenger ship at sea",
+   "Sailing ship in a harbor"
+  ],
+  "logic": "FELLOW + SHIP; Christian companionship"
+ },
+ {
+  "id": 44,
+  "answer": "EXODUS",
+  "letters": 6,
+  "type": "Association",
+  "clues": [
+   "Ancient Egyptian pyramids in the distance",
+   "Large group of Israelites leaving Egypt",
+   "Parted sea with people walking through",
+   "Caravan journeying in the wilderness"
+  ],
+  "logic": "The departure of the Israelites from Egypt"
+ },
+ {
+  "id": 45,
+  "answer": "PROPHET",
+  "letters": 7,
+  "type": "Rebus",
+  "clues": [
+   "Business chart showing profits increasing",
+   "Small business owner counting earnings",
+   "Ancient biblical messenger addressing a crowd",
+   "Elijah beside an altar with fire descending"
+  ],
+  "logic": "PROFIT (sound-alike) plus biblical messenger clues"
+ },
+ {
+  "id": 46,
+  "answer": "RUTH",
+  "letters": 4,
+  "type": "Character",
+  "clues": [
+   "Woman gleaning grain in a field",
+   "Two women traveling together along a road",
+   "Bundles of barley in a harvested field",
+   "Woman holding a newborn baby"
+  ],
+  "logic": "Ruth, Naomi and the harvest"
+ },
+ {
+  "id": 47,
+  "answer": "HONEYCOMB",
+  "letters": 9,
+  "type": "Rebus",
+  "clues": [
+   "Jar of golden honey",
+   "Honey dripping from a dipper",
+   "Plastic hair comb",
+   "Person combing their hair"
+  ],
+  "logic": "HONEY + COMB"
+ },
+ {
+  "id": 48,
+  "answer": "RESURRECTION",
+  "letters": 12,
+  "type": "Association",
+  "clues": [
+   "Empty rock tomb",
+   "Large stone rolled away from a tomb entrance",
+   "Folded burial cloth inside a tomb",
+   "Angelic messenger beside an empty tomb"
+  ],
+  "logic": "Jesus rising from the dead"
+ },
+ {
+  "id": 49,
+  "answer": "BACKSLIDE",
+  "letters": 9,
+  "type": "Rebus",
+  "clues": [
+   "Back of a person wearing a plain shirt",
+   "Arrow pointing backward",
+   "Playground slide",
+   "Water park slide"
+  ],
+  "logic": "BACK + SLIDE"
+ },
+ {
+  "id": 50,
+  "answer": "JESUS",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Newborn lying in a manger",
+   "Ancient carpenter's tools",
+   "Wooden cross",
+   "Empty tomb with the stone rolled away"
+  ],
+  "logic": "Birth, earthly life, crucifixion and resurrection"
+ },
+ {
+  "id": 51,
+  "answer": "CANDLESTICK",
+  "letters": 11,
+  "type": "Rebus",
+  "clues": [
+   "Lit wax candle",
+   "Unlit wax candle",
+   "Small wooden stick",
+   "Person holding a thin stick"
+  ],
+  "logic": "CANDLE + STICK"
+ },
+ {
+  "id": 52,
+  "answer": "HEAVEN",
+  "letters": 6,
+  "type": "Association",
+  "clues": [
+   "Symbolic pearly gates",
+   "Symbolic golden street",
+   "Angelic figures in a luminous sky",
+   "Symbolic radiant throne surrounded by light"
+  ],
+  "logic": "Biblical imagery of heaven"
+ },
+ {
+  "id": 53,
+  "answer": "LAMPSTAND",
+  "letters": 9,
+  "type": "Rebus",
+  "clues": [
+   "Small oil lamp",
+   "Electric table lamp",
+   "Music stand",
+   "Microphone stand"
+  ],
+  "logic": "LAMP + STAND"
+ },
+ {
+  "id": 54,
+  "answer": "JACOB",
+  "letters": 5,
+  "type": "Character",
+  "clues": [
+   "Ladder reaching toward heaven in a dream",
+   "Two newborn twins",
+   "Ancient man wrestling another figure at night",
+   "Colorful coat being given to a young man"
+  ],
+  "logic": "Jacob, Esau, the dream and Joseph"
+ },
+ {
+  "id": 55,
+  "answer": "PENTECOST",
+  "letters": 9,
+  "type": "Association",
+  "clues": [
+   "Upper room filled with gathered disciples",
+   "Curtains blowing in a strong wind",
+   "Small tongues of fire above people's heads",
+   "Gathered people speaking with joyful expressions"
+  ],
+  "logic": "The events of Acts 2"
+ }
+]

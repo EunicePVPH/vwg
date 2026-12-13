@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ee"/><stop offset="1" stop-color="#d8efff"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a6b"/><stop offset=".55" stop-color="#9a4f8f"/><stop offset="1" stop-color="#f6a35c"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1233"/><stop offset="1" stop-color="#2b3a7a"/></linearGradient>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7e0"/><stop offset=".6" stop-color="#f7c486"/><stop offset="1" stop-color="#ffe7b8"/></linearGradient>
+<linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#4fa456"/></linearGradient>
+<linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfae"/><stop offset="1" stop-color="#d9b877"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0e8"/><stop offset="1" stop-color="#1f6fb5"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#a8703d"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#c98a14"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".5" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8a95a1"/></linearGradient>
+<linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8ba"/><stop offset="1" stop-color="#9c9486"/></linearGradient>
+<linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d6"/><stop offset="1" stop-color="#f1d6a8"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8" stop-opacity="1"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb21e"/></radialGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".28"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter>
+</defs>
+<defs><linearGradient id="gPlain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f1ee"/><stop offset="1" stop-color="#8fd0cb"/></linearGradient></defs><rect x="0" y="0" width="900" height="600" fill="url(#gPlain)" />
+<g filter="url(#shadow)">
+    <path d="M345 600 L355 470 H545 L555 600Z" fill="#2a5ca8"/>
+    <rect x="365" y="440" width="170" height="100" fill="#f2bf96"/>
+    <rect x="272" y="115" width="64" height="260" rx="32" fill="#f2bf96"/><path d="M280 232 h48 M280 302.2 h48" stroke="#d99a6c" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="354" y="62" width="64" height="310" rx="32" fill="#f2bf96"/><path d="M362 201.5 h48 M362 285.2 h48" stroke="#d99a6c" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="436" y="40" width="64" height="330" rx="32" fill="#f2bf96"/><path d="M444 188.5 h48 M444 277.6 h48" stroke="#d99a6c" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="518" y="90" width="64" height="280" rx="32" fill="#f2bf96"/><path d="M526 216 h48 M526 291.6 h48" stroke="#d99a6c" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <rect x="272" y="270" width="310" height="220" rx="76" fill="#f2bf96"/><path d="M336 270 V330 M418 270 V330 M500 270 V330" stroke="#d99a6c" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    <path d="M300 345 Q420 395 548 335" stroke="#d99a6c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".4"/>
+    <!-- tucked thumb across the palm -->
+    <path d="M290 395 Q320 350 420 392 Q462 415 448 452 Q425 480 372 462 Q310 445 290 395Z" fill="#f8d3b2"/>
+    <path d="M300 380 Q330 345 430 395" stroke="#d99a6c" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>
+  </g>
+</svg>

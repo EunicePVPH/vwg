@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>4 Pics, 1 Word — Christian Edition</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+  <!-- ===== TITLE / HOME ===== -->
+  <section id="scr-home" class="screen">
+    <div class="bp-bg"></div>
+    <svg class="home-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hl" pathLength="1" d="M60 120 H300 L340 80 H620"/><path class="hl" pathLength="1" d="M1860 960 H1620 L1580 1000 H1300"/>
+      <path class="hl" pathLength="1" d="M60 960 V820"/><path class="hl" pathLength="1" d="M1860 120 V260"/>
+    </svg>
+    <div class="home-wrap">
+      <div class="home-kicker">THE SOUND OF SALVATION</div>
+      <h1 class="home-title"><span class="t-4">4</span> PICS, <span class="t-4">1</span> WORD</h1>
+      <div class="home-sub"><i></i>CHRISTIAN EDITION<i></i></div>
+      <div class="home-btns">
+        <button class="btn btn-gold btn-xl" id="h-intro">▶&nbsp; PLAY INTRO</button>
+        <button class="btn btn-xl" id="h-start">START GAME</button>
+        <button class="btn btn-ghost btn-xl hide" id="h-resume">RESUME GAME</button>
+      </div>
+      <div class="home-setup" id="home-setup">
+        <div class="hs-title">TEAM NAMES</div>
+        <div class="hs-teams" id="hs-teams"></div>
+        <div class="hs-row">
+          <label class="hs-narr">Narration:
+            <select id="h-narr"><option value="bundled">Tagalog voice-over (built in)</option><option value="imported">Imported MP3/WAV</option><option value="manual">Manual narration (no audio)</option></select>
+          </label>
+          <label class="btn btn-ghost btn-sm" for="h-file">Import MP3 / WAV…</label><input type="file" id="h-file" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden>
+          <span class="hs-file" id="h-filename"></span>
+        </div>
+        <div class="hs-hint">Press <b>H</b> for host controls · <b>?</b> for shortcuts · <b>F</b> for fullscreen</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ANIMATED BLUEPRINT INTRO ===== -->
+  <section id="scr-intro" class="screen">
+    <div class="bp-bg moving"></div>
+    <div id="ix-scene"></div>
+    <div id="ix-wipe"></div>
+    <div id="ix-cd" class="hide"><div id="ix-cd-n"></div></div>
+  </section>
+
+  <!-- ===== QUESTION SCREEN ===== -->
+  <section id="scr-game" class="screen">
+    <div class="bp-bg dim"></div>
+    <header class="g-hdr"><div class="g-brand"><b>4</b> PICS, <b>1</b> WORD</div><div class="g-qno" id="g-qno">QUESTION 01 OF 55</div></header>
+    <div id="grid">
+      <div class="pic"><img id="pic1" alt="" draggable="false"></div>
+      <div class="pic"><img id="pic2" alt="" draggable="false"></div>
+      <div class="pic"><img id="pic3" alt="" draggable="false"></div>
+      <div class="pic"><img id="pic4" alt="" draggable="false"></div>
+      <div id="loading" class="hide">LOADING PICTURES…</div>
+    </div>
+    <div id="boxes"></div>
+    <aside id="side">
+      <div id="timer" class="idle">
+        <svg viewBox="0 0 400 400"><circle class="tr-bg" cx="200" cy="200" r="178"/><circle id="tr-fg" class="tr-fg" cx="200" cy="200" r="178" transform="rotate(-90 200 200)"/></svg>
+        <div id="t-num">20</div>
+      </div>
+      <div id="t-status"></div>
+      <div id="score"></div>
+      <div id="conn" class="hide"></div>
+    </aside>
+  </section>
+
+  <!-- ===== WINNER ===== -->
+  <section id="scr-win" class="screen">
+    <div class="win-bg"></div><div class="win-rays"></div><div id="confetti"></div>
+    <div class="win-wrap">
+      <svg class="win-trophy" viewBox="0 0 300 340" aria-hidden="true">
+        <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".45" stop-color="#f6c443"/><stop offset="1" stop-color="#b87912"/></linearGradient></defs>
+        <path d="M70 40 H230 V120 Q230 200 150 218 Q70 200 70 120Z" fill="url(#wg)"/>
+        <path d="M70 62 H32 Q22 62 24 76 Q34 140 78 150" fill="none" stroke="url(#wg)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M230 62 H268 Q278 62 276 76 Q266 140 222 150" fill="none" stroke="url(#wg)" stroke-width="16" stroke-linecap="round"/>
+        <rect x="132" y="214" width="36" height="52" fill="url(#wg)"/><path d="M92 266 H208 L222 306 H78Z" fill="url(#wg)"/><rect x="62" y="304" width="176" height="26" rx="8" fill="#8a5a10"/>
+        <path d="M100 56 H128 V120 Q128 160 104 140 Q96 100 100 56Z" fill="#fff" opacity=".35"/>
+        <polygon points="150,78 160,104 188,106 166,124 174,152 150,136 126,152 134,124 112,106 140,104" fill="#fff8d0" opacity=".9"/>
+      </svg>
+      <div class="win-kick">PANALO!</div>
+      <div class="win-team" id="win-team">GROUP 1</div>
+      <div class="win-score"><b id="win-score">10</b> PUNTO</div>
+      <div class="win-foot">THE SOUND OF SALVATION</div>
+    </div>
+  </section>
+
+  <!-- ===== SCOREBOARD OVERLAY ===== -->
+  <section id="ov-score" class="screen overlay hide"><div class="bp-bg"></div><div class="ovs-title">SCOREBOARD</div><div id="ovs-cards"></div><div class="ovs-foot">UNANG MAKA-10 ANG MANANALO</div></section>
+
+  <div id="gate" class="hide">CLICK ANYWHERE TO ENABLE SOUND</div>
+  <div id="ptr-flash"></div>
+</div></div>
+
+<!-- ===== HOST PANEL (outside the projected stage; hide with H) ===== -->
+<aside id="host" class="hide" aria-label="Host controls">
+  <div class="h-top"><b>HOST CONTROLS</b><span class="h-pill" id="h-live"></span><button class="h-x" id="h-close" title="Close (H)">✕</button></div>
+  <div class="h-scroll">
+    <div class="h-card h-q">
+      <div class="h-qline" id="h-qline">—</div>
+      <div class="h-ans" id="h-ans" title="Private — tap or hover to peek">—</div>
+      <div class="h-logic" id="h-logic"></div>
+      <div class="h-status" id="h-status"></div>
+    </div>
+    <div class="h-sec">TIMER</div>
+    <div class="h-row">
+      <button class="hb hb-go" id="b-timer">▶ Start (Space)</button>
+      <button class="hb" id="b-treset">↺ Reset timer (T)</button>
+    </div>
+    <div class="h-sec">ROUND</div>
+    <div class="h-row">
+      <button class="hb hb-gold" id="b-reveal">Reveal answer (R)</button>
+      <button class="hb" id="b-conn">Show connection (C)</button>
+    </div>
+    <div class="h-row">
+      <button class="hb" id="b-prev">◀ Previous (←)</button>
+      <button class="hb" id="b-next">Next ▶ (→)</button>
+    </div>
+    <div class="h-sec">AWARD ONE POINT <small>(keys 1–4)</small></div>
+    <div class="h-award" id="h-award"></div>
+    <div class="h-row">
+      <button class="hb" id="b-unscored">Unscored round (0)</button>
+      <button class="hb hb-warn" id="b-undo">Undo award (U)</button>
+    </div>
+    <div class="h-note" id="h-recnote"></div>
+    <div class="h-sec">GO TO QUESTION</div>
+    <div class="h-row"><input type="number" id="h-jump" min="1" max="55" value="1"><button class="hb" id="b-jump">Go</button><button class="hb" id="b-score">Scoreboard (S)</button></div>
+    <div class="h-sec">TEAM NAMES</div>
+    <div class="h-teams" id="h-teams"></div>
+    <div class="h-sec">SOUND</div>
+    <div class="h-row h-chk">
+      <label><input type="checkbox" id="c-music" checked> Music</label>
+      <label><input type="checkbox" id="c-sfx" checked> Effects</label>
+      <label><input type="checkbox" id="c-voice" checked> Voice-over</label>
+    </div>
+    <div class="h-row h-chk"><label id="l-here"><input type="checkbox" id="c-here" checked> Play sound on this window</label></div>
+    <div class="h-sec">INTRO &amp; NARRATION</div>
+    <div class="h-row"><button class="hb hb-gold" id="b-intro">▶ Replay intro</button><button class="hb" id="b-title">Title screen</button></div>
+    <div class="h-row"><button class="hb hb-go hide" id="b-go">3-2-1 GO!</button></div>
+    <div class="h-row"><select id="h-narr2"><option value="bundled">Tagalog voice-over (built in)</option><option value="imported">Imported MP3/WAV</option><option value="manual">Manual narration</option></select></div>
+    <div class="h-row"><label class="hb" for="h-file2">Import MP3 / WAV…</label><input type="file" id="h-file2" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden><span class="h-file" id="h-filename2"></span></div>
+    <details class="h-script"><summary>Narrator script (for manual mode)</summary><div id="h-script"></div></details>
+    <div class="h-sec">SCREEN</div>
+    <div class="h-row"><button class="hb" id="b-full">⛶ Fullscreen (F)</button><button class="hb" id="b-aud">Open audience window</button></div>
+    <details class="h-script"><summary>Private answer key (do not project)</summary><div id="h-key"></div></details>
+    <details class="h-script"><summary>Keyboard shortcuts</summary><div id="h-keys" class="h-keys"></div></details>
+    <div class="h-sec">DANGER ZONE</div>
+    <div class="h-row"><button class="hb hb-warn" id="b-reset">Reset entire game…</button></div>
+    <div class="h-foot" id="h-foot"></div>
+  </div>
+</aside>
+
+<button id="gear" class="idle" title="Host controls (H)" aria-label="Host controls">⚙</button>
+<div id="ixctl" class="hide">
+  <button id="x-prev" title="Previous scene (←)">⏮</button><button id="x-pause" title="Pause / resume (Space)">❚❚</button><button id="x-next" title="Next scene (→)">⏭</button>
+  <button id="x-replay" title="Replay (R)">↻</button><button id="x-mute" title="Mute (M)">♪</button><button id="x-skip" title="Skip intro (S)">SKIP ▸▸</button>
+</div>
+<div id="toast"></div>
+<div id="modal" class="hide"><div class="m-box"><div class="m-title" id="m-title"></div><div class="m-text" id="m-text"></div><div class="m-btns"><button class="hb" id="m-no">Cancel</button><button class="hb hb-warn" id="m-yes">Confirm</button></div></div></div>
+
+<script src="src/data.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/intro.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
